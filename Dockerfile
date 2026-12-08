@@ -39,7 +39,11 @@ ENV KC_CACHE_EMBEDDED_USERS_MAX_COUNT=1000
 ENV KC_CACHE_EMBEDDED_AUTHORIZATION_MAX_COUNT=500
 ENV KC_CACHE_EMBEDDED_KEYS_MAX_COUNT=200
 
+# Realm «iamagnet» (web de IAMagnet): se importa al arrancar solo si aún no existe.
+# La contraseña inicial del administrador llega por la variable IAMAGNET_ADMIN_PASSWORD (no se guarda en el repositorio).
+COPY import/ /opt/keycloak/data/import/
+
 EXPOSE 8080
 
 # Si no defines KC_HOSTNAME, usa la URL pública que Render inyecta (RENDER_EXTERNAL_URL)
-ENTRYPOINT ["/bin/bash", "-c", "export KC_HOSTNAME=\"${KC_HOSTNAME:-$RENDER_EXTERNAL_URL}\"; exec /opt/keycloak/bin/kc.sh start --optimized"]
+ENTRYPOINT ["/bin/bash", "-c", "export KC_HOSTNAME=\"${KC_HOSTNAME:-$RENDER_EXTERNAL_URL}\"; exec /opt/keycloak/bin/kc.sh start --optimized --import-realm"]

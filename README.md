@@ -30,3 +30,12 @@ Servidor central de autenticación (OIDC / SAML) para mis proyectos web.
 El servicio se duerme tras 15 min sin tráfico y la base de datos gratuita se borra a los 30 días
 (+14 de gracia). Para usuarios reales: servicio `starter` y Postgres `basic-256mb`.
 Exporta el realm periódicamente (Realm settings → Action → Partial export).
+
+## Realm `iamagnet` (web de IAMagnet)
+
+`import/iamagnet-realm.json` se importa al arrancar con `--import-realm`; si el realm ya existe, no se toca.
+
+- Cliente público `iamagnet-web` con PKCE (S256) para https://iamagnet-demo.onrender.com/auth/callback.
+- Registro abierto con los mismos datos que el formulario de contacto: nombre, apellidos, cargo, empresa, correo de empresa española y consentimiento para recibir información.
+- Rol `admin` para el usuario administrador `alexrgteleco@gmail.com`; su contraseña inicial sale de la variable de entorno `IAMAGNET_ADMIN_PASSWORD`.
+- Sin SMTP configurado: no hay verificación de correo ni recuperación de contraseña. Cuando haya servidor de correo, actívalos en la consola de administración.

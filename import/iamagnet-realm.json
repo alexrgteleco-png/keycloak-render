@@ -1,0 +1,168 @@
+{
+  "realm": "iamagnet",
+  "enabled": true,
+  "displayName": "IAMagnet",
+  "displayNameHtml": "<span style=\"font-weight:800;letter-spacing:-.02em\"><span style=\"color:#d7262e\">IAM</span>agnet</span><br><span style=\"font-size:.55em;font-weight:600\">Ideas for <span style=\"color:#d7262e\">eIDAS</span></span>",
+  "registrationAllowed": true,
+  "registrationEmailAsUsername": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "verifyEmail": false,
+  "resetPasswordAllowed": false,
+  "rememberMe": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "failureFactor": 10,
+  "permanentLockout": false,
+  "maxFailureWaitSeconds": 900,
+  "waitIncrementSeconds": 60,
+  "passwordPolicy": "length(8) and notUsername and notEmail",
+  "internationalizationEnabled": true,
+  "supportedLocales": [
+    "es",
+    "en"
+  ],
+  "defaultLocale": "es",
+  "sslRequired": "external",
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 28800,
+  "ssoSessionMaxLifespan": 36000,
+  "roles": {
+    "realm": [
+      {
+        "name": "admin",
+        "description": "Administrador de IAMagnet"
+      },
+      {
+        "name": "user",
+        "description": "Usuario registrado"
+      }
+    ]
+  },
+  "defaultRole": {
+    "name": "default-roles-iamagnet",
+    "composite": true,
+    "composites": {
+      "realm": [
+        "user",
+        "offline_access",
+        "uma_authorization"
+      ]
+    }
+  },
+  "clients": [
+    {
+      "clientId": "iamagnet-web",
+      "name": "Web de IAMagnet",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "frontchannelLogout": true,
+      "consentRequired": false,
+      "rootUrl": "https://iamagnet-demo.onrender.com",
+      "baseUrl": "/",
+      "redirectUris": [
+        "https://iamagnet-demo.onrender.com/auth/callback",
+        "http://localhost:8080/auth/callback"
+      ],
+      "webOrigins": [
+        "https://iamagnet-demo.onrender.com",
+        "http://localhost:8080"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "company",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "company",
+            "claim.name": "company",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "false",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "jobTitle",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "jobTitle",
+            "claim.name": "job_title",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "false",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "alexrgteleco@gmail.com",
+      "email": "alexrgteleco@gmail.com",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Alejandro",
+      "lastName": "Rodríguez García",
+      "attributes": {
+        "company": [
+          "IAMagnet"
+        ],
+        "jobTitle": [
+          "Administrador"
+        ],
+        "marketingConsent": [
+          "si"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${IAMAGNET_ADMIN_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "admin",
+        "default-roles-iamagnet"
+      ]
+    }
+  ],
+  "components": {
+    "org.keycloak.userprofile.UserProfileProvider": [
+      {
+        "providerId": "declarative-user-profile",
+        "subComponents": {},
+        "config": {
+          "kc.user.profile.config": [
+            "{\"unmanagedAttributePolicy\": \"ADMIN_EDIT\", \"attributes\": [{\"name\": \"username\", \"displayName\": \"Usuario\", \"validations\": {\"length\": {\"min\": 3, \"max\": 255}, \"username-prohibited-characters\": {}, \"up-username-not-idn-homograph\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false}, {\"name\": \"email\", \"displayName\": \"Correo de empresa\", \"validations\": {\"email\": {}, \"length\": {\"max\": 254}, \"pattern\": {\"pattern\": \"^(?i)(alexrgteleco@gmail\\\\.com|[a-z0-9._%+-]+@(?!(?:gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|rocketmail|icloud|me|mac|aol|gmx|proton|protonmail|pm|tutanota|tuta|zoho|zohomail|yandex|mail|email|yopmail|mailinator|guerrillamail|terra|movistar|telefonica|orange|wanadoo|jazztel|vodafone|ono|ya|euskaltel|telecable)\\\\.)(?:[a-z0-9-]+\\\\.)+(?:es|cat|eus|gal)|[a-z0-9._%+-]+@(?:[a-z0-9-]+\\\\.)*(?:santander|gruposantander|bbva|caixabank|bancsabadell|bankinter|abanca|ibercaja|cajamar|kutxabank|telefonica|iberdrola|repsol|inditex|mapfre|naturgy|endesa|ferrovial|acciona|amadeus|indracompany|minsait|renfe|iberia|redeia|cellnextelecom|grifols|cepsa|moeveglobal|aena|mercadona|elcorteingles|melia|sacyr|prosegur|securitasdirect|masorange|lineadirecta|mutua|sanitas|santalucia|grupocatalanaoccidente)\\\\.com)$\", \"error-message\": \"Usa el correo de una empresa española (.es, .cat, .eus, .gal o el dominio corporativo). No se admiten correos gratuitos o personales.\"}}, \"required\": {\"roles\": [\"user\"]}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"annotations\": {\"inputType\": \"html5-email\", \"inputHelperTextBefore\": \"Solo correos de empresas españolas. No se admiten correos gratuitos o personales.\"}, \"multivalued\": false}, {\"name\": \"firstName\", \"displayName\": \"Nombre\", \"validations\": {\"length\": {\"min\": 2, \"max\": 80}, \"person-name-prohibited-characters\": {}}, \"required\": {\"roles\": [\"user\"]}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false}, {\"name\": \"lastName\", \"displayName\": \"Apellidos\", \"validations\": {\"length\": {\"max\": 80}, \"person-name-prohibited-characters\": {}}, \"required\": {\"roles\": [\"user\"]}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false}, {\"name\": \"jobTitle\", \"displayName\": \"Cargo\", \"validations\": {\"length\": {\"max\": 80}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false}, {\"name\": \"company\", \"displayName\": \"Empresa\", \"validations\": {\"length\": {\"min\": 2, \"max\": 120}}, \"required\": {\"roles\": [\"user\"]}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false}, {\"name\": \"marketingConsent\", \"displayName\": \"Consentimiento\", \"validations\": {\"options\": {\"options\": [\"si\"]}}, \"required\": {\"roles\": [\"user\"]}, \"annotations\": {\"inputType\": \"multiselect-checkboxes\", \"inputOptionLabels\": {\"si\": \"Acepto recibir información de IAMagnet sobre sus servicios por correo electrónico. Puedo darme de baja en cualquier momento.\"}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": true}], \"groups\": []}"
+          ]
+        }
+      }
+    ]
+  }
+}
