@@ -38,4 +38,7 @@ Exporta el realm periódicamente (Realm settings → Action → Partial export).
 - Cliente público `iamagnet-web` con PKCE (S256) para https://iamagnet-demo.onrender.com/auth/callback.
 - Registro abierto con los mismos datos que el formulario de contacto: nombre, apellidos, cargo, empresa, correo de empresa española y consentimiento para recibir información.
 - Rol `admin` para el usuario administrador `alexrgteleco@gmail.com`; su contraseña inicial sale de la variable de entorno `IAMAGNET_ADMIN_PASSWORD`.
+- Roles de la web: `admin`, `proveedor`, `trabajador` y `cliente`. Un usuario sin ninguno de ellos está pendiente de alta hasta que un administrador lo aprueba desde el panel de la web.
+- Cliente confidencial `iamagnet-backend` (cuenta de servicio con `view-users`, `query-users`, `manage-users` y `view-realm`) para que la web gestione las altas. Se autentica con una aserción JWT firmada (`private_key_jwt`); Keycloak lee la clave pública en https://iamagnet-demo.onrender.com/api/backend/jwks, así que no hay secreto compartido.
+- Usuarios de prueba `admin.prueba@iamagnet.es`, `proveedor.prueba@iamagnet.es`, `trabajador.prueba@iamagnet.es`, `cliente.prueba@iamagnet.es` y `pendiente.prueba@iamagnet.es`, con la contraseña de la variable `IAMAGNET_TEST_PASSWORD`.
 - Sin SMTP configurado: no hay verificación de correo ni recuperación de contraseña. Cuando haya servidor de correo, actívalos en la consola de administración.

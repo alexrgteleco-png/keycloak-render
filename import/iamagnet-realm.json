@@ -34,8 +34,20 @@
         "description": "Administrador de IAMagnet"
       },
       {
+        "name": "proveedor",
+        "description": "Proveedor de software"
+      },
+      {
+        "name": "trabajador",
+        "description": "Trabajador interno"
+      },
+      {
+        "name": "cliente",
+        "description": "Cliente / interesado"
+      },
+      {
         "name": "user",
-        "description": "Usuario registrado"
+        "description": "Usuario registrado (pendiente de alta si no tiene otro rol)"
       }
     ]
   },
@@ -118,6 +130,23 @@
           }
         }
       ]
+    },
+    {
+      "clientId": "iamagnet-backend",
+      "name": "Backend de la web de IAMagnet (gestión de altas)",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-jwt",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "protocol": "openid-connect",
+      "attributes": {
+        "use.jwks.url": "true",
+        "jwks.url": "https://iamagnet-demo.onrender.com/api/backend/jwks",
+        "token.endpoint.auth.signing.alg": "RS256"
+      }
     }
   ],
   "users": [
@@ -148,6 +177,168 @@
       ],
       "realmRoles": [
         "admin",
+        "default-roles-iamagnet"
+      ]
+    },
+    {
+      "username": "service-account-iamagnet-backend",
+      "enabled": true,
+      "serviceAccountClientId": "iamagnet-backend",
+      "clientRoles": {
+        "realm-management": [
+          "view-users",
+          "manage-users",
+          "query-users",
+          "view-realm"
+        ]
+      }
+    },
+    {
+      "username": "admin.prueba@iamagnet.es",
+      "email": "admin.prueba@iamagnet.es",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Prueba",
+      "lastName": "Administrador",
+      "attributes": {
+        "company": [
+          "IAMagnet (pruebas)"
+        ],
+        "jobTitle": [
+          "Administrador"
+        ],
+        "marketingConsent": [
+          "si"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${IAMAGNET_TEST_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-iamagnet",
+        "admin"
+      ]
+    },
+    {
+      "username": "proveedor.prueba@iamagnet.es",
+      "email": "proveedor.prueba@iamagnet.es",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Prueba",
+      "lastName": "Proveedor de software",
+      "attributes": {
+        "company": [
+          "IAMagnet (pruebas)"
+        ],
+        "jobTitle": [
+          "Proveedor de software"
+        ],
+        "marketingConsent": [
+          "si"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${IAMAGNET_TEST_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-iamagnet",
+        "proveedor"
+      ]
+    },
+    {
+      "username": "trabajador.prueba@iamagnet.es",
+      "email": "trabajador.prueba@iamagnet.es",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Prueba",
+      "lastName": "Trabajador interno",
+      "attributes": {
+        "company": [
+          "IAMagnet (pruebas)"
+        ],
+        "jobTitle": [
+          "Trabajador interno"
+        ],
+        "marketingConsent": [
+          "si"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${IAMAGNET_TEST_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-iamagnet",
+        "trabajador"
+      ]
+    },
+    {
+      "username": "cliente.prueba@iamagnet.es",
+      "email": "cliente.prueba@iamagnet.es",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Prueba",
+      "lastName": "Cliente",
+      "attributes": {
+        "company": [
+          "IAMagnet (pruebas)"
+        ],
+        "jobTitle": [
+          "Cliente"
+        ],
+        "marketingConsent": [
+          "si"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${IAMAGNET_TEST_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-iamagnet",
+        "cliente"
+      ]
+    },
+    {
+      "username": "pendiente.prueba@iamagnet.es",
+      "email": "pendiente.prueba@iamagnet.es",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Prueba",
+      "lastName": "Pendiente de alta",
+      "attributes": {
+        "company": [
+          "IAMagnet (pruebas)"
+        ],
+        "jobTitle": [
+          "Pendiente de alta"
+        ],
+        "marketingConsent": [
+          "si"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${IAMAGNET_TEST_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
         "default-roles-iamagnet"
       ]
     }
