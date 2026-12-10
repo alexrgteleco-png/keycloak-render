@@ -42,3 +42,48 @@ Exporta el realm periódicamente (Realm settings → Action → Partial export).
 - Cliente confidencial `iamagnet-backend` (cuenta de servicio con `view-users`, `query-users`, `manage-users` y `view-realm`) para que la web gestione las altas. Se autentica con una aserción JWT firmada (`private_key_jwt`); Keycloak lee la clave pública en https://iamagnet-demo.onrender.com/api/backend/jwks, así que no hay secreto compartido.
 - Usuarios de prueba `admin.prueba@iamagnet.es`, `proveedor.prueba@iamagnet.es`, `trabajador.prueba@iamagnet.es`, `cliente.prueba@iamagnet.es` y `pendiente.prueba@iamagnet.es`, con la contraseña de la variable `IAMAGNET_TEST_PASSWORD`.
 - Sin SMTP configurado: no hay verificación de correo ni recuperación de contraseña. Cuando haya servidor de correo, actívalos en la consola de administración.
+
+## Realms separados por tipo de usuario
+
+`tools/gen_realms.py` genera `import/empleados-realm.json`, `import/clientes-realm.json`, `import/proveedores-realm.json` e `import/marketing-realm.json`. Se importan al arrancar solo si el realm aún no existe; para cambiar un realm ya creado, usa la consola de administración (o bórralo y vuelve a desplegar).
+Las contraseñas de los usuarios iniciales salen de `IAMAGNET_ADMIN_PASSWORD` y `IAMAGNET_TEST_PASSWORD`. Ningún secreto va en el repositorio. Todos los realms tienen el cliente público `iamagnet-web` (PKCE) y el cliente `iamagnet-backend` con `private_key_jwt`, igual que el realm `iamagnet`.
+
+| Realm | Quién | Registro | Acceso |
+|---|---|---|---|
+| `empleados` | Equipo de IAMagnet (`@iamagnet.es`) | Cerrado: los da de alta el administrador | Solo passkeys |
+| `clientes` | Usuarios de empresas cliente, agrupados en organizaciones | Cerrado: los da de alta IAMagnet | Contraseña o passkey |
+| `proveedores` | Fabricantes de software, agrupados en organizaciones | Abierto, pendiente hasta que IAMagnet asigna un rol | Contraseña o passkey |
+| `marketing` | Suscriptores de la newsletter | Abierto, con alta inmediata | Contraseña o passkey |
+
+### `empleados`: acceso sin contraseña
+
+- Flujo del navegador `navegador sin contraseña`:
+  1. Primero, la sesión existente.
+  2. Después, el formulario de correo con passkeys: el navegador ofrece las passkeys guardadas al cargar la página (mediación `optional`), en el autocompletado del campo, o con el botón «Iniciar sesión con passkey».
+  3. Si la cuenta ya tiene passkey y el usuario escribe su correo, se le pide la passkey o un código de recuperación, nunca la contraseña.
+  4. Solo si la cuenta aún no tiene passkey se pide la contraseña inicial que entrega el administrador. Justo después, Keycloak obliga a registrar una passkey y a guardar 12 códigos de recuperación. Desde ese momento la contraseña ya no se acepta.
+- Política de passkeys: credencial descubrible obligatoria, verificación del usuario obligatoria (huella, cara o PIN), ES256 y RS256, sin repetir autenticador y passkeys sincronizadas o de dispositivo (también desde el móvil con QR).
+- Acciones obligatorias por defecto para usuarios nuevos: «Registrar passkey» y «Códigos de recuperación». Están desactivadas la contraseña, la OTP y la verificación de correo (no hay SMTP).
+- Cada empleado gestiona sus passkeys y códigos en https://keycloak-8s55.onrender.com/realms/empleados/account (Acceso a la cuenta → Inicio de sesión). Si alguien pierde todos sus dispositivos y códigos, el administrador borra sus credenciales en la consola, le pone una contraseña inicial nueva y le añade la acción «Registrar passkey».
+- Roles: `admin` (incluye `trabajador`) y `trabajador`.
+
+### `clientes`
+
+- Organizaciones activadas: cada empresa cliente es una organización y sus usuarios son miembros. El ámbito `organization` añade la empresa al token, así la web filtra sus datos.
+- Roles:
+  - `cliente`: relación, contratos, proyectos, documentos y servicio.
+  - `cliente-finanzas`: además, facturas.
+  - `cliente-responsable`: además, aceptar entregables y gestionar los usuarios de su empresa.
+- Los permisos van como roles del cliente `iamagnet-web` en el claim `permisos`: `relacion:ver`, `contratos:ver`, `proyectos:ver`, `documentos:ver`, `facturas:ver`, `servicio:ver`, `servicio:abrir`, `aceptaciones:firmar` y `usuarios-empresa:gestionar`.
+
+### `proveedores`
+
+- Organizaciones activadas: cada fabricante es una organización. El registro pide producto y web, y el usuario queda pendiente hasta que IAMagnet le asigna `proveedor` o `proveedor-responsable`.
+- Permisos:
+  - `proveedor`: `partnership:ver`, `oportunidades:ver`, `certificaciones:ver`, `benchmark:revisar` (su ficha del benchmark, para proponer correcciones con documentación oficial), `materiales:ver`, `laboratorio:ver` y `escalados:abrir`.
+  - `proveedor-responsable`: además, `partnership:gestionar` y `oportunidades:registrar`.
+
+### `marketing`
+
+- Registro abierto con correo de empresa, sector y consentimiento expreso para la newsletter.
+- Todo usuario nuevo recibe `suscriptor` (`newsletter:recibir` y `formacion-basica:ver`): formación básica de conceptos eIDAS, no la formación interna. Sesión recordada 30 días.

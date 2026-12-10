@@ -1,0 +1,261 @@
+{
+ "realm": "marketing",
+ "enabled": true,
+ "displayName": "IAMagnet · Newsletter y formación eIDAS",
+ "displayNameHtml": "<span style=\"font-weight:800;letter-spacing:-.02em\"><span style=\"color:#d7262e\">IAM</span>agnet</span><br><span style=\"font-size:.55em;font-weight:600\">Ideas for <span style=\"color:#d7262e\">eIDAS</span></span><br><span style=\"font-size:.45em;font-weight:600;color:#5b646e\">Newsletter y formación eIDAS</span>",
+ "registrationAllowed": true,
+ "registrationEmailAsUsername": true,
+ "loginWithEmailAllowed": true,
+ "duplicateEmailsAllowed": false,
+ "verifyEmail": false,
+ "resetPasswordAllowed": false,
+ "rememberMe": true,
+ "editUsernameAllowed": false,
+ "bruteForceProtected": true,
+ "failureFactor": 10,
+ "permanentLockout": false,
+ "maxFailureWaitSeconds": 900,
+ "waitIncrementSeconds": 60,
+ "passwordPolicy": "length(8) and notUsername and notEmail",
+ "internationalizationEnabled": true,
+ "supportedLocales": [
+  "es",
+  "ca",
+  "en",
+  "fr"
+ ],
+ "defaultLocale": "es",
+ "sslRequired": "external",
+ "accessTokenLifespan": 300,
+ "ssoSessionIdleTimeout": 86400,
+ "ssoSessionMaxLifespan": 2592000,
+ "revokeRefreshToken": true,
+ "refreshTokenMaxReuse": 0,
+ "webAuthnPolicyPasswordlessRpEntityName": "IAMagnet",
+ "webAuthnPolicyPasswordlessSignatureAlgorithms": [
+  "ES256",
+  "RS256"
+ ],
+ "webAuthnPolicyPasswordlessRpId": "",
+ "webAuthnPolicyPasswordlessAttestationConveyancePreference": "none",
+ "webAuthnPolicyPasswordlessAuthenticatorAttachment": "not specified",
+ "webAuthnPolicyPasswordlessRequireResidentKey": "Yes",
+ "webAuthnPolicyPasswordlessUserVerificationRequirement": "required",
+ "webAuthnPolicyPasswordlessCreateTimeout": 0,
+ "webAuthnPolicyPasswordlessAvoidSameAuthenticatorRegister": true,
+ "webAuthnPolicyPasswordlessAcceptableAaguids": [],
+ "webAuthnPolicyPasswordlessExtraOrigins": [],
+ "webAuthnPolicyPasswordlessPasskeysEnabled": true,
+ "webAuthnPolicyPasswordlessMediation": "conditional",
+ "ssoSessionIdleTimeoutRememberMe": 2592000,
+ "ssoSessionMaxLifespanRememberMe": 2592000,
+ "roles": {
+  "realm": [
+   {
+    "name": "suscriptor",
+    "description": "Suscriptor de la newsletter con acceso a la formación básica de eIDAS",
+    "composite": true,
+    "composites": {
+     "client": {
+      "iamagnet-web": [
+       "newsletter:recibir",
+       "formacion-basica:ver"
+      ]
+     }
+    }
+   },
+   {
+    "name": "user",
+    "description": "Usuario del realm"
+   }
+  ],
+  "client": {
+   "iamagnet-web": [
+    {
+     "name": "newsletter:recibir",
+     "description": "Recibir la newsletter de IAMagnet",
+     "clientRole": true
+    },
+    {
+     "name": "formacion-basica:ver",
+     "description": "Formación básica de conceptos eIDAS 2 y EUDI Wallet (no incluye la formación interna)",
+     "clientRole": true
+    }
+   ]
+  }
+ },
+ "defaultRole": {
+  "name": "default-roles-marketing",
+  "composite": true,
+  "composites": {
+   "realm": [
+    "user",
+    "offline_access",
+    "uma_authorization",
+    "suscriptor"
+   ]
+  }
+ },
+ "clients": [
+  {
+   "clientId": "iamagnet-web",
+   "name": "Web de IAMagnet",
+   "description": "Newsletter y formación básica de eIDAS",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "rootUrl": "https://iamagnet-demo.onrender.com",
+   "baseUrl": "/",
+   "redirectUris": [
+    "https://iamagnet-demo.onrender.com/auth/callback",
+    "http://localhost:8080/auth/callback"
+   ],
+   "webOrigins": [
+    "https://iamagnet-demo.onrender.com",
+    "http://localhost:8080"
+   ],
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*"
+   },
+   "protocolMappers": [
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "company",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "company",
+      "claim.name": "company",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "jobTitle",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "jobTitle",
+      "claim.name": "job_title",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "permisos",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "iamagnet-web",
+      "claim.name": "permisos",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "iamagnet-backend",
+   "name": "Backend de la web de IAMagnet (gestión de altas)",
+   "enabled": true,
+   "publicClient": false,
+   "clientAuthenticatorType": "client-jwt",
+   "standardFlowEnabled": false,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": true,
+   "protocol": "openid-connect",
+   "attributes": {
+    "use.jwks.url": "true",
+    "jwks.url": "https://iamagnet-demo.onrender.com/api/backend/jwks",
+    "token.endpoint.auth.signing.alg": "RS256"
+   }
+  }
+ ],
+ "users": [
+  {
+   "username": "suscriptor.prueba@iamagnet.es",
+   "email": "suscriptor.prueba@iamagnet.es",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Prueba",
+   "lastName": "Suscriptor",
+   "attributes": {
+    "company": [
+     "Empresa de prueba"
+    ],
+    "jobTitle": [
+     "Responsable de transformación digital"
+    ],
+    "newsletterConsent": [
+     "si"
+    ],
+    "interests": [
+     "banca"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_TEST_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "default-roles-marketing"
+   ]
+  },
+  {
+   "username": "service-account-iamagnet-backend",
+   "enabled": true,
+   "serviceAccountClientId": "iamagnet-backend",
+   "clientRoles": {
+    "realm-management": [
+     "view-users",
+     "manage-users",
+     "query-users",
+     "view-realm"
+    ]
+   }
+  }
+ ],
+ "components": {
+  "org.keycloak.userprofile.UserProfileProvider": [
+   {
+    "providerId": "declarative-user-profile",
+    "subComponents": {},
+    "config": {
+     "kc.user.profile.config": [
+      "{\"unmanagedAttributePolicy\": \"ADMIN_EDIT\", \"attributes\": [{\"name\": \"username\", \"displayName\": \"Usuario\", \"validations\": {\"length\": {\"min\": 3, \"max\": 255}, \"username-prohibited-characters\": {}, \"up-username-not-idn-homograph\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false}, {\"name\": \"email\", \"displayName\": \"Correo de empresa\", \"validations\": {\"email\": {}, \"length\": {\"max\": 254}, \"pattern\": {\"pattern\": \"^(?i)(alexrgteleco@gmail\\\\.com|[a-z0-9._%+-]+@(?!(?:gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|rocketmail|icloud|me|mac|aol|gmx|proton|protonmail|pm|tutanota|tuta|zoho|zohomail|yandex|mail|email|yopmail|mailinator|guerrillamail|terra|movistar|telefonica|orange|wanadoo|jazztel|vodafone|ono|ya|euskaltel|telecable)\\\\.)(?:[a-z0-9-]+\\\\.)+(?:es|cat|eus|gal)|[a-z0-9._%+-]+@(?:[a-z0-9-]+\\\\.)*(?:santander|gruposantander|bbva|caixabank|bancsabadell|bankinter|abanca|ibercaja|cajamar|kutxabank|telefonica|iberdrola|repsol|inditex|mapfre|naturgy|endesa|ferrovial|acciona|amadeus|indracompany|minsait|renfe|iberia|redeia|cellnextelecom|grifols|cepsa|moeveglobal|aena|mercadona|elcorteingles|melia|sacyr|prosegur|securitasdirect|masorange|lineadirecta|mutua|sanitas|santalucia|grupocatalanaoccidente)\\\\.com)$\", \"error-message\": \"Usa un correo válido para este acceso.\"}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}, \"annotations\": {\"inputType\": \"html5-email\", \"inputHelperTextBefore\": \"Correo de tu empresa. No se admiten correos gratuitos o personales.\"}}, {\"name\": \"firstName\", \"displayName\": \"Nombre\", \"validations\": {\"length\": {\"min\": 2, \"max\": 80}, \"person-name-prohibited-characters\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}}, {\"name\": \"lastName\", \"displayName\": \"Apellidos\", \"validations\": {\"length\": {\"max\": 80}, \"person-name-prohibited-characters\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}}, {\"name\": \"jobTitle\", \"displayName\": \"Cargo\", \"validations\": {\"length\": {\"max\": 80}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false}, {\"name\": \"company\", \"displayName\": \"Empresa\", \"validations\": {\"length\": {\"min\": 2, \"max\": 120}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}}, {\"name\": \"interests\", \"displayName\": \"Sector\", \"validations\": {\"options\": {\"options\": [\"banca\", \"seguros\", \"telecomunicaciones\", \"energia\", \"salud\", \"comercio\", \"transporte\", \"otro\"]}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": true, \"annotations\": {\"inputType\": \"multiselect\", \"inputOptionLabels\": {\"banca\": \"Banca\", \"seguros\": \"Seguros\", \"telecomunicaciones\": \"Telecomunicaciones\", \"energia\": \"Energía\", \"salud\": \"Salud\", \"comercio\": \"Comercio\", \"transporte\": \"Transporte\", \"otro\": \"Otro\"}}}, {\"name\": \"newsletterConsent\", \"displayName\": \"Newsletter\", \"validations\": {\"options\": {\"options\": [\"si\"]}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": true, \"required\": {\"roles\": [\"user\"]}, \"annotations\": {\"inputType\": \"multiselect-checkboxes\", \"inputOptionLabels\": {\"si\": \"Quiero recibir la newsletter de IAMagnet y acceder a su formación básica de eIDAS. Puedo darme de baja en cualquier momento.\"}}}], \"groups\": []}"
+     ]
+    }
+   }
+  ]
+ }
+}

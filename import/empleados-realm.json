@@ -1,0 +1,551 @@
+{
+ "realm": "empleados",
+ "enabled": true,
+ "displayName": "IAMagnet · Empleados",
+ "displayNameHtml": "<span style=\"font-weight:800;letter-spacing:-.02em\"><span style=\"color:#d7262e\">IAM</span>agnet</span><br><span style=\"font-size:.55em;font-weight:600\">Ideas for <span style=\"color:#d7262e\">eIDAS</span></span><br><span style=\"font-size:.45em;font-weight:600;color:#5b646e\">Empleados</span>",
+ "registrationAllowed": false,
+ "registrationEmailAsUsername": true,
+ "loginWithEmailAllowed": true,
+ "duplicateEmailsAllowed": false,
+ "verifyEmail": false,
+ "resetPasswordAllowed": false,
+ "rememberMe": false,
+ "editUsernameAllowed": false,
+ "bruteForceProtected": true,
+ "failureFactor": 5,
+ "permanentLockout": false,
+ "maxFailureWaitSeconds": 900,
+ "waitIncrementSeconds": 60,
+ "passwordPolicy": "length(8) and notUsername and notEmail",
+ "internationalizationEnabled": true,
+ "supportedLocales": [
+  "es",
+  "ca",
+  "en",
+  "fr"
+ ],
+ "defaultLocale": "es",
+ "sslRequired": "external",
+ "accessTokenLifespan": 300,
+ "ssoSessionIdleTimeout": 28800,
+ "ssoSessionMaxLifespan": 36000,
+ "revokeRefreshToken": true,
+ "refreshTokenMaxReuse": 0,
+ "webAuthnPolicyPasswordlessRpEntityName": "IAMagnet",
+ "webAuthnPolicyPasswordlessSignatureAlgorithms": [
+  "ES256",
+  "RS256"
+ ],
+ "webAuthnPolicyPasswordlessRpId": "",
+ "webAuthnPolicyPasswordlessAttestationConveyancePreference": "none",
+ "webAuthnPolicyPasswordlessAuthenticatorAttachment": "not specified",
+ "webAuthnPolicyPasswordlessRequireResidentKey": "Yes",
+ "webAuthnPolicyPasswordlessUserVerificationRequirement": "required",
+ "webAuthnPolicyPasswordlessCreateTimeout": 0,
+ "webAuthnPolicyPasswordlessAvoidSameAuthenticatorRegister": true,
+ "webAuthnPolicyPasswordlessAcceptableAaguids": [],
+ "webAuthnPolicyPasswordlessExtraOrigins": [],
+ "webAuthnPolicyPasswordlessPasskeysEnabled": true,
+ "webAuthnPolicyPasswordlessMediation": "optional",
+ "browserFlow": "navegador sin contraseña",
+ "authenticationFlows": [
+  {
+   "alias": "navegador sin contraseña",
+   "description": "Passkeys como único método: sesión existente, o usuario + passkey. La contraseña solo sirve una vez, para dar de alta la primera passkey.",
+   "providerId": "basic-flow",
+   "topLevel": true,
+   "builtIn": false,
+   "authenticationExecutions": [
+    {
+     "requirement": "ALTERNATIVE",
+     "priority": 10,
+     "userSetupAllowed": false,
+     "authenticatorFlow": false,
+     "authenticator": "auth-cookie"
+    },
+    {
+     "requirement": "ALTERNATIVE",
+     "priority": 20,
+     "userSetupAllowed": false,
+     "authenticatorFlow": true,
+     "flowAlias": "sin contraseña - formularios"
+    }
+   ]
+  },
+  {
+   "alias": "sin contraseña - formularios",
+   "description": "Correo con autocompletado de passkeys (conditional UI) y botón «Iniciar sesión con passkey»",
+   "providerId": "basic-flow",
+   "topLevel": false,
+   "builtIn": false,
+   "authenticationExecutions": [
+    {
+     "requirement": "REQUIRED",
+     "priority": 10,
+     "userSetupAllowed": false,
+     "authenticatorFlow": false,
+     "authenticator": "auth-username-form"
+    },
+    {
+     "requirement": "CONDITIONAL",
+     "priority": 20,
+     "userSetupAllowed": false,
+     "authenticatorFlow": true,
+     "flowAlias": "sin contraseña - si no usó passkey"
+    }
+   ]
+  },
+  {
+   "alias": "sin contraseña - si no usó passkey",
+   "description": "Solo si el usuario escribió el correo en lugar de elegir una passkey",
+   "providerId": "basic-flow",
+   "topLevel": false,
+   "builtIn": false,
+   "authenticationExecutions": [
+    {
+     "requirement": "REQUIRED",
+     "priority": 10,
+     "userSetupAllowed": false,
+     "authenticatorFlow": false,
+     "authenticator": "conditional-credential",
+     "authenticatorConfig": "no ha usado passkey"
+    },
+    {
+     "requirement": "CONDITIONAL",
+     "priority": 20,
+     "userSetupAllowed": false,
+     "authenticatorFlow": true,
+     "flowAlias": "sin contraseña - cuenta con passkey"
+    },
+    {
+     "requirement": "CONDITIONAL",
+     "priority": 30,
+     "userSetupAllowed": false,
+     "authenticatorFlow": true,
+     "flowAlias": "sin contraseña - alta inicial"
+    }
+   ]
+  },
+  {
+   "alias": "sin contraseña - cuenta con passkey",
+   "description": "La cuenta ya tiene passkey: se pide la passkey (o un código de recuperación); nunca la contraseña",
+   "providerId": "basic-flow",
+   "topLevel": false,
+   "builtIn": false,
+   "authenticationExecutions": [
+    {
+     "requirement": "REQUIRED",
+     "priority": 10,
+     "userSetupAllowed": false,
+     "authenticatorFlow": false,
+     "authenticator": "conditional-user-configured"
+    },
+    {
+     "requirement": "ALTERNATIVE",
+     "priority": 20,
+     "userSetupAllowed": false,
+     "authenticatorFlow": false,
+     "authenticator": "webauthn-authenticator-passwordless"
+    },
+    {
+     "requirement": "ALTERNATIVE",
+     "priority": 30,
+     "userSetupAllowed": false,
+     "authenticatorFlow": false,
+     "authenticator": "auth-recovery-authn-code-form"
+    }
+   ]
+  },
+  {
+   "alias": "sin contraseña - alta inicial",
+   "description": "Primer acceso sin passkey: contraseña de un solo uso entregada por el administrador y alta obligatoria de passkey y códigos de recuperación",
+   "providerId": "basic-flow",
+   "topLevel": false,
+   "builtIn": false,
+   "authenticationExecutions": [
+    {
+     "requirement": "REQUIRED",
+     "priority": 10,
+     "userSetupAllowed": false,
+     "authenticatorFlow": false,
+     "authenticator": "conditional-credential",
+     "authenticatorConfig": "sin passkey ni código usados"
+    },
+    {
+     "requirement": "REQUIRED",
+     "priority": 20,
+     "userSetupAllowed": false,
+     "authenticatorFlow": false,
+     "authenticator": "auth-password-form"
+    }
+   ]
+  }
+ ],
+ "authenticatorConfig": [
+  {
+   "alias": "no ha usado passkey",
+   "config": {
+    "credentials": "webauthn-passwordless",
+    "included": "false"
+   }
+  },
+  {
+   "alias": "sin passkey ni código usados",
+   "config": {
+    "credentials": "webauthn-passwordless##recovery-authn-codes",
+    "included": "false"
+   }
+  }
+ ],
+ "requiredActions": [
+  {
+   "alias": "webauthn-register-passwordless",
+   "name": "Registrar passkey",
+   "providerId": "webauthn-register-passwordless",
+   "enabled": true,
+   "defaultAction": true,
+   "priority": 10
+  },
+  {
+   "alias": "CONFIGURE_RECOVERY_AUTHN_CODES",
+   "name": "Códigos de recuperación",
+   "providerId": "CONFIGURE_RECOVERY_AUTHN_CODES",
+   "enabled": true,
+   "defaultAction": true,
+   "priority": 20,
+   "config": {
+    "warning_threshold": "4"
+   }
+  },
+  {
+   "alias": "TERMS_AND_CONDITIONS",
+   "name": "Términos y condiciones",
+   "providerId": "TERMS_AND_CONDITIONS",
+   "enabled": false,
+   "defaultAction": false,
+   "priority": 30
+  },
+  {
+   "alias": "UPDATE_PROFILE",
+   "name": "Actualizar perfil",
+   "providerId": "UPDATE_PROFILE",
+   "enabled": true,
+   "defaultAction": false,
+   "priority": 40
+  },
+  {
+   "alias": "VERIFY_PROFILE",
+   "name": "Verificar perfil",
+   "providerId": "VERIFY_PROFILE",
+   "enabled": true,
+   "defaultAction": false,
+   "priority": 50
+  },
+  {
+   "alias": "delete_credential",
+   "name": "Eliminar credencial",
+   "providerId": "delete_credential",
+   "enabled": true,
+   "defaultAction": false,
+   "priority": 60
+  },
+  {
+   "alias": "update_user_locale",
+   "name": "Idioma del usuario",
+   "providerId": "update_user_locale",
+   "enabled": true,
+   "defaultAction": false,
+   "priority": 70
+  },
+  {
+   "alias": "idp_link",
+   "name": "Vincular proveedor de identidad",
+   "providerId": "idp_link",
+   "enabled": true,
+   "defaultAction": false,
+   "priority": 80
+  },
+  {
+   "alias": "VERIFY_EMAIL",
+   "name": "Verificar correo",
+   "providerId": "VERIFY_EMAIL",
+   "enabled": false,
+   "defaultAction": false,
+   "priority": 90
+  },
+  {
+   "alias": "UPDATE_PASSWORD",
+   "name": "Actualizar contraseña",
+   "providerId": "UPDATE_PASSWORD",
+   "enabled": false,
+   "defaultAction": false,
+   "priority": 100
+  },
+  {
+   "alias": "CONFIGURE_TOTP",
+   "name": "Configurar OTP",
+   "providerId": "CONFIGURE_TOTP",
+   "enabled": false,
+   "defaultAction": false,
+   "priority": 110
+  },
+  {
+   "alias": "webauthn-register",
+   "name": "Registrar llave de seguridad (2FA)",
+   "providerId": "webauthn-register",
+   "enabled": false,
+   "defaultAction": false,
+   "priority": 120
+  },
+  {
+   "alias": "delete_account",
+   "name": "Borrar cuenta",
+   "providerId": "delete_account",
+   "enabled": false,
+   "defaultAction": false,
+   "priority": 130
+  }
+ ],
+ "roles": {
+  "realm": [
+   {
+    "name": "admin",
+    "description": "Administrador de IAMagnet",
+    "composite": true,
+    "composites": {
+     "realm": [
+      "trabajador"
+     ]
+    }
+   },
+   {
+    "name": "trabajador",
+    "description": "Trabajador interno"
+   },
+   {
+    "name": "user",
+    "description": "Usuario del realm"
+   }
+  ]
+ },
+ "defaultRole": {
+  "name": "default-roles-empleados",
+  "composite": true,
+  "composites": {
+   "realm": [
+    "user",
+    "offline_access",
+    "uma_authorization"
+   ]
+  }
+ },
+ "clients": [
+  {
+   "clientId": "iamagnet-web",
+   "name": "Web de IAMagnet",
+   "description": "Acceso de empleados al área privada",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "rootUrl": "https://iamagnet-demo.onrender.com",
+   "baseUrl": "/",
+   "redirectUris": [
+    "https://iamagnet-demo.onrender.com/auth/callback",
+    "http://localhost:8080/auth/callback"
+   ],
+   "webOrigins": [
+    "https://iamagnet-demo.onrender.com",
+    "http://localhost:8080"
+   ],
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*"
+   },
+   "protocolMappers": [
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "company",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "company",
+      "claim.name": "company",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "jobTitle",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "jobTitle",
+      "claim.name": "job_title",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "iamagnet-backend",
+   "name": "Backend de la web de IAMagnet (gestión de altas)",
+   "enabled": true,
+   "publicClient": false,
+   "clientAuthenticatorType": "client-jwt",
+   "standardFlowEnabled": false,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": true,
+   "protocol": "openid-connect",
+   "attributes": {
+    "use.jwks.url": "true",
+    "jwks.url": "https://iamagnet-demo.onrender.com/api/backend/jwks",
+    "token.endpoint.auth.signing.alg": "RS256"
+   }
+  }
+ ],
+ "users": [
+  {
+   "username": "alexrgteleco@gmail.com",
+   "email": "alexrgteleco@gmail.com",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Alejandro",
+   "lastName": "Rodríguez García",
+   "attributes": {
+    "company": [
+     "IAMagnet"
+    ],
+    "jobTitle": [
+     "Administrador"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_ADMIN_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "admin",
+    "default-roles-empleados"
+   ],
+   "requiredActions": [
+    "webauthn-register-passwordless",
+    "CONFIGURE_RECOVERY_AUTHN_CODES"
+   ]
+  },
+  {
+   "username": "admin.prueba@iamagnet.es",
+   "email": "admin.prueba@iamagnet.es",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Prueba",
+   "lastName": "Administrador",
+   "attributes": {
+    "company": [
+     "IAMagnet (pruebas)"
+    ],
+    "jobTitle": [
+     "Administrador"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_TEST_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "admin",
+    "default-roles-empleados"
+   ],
+   "requiredActions": [
+    "webauthn-register-passwordless",
+    "CONFIGURE_RECOVERY_AUTHN_CODES"
+   ]
+  },
+  {
+   "username": "trabajador.prueba@iamagnet.es",
+   "email": "trabajador.prueba@iamagnet.es",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Prueba",
+   "lastName": "Trabajador",
+   "attributes": {
+    "company": [
+     "IAMagnet (pruebas)"
+    ],
+    "jobTitle": [
+     "Consultor"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_TEST_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "trabajador",
+    "default-roles-empleados"
+   ],
+   "requiredActions": [
+    "webauthn-register-passwordless",
+    "CONFIGURE_RECOVERY_AUTHN_CODES"
+   ]
+  },
+  {
+   "username": "service-account-iamagnet-backend",
+   "enabled": true,
+   "serviceAccountClientId": "iamagnet-backend",
+   "clientRoles": {
+    "realm-management": [
+     "view-users",
+     "manage-users",
+     "query-users",
+     "view-realm"
+    ]
+   }
+  }
+ ],
+ "components": {
+  "org.keycloak.userprofile.UserProfileProvider": [
+   {
+    "providerId": "declarative-user-profile",
+    "subComponents": {},
+    "config": {
+     "kc.user.profile.config": [
+      "{\"unmanagedAttributePolicy\": \"ADMIN_EDIT\", \"attributes\": [{\"name\": \"username\", \"displayName\": \"Usuario\", \"validations\": {\"length\": {\"min\": 3, \"max\": 255}, \"username-prohibited-characters\": {}, \"up-username-not-idn-homograph\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false}, {\"name\": \"email\", \"displayName\": \"Correo de IAMagnet\", \"validations\": {\"email\": {}, \"length\": {\"max\": 254}, \"pattern\": {\"pattern\": \"^(?i)(alexrgteleco@gmail\\\\.com|[a-z0-9._%+-]+@iamagnet\\\\.es)$\", \"error-message\": \"Usa un correo válido para este acceso.\"}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}, \"annotations\": {\"inputType\": \"html5-email\", \"inputHelperTextBefore\": \"Solo cuentas de IAMagnet.\"}}, {\"name\": \"firstName\", \"displayName\": \"Nombre\", \"validations\": {\"length\": {\"min\": 2, \"max\": 80}, \"person-name-prohibited-characters\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}}, {\"name\": \"lastName\", \"displayName\": \"Apellidos\", \"validations\": {\"length\": {\"max\": 80}, \"person-name-prohibited-characters\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}}, {\"name\": \"company\", \"displayName\": \"Empresa\", \"validations\": {}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\"]}, \"multivalued\": false}, {\"name\": \"jobTitle\", \"displayName\": \"Cargo\", \"validations\": {}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\"]}, \"multivalued\": false}], \"groups\": []}"
+     ]
+    }
+   }
+  ]
+ }
+}
