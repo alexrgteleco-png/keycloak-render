@@ -42,8 +42,11 @@ ENV KC_CACHE_EMBEDDED_KEYS_MAX_COUNT=200
 # Realm «iamagnet» (web de IAMagnet): se importa al arrancar solo si aún no existe.
 # La contraseña inicial del administrador llega por la variable IAMAGNET_ADMIN_PASSWORD (no se guarda en el repositorio).
 COPY import/ /opt/keycloak/data/import/
+# Reimportación puntual: si reimport/ trae realms, se sobrescriben (se borran y se crean de nuevo) antes de arrancar.
+# Se usa una sola vez por cambio y después se vacía la carpeta, porque el plan gratuito reinicia el servicio a menudo.
+COPY reimport/ /opt/keycloak/data/reimport/
 
 EXPOSE 8080
 
 # Si no defines KC_HOSTNAME, usa la URL pública que Render inyecta (RENDER_EXTERNAL_URL)
-ENTRYPOINT ["/bin/bash", "-c", "export KC_HOSTNAME=\"${KC_HOSTNAME:-$RENDER_EXTERNAL_URL}\"; exec /opt/keycloak/bin/kc.sh start --optimized --import-realm"]
+ENTRYPOINT ["/bin/bash", "-c", "export KC_HOSTNAME=\"${KC_HOSTNAME:-$RENDER_EXTERNAL_URL}\"; if ls /opt/keycloak/data/reimport/*.json >/dev/null 2>&1; then echo 'Reimportando realms con override'; /opt/keycloak/bin/kc.sh import --optimized --dir /opt/keycloak/data/reimport --override true || echo 'Reimportacion fallida'; fi; exec /opt/keycloak/bin/kc.sh start --optimized --import-realm"]

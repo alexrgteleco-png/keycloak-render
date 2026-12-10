@@ -56,7 +56,7 @@
     "composite": true,
     "composites": {
      "client": {
-      "iamagnet-web": [
+      "portal-proveedores": [
        "partnership:ver",
        "oportunidades:ver",
        "certificaciones:ver",
@@ -74,7 +74,7 @@
     "composite": true,
     "composites": {
      "client": {
-      "iamagnet-web": [
+      "portal-proveedores": [
        "partnership:gestionar",
        "oportunidades:registrar"
       ]
@@ -90,7 +90,7 @@
    }
   ],
   "client": {
-   "iamagnet-web": [
+   "portal-proveedores": [
     {
      "name": "partnership:ver",
      "description": "Estado de la relación con IAMagnet: nivel, acuerdos, renovaciones y siguientes pasos",
@@ -217,20 +217,6 @@
       "access.token.claim": "false",
       "userinfo.token.claim": "true"
      }
-    },
-    {
-     "name": "permisos",
-     "protocol": "openid-connect",
-     "protocolMapper": "oidc-usermodel-client-role-mapper",
-     "config": {
-      "usermodel.clientRoleMapping.clientId": "iamagnet-web",
-      "claim.name": "permisos",
-      "multivalued": "true",
-      "jsonType.label": "String",
-      "id.token.claim": "true",
-      "access.token.claim": "true",
-      "userinfo.token.claim": "true"
-     }
     }
    ]
   },
@@ -250,6 +236,77 @@
     "jwks.url": "https://iamagnet-demo.onrender.com/api/backend/jwks",
     "token.endpoint.auth.signing.alg": "RS256"
    }
+  },
+  {
+   "clientId": "portal-proveedores",
+   "name": "Portal de proveedores",
+   "description": "Estado de la relación con IAMagnet, oportunidades conjuntas, certificaciones, ficha del benchmark, laboratorio y escalados.",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "rootUrl": "https://iamagnet-demo.onrender.com",
+   "baseUrl": "/apps/portal-proveedores/",
+   "alwaysDisplayInConsole": true,
+   "redirectUris": [
+    "https://iamagnet-demo.onrender.com/apps/portal-proveedores/callback",
+    "http://localhost:8080/apps/portal-proveedores/callback"
+   ],
+   "webOrigins": [
+    "https://iamagnet-demo.onrender.com",
+    "http://localhost:8080"
+   ],
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*"
+   },
+   "protocolMappers": [
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles portal-proveedores",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "portal-proveedores",
+      "claim.name": "app_roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "company",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "company",
+      "claim.name": "company",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
   }
  ],
  "organizations": [
@@ -282,6 +339,35 @@
  ],
  "users": [
   {
+   "username": "alexrgteleco@gmail.com",
+   "email": "alexrgteleco@gmail.com",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Alejandro",
+   "lastName": "Rodríguez García",
+   "attributes": {
+    "company": [
+     "IAMagnet"
+    ],
+    "jobTitle": [
+     "Administrador"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_ADMIN_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "default-roles-proveedores"
+   ],
+   "groups": [
+    "/Aplicaciones/Portal de proveedores/Acceso total"
+   ]
+  },
+  {
    "username": "proveedor.prueba@iamagnet.es",
    "email": "proveedor.prueba@iamagnet.es",
    "emailVerified": true,
@@ -307,8 +393,10 @@
     }
    ],
    "realmRoles": [
-    "proveedor-responsable",
     "default-roles-proveedores"
+   ],
+   "groups": [
+    "/Aplicaciones/Portal de proveedores/Responsable"
    ]
   },
   {
@@ -366,5 +454,85 @@
     }
    }
   ]
- }
+ },
+ "groups": [
+  {
+   "name": "Aplicaciones",
+   "subGroups": [
+    {
+     "name": "Portal de proveedores",
+     "attributes": {
+      "aplicacion": [
+       "portal-proveedores"
+      ],
+      "url": [
+       "https://iamagnet-demo.onrender.com/apps/portal-proveedores/"
+      ]
+     },
+     "subGroups": [
+      {
+       "name": "Proveedor",
+       "clientRoles": {
+        "portal-proveedores": [
+         "partnership:ver",
+         "oportunidades:ver",
+         "certificaciones:ver",
+         "benchmark:revisar",
+         "materiales:ver",
+         "laboratorio:ver",
+         "escalados:abrir"
+        ]
+       },
+       "subGroups": [],
+       "realmRoles": [
+        "proveedor"
+       ]
+      },
+      {
+       "name": "Responsable",
+       "clientRoles": {
+        "portal-proveedores": [
+         "partnership:ver",
+         "oportunidades:ver",
+         "certificaciones:ver",
+         "benchmark:revisar",
+         "materiales:ver",
+         "laboratorio:ver",
+         "escalados:abrir",
+         "partnership:gestionar",
+         "oportunidades:registrar"
+        ]
+       },
+       "subGroups": [],
+       "realmRoles": [
+        "proveedor-responsable"
+       ]
+      },
+      {
+       "name": "Acceso total",
+       "clientRoles": {
+        "portal-proveedores": [
+         "partnership:ver",
+         "partnership:gestionar",
+         "oportunidades:ver",
+         "oportunidades:registrar",
+         "certificaciones:ver",
+         "benchmark:revisar",
+         "materiales:ver",
+         "laboratorio:ver",
+         "escalados:abrir"
+        ]
+       },
+       "subGroups": [],
+       "attributes": {
+        "nota": [
+         "Acceso completo del administrador (excepción a la segregación de tareas)"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

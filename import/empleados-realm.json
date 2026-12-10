@@ -326,7 +326,276 @@
     "name": "user",
     "description": "Usuario del realm"
    }
-  ]
+  ],
+  "client": {
+   "app-crm": [
+    {
+     "name": "comercial",
+     "description": "Comercial",
+     "clientRole": true
+    },
+    {
+     "name": "preventa",
+     "description": "Preventa",
+     "clientRole": true
+    },
+    {
+     "name": "aprobador-ofertas",
+     "description": "Aprobador de ofertas",
+     "clientRole": true
+    },
+    {
+     "name": "legal",
+     "description": "Legal",
+     "clientRole": true
+    },
+    {
+     "name": "alianzas",
+     "description": "Alianzas con fabricantes",
+     "clientRole": true
+    },
+    {
+     "name": "consulta",
+     "description": "Consulta",
+     "clientRole": true
+    }
+   ],
+   "app-proyectos": [
+    {
+     "name": "jefe-proyecto",
+     "description": "Jefe de proyecto",
+     "clientRole": true
+    },
+    {
+     "name": "consultor",
+     "description": "Consultor",
+     "clientRole": true
+    },
+    {
+     "name": "aprobador-cambios",
+     "description": "Aprobador de cambios",
+     "clientRole": true
+    },
+    {
+     "name": "pmo",
+     "description": "Oficina de proyectos (PMO)",
+     "clientRole": true
+    },
+    {
+     "name": "consulta",
+     "description": "Consulta",
+     "clientRole": true
+    }
+   ],
+   "app-servicio": [
+    {
+     "name": "agente",
+     "description": "Agente de soporte",
+     "clientRole": true
+    },
+    {
+     "name": "coordinador",
+     "description": "Coordinador de servicio",
+     "clientRole": true
+    },
+    {
+     "name": "gestor-servicio",
+     "description": "Gestor del servicio",
+     "clientRole": true
+    },
+    {
+     "name": "consulta",
+     "description": "Consulta",
+     "clientRole": true
+    }
+   ],
+   "app-finanzas": [
+    {
+     "name": "facturacion",
+     "description": "Facturación",
+     "clientRole": true
+    },
+    {
+     "name": "aprobador",
+     "description": "Aprobador financiero",
+     "clientRole": true
+    },
+    {
+     "name": "tesoreria",
+     "description": "Tesorería",
+     "clientRole": true
+    },
+    {
+     "name": "contabilidad",
+     "description": "Contabilidad",
+     "clientRole": true
+    },
+    {
+     "name": "solicitante",
+     "description": "Solicitante de gastos",
+     "clientRole": true
+    },
+    {
+     "name": "consulta",
+     "description": "Consulta",
+     "clientRole": true
+    }
+   ],
+   "app-personas": [
+    {
+     "name": "empleado",
+     "description": "Empleado",
+     "clientRole": true
+    },
+    {
+     "name": "responsable",
+     "description": "Responsable de equipo",
+     "clientRole": true
+    },
+    {
+     "name": "rrhh",
+     "description": "Recursos humanos",
+     "clientRole": true
+    },
+    {
+     "name": "seleccion",
+     "description": "Selección",
+     "clientRole": true
+    },
+    {
+     "name": "consulta",
+     "description": "Consulta",
+     "clientRole": true
+    }
+   ],
+   "app-colaboracion": [
+    {
+     "name": "editor",
+     "description": "Editor",
+     "clientRole": true
+    },
+    {
+     "name": "publicador",
+     "description": "Publicador",
+     "clientRole": true
+    },
+    {
+     "name": "consulta",
+     "description": "Consulta",
+     "clientRole": true
+    }
+   ],
+   "app-seguridad": [
+    {
+     "name": "solicitante",
+     "description": "Solicitante de accesos",
+     "clientRole": true
+    },
+    {
+     "name": "aprobador-accesos",
+     "description": "Aprobador de accesos",
+     "clientRole": true
+    },
+    {
+     "name": "administrador-iam",
+     "description": "Administrador IAM",
+     "clientRole": true
+    },
+    {
+     "name": "operaciones-seguridad",
+     "description": "Operaciones de seguridad",
+     "clientRole": true
+    },
+    {
+     "name": "auditor",
+     "description": "Auditor",
+     "clientRole": true
+    }
+   ],
+   "app-cumplimiento": [
+    {
+     "name": "responsable-cumplimiento",
+     "description": "Responsable de cumplimiento",
+     "clientRole": true
+    },
+    {
+     "name": "dpd",
+     "description": "Delegado de protección de datos",
+     "clientRole": true
+    },
+    {
+     "name": "propietario-control",
+     "description": "Propietario de control",
+     "clientRole": true
+    },
+    {
+     "name": "auditor",
+     "description": "Auditor",
+     "clientRole": true
+    },
+    {
+     "name": "secretario",
+     "description": "Secretario del consejo",
+     "clientRole": true
+    }
+   ],
+   "app-plataforma": [
+    {
+     "name": "desarrollador",
+     "description": "Desarrollador",
+     "clientRole": true
+    },
+    {
+     "name": "aprobador-release",
+     "description": "Aprobador de versiones",
+     "clientRole": true
+    },
+    {
+     "name": "operador-laboratorio",
+     "description": "Operador del laboratorio",
+     "clientRole": true
+    },
+    {
+     "name": "consulta",
+     "description": "Consulta",
+     "clientRole": true
+    }
+   ],
+   "app-direccion": [
+    {
+     "name": "marketing",
+     "description": "Marketing",
+     "clientRole": true
+    },
+    {
+     "name": "aprobador-contenidos",
+     "description": "Aprobador de contenidos",
+     "clientRole": true
+    },
+    {
+     "name": "direccion",
+     "description": "Dirección",
+     "clientRole": true
+    },
+    {
+     "name": "consulta",
+     "description": "Consulta",
+     "clientRole": true
+    }
+   ],
+   "app-monitor": [
+    {
+     "name": "auditor",
+     "description": "Auditor de trazas",
+     "clientRole": true
+    },
+    {
+     "name": "responsable-monitor",
+     "description": "Responsable de monitorización",
+     "clientRole": true
+    }
+   ]
+  }
  },
  "defaultRole": {
   "name": "default-roles-empleados",
@@ -425,6 +694,998 @@
     "jwks.url": "https://iamagnet-demo.onrender.com/api/backend/jwks",
     "token.endpoint.auth.signing.alg": "RS256"
    }
+  },
+  {
+   "clientId": "app-lanzador",
+   "name": "Mis aplicaciones",
+   "description": "Acceso a todas las aplicaciones de IAMagnet que tienes asignadas.",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "rootUrl": "https://iamagnet-demo.onrender.com",
+   "baseUrl": "/apps/lanzador/",
+   "alwaysDisplayInConsole": true,
+   "redirectUris": [
+    "https://iamagnet-demo.onrender.com/apps/lanzador/callback",
+    "http://localhost:8080/apps/lanzador/callback"
+   ],
+   "webOrigins": [
+    "https://iamagnet-demo.onrender.com",
+    "http://localhost:8080"
+   ],
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*"
+   },
+   "protocolMappers": [
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles crm",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-crm",
+      "claim.name": "apps.crm",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles proyectos",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-proyectos",
+      "claim.name": "apps.proyectos",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles servicio",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-servicio",
+      "claim.name": "apps.servicio",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles finanzas",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-finanzas",
+      "claim.name": "apps.finanzas",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles personas",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-personas",
+      "claim.name": "apps.personas",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles colaboracion",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-colaboracion",
+      "claim.name": "apps.colaboracion",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles seguridad",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-seguridad",
+      "claim.name": "apps.seguridad",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles cumplimiento",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-cumplimiento",
+      "claim.name": "apps.cumplimiento",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles plataforma",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-plataforma",
+      "claim.name": "apps.plataforma",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles direccion",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-direccion",
+      "claim.name": "apps.direccion",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles monitor",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-monitor",
+      "claim.name": "apps.monitor",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "company",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "company",
+      "claim.name": "company",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "app-crm",
+   "name": "Comercial y clientes",
+   "description": "Cuentas, contactos, oportunidades, propuestas, contratos y relaciones con fabricantes.",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "rootUrl": "https://iamagnet-demo.onrender.com",
+   "baseUrl": "/apps/crm/",
+   "alwaysDisplayInConsole": false,
+   "redirectUris": [
+    "https://iamagnet-demo.onrender.com/apps/crm/callback",
+    "http://localhost:8080/apps/crm/callback"
+   ],
+   "webOrigins": [
+    "https://iamagnet-demo.onrender.com",
+    "http://localhost:8080"
+   ],
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*"
+   },
+   "protocolMappers": [
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles crm",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-crm",
+      "claim.name": "app_roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "company",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "company",
+      "claim.name": "company",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "app-proyectos",
+   "name": "Entrega de proyectos",
+   "description": "Proyectos, hitos y entregables, riesgos, cambios de alcance, horas y asignaciones.",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "rootUrl": "https://iamagnet-demo.onrender.com",
+   "baseUrl": "/apps/proyectos/",
+   "alwaysDisplayInConsole": false,
+   "redirectUris": [
+    "https://iamagnet-demo.onrender.com/apps/proyectos/callback",
+    "http://localhost:8080/apps/proyectos/callback"
+   ],
+   "webOrigins": [
+    "https://iamagnet-demo.onrender.com",
+    "http://localhost:8080"
+   ],
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*"
+   },
+   "protocolMappers": [
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles proyectos",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-proyectos",
+      "claim.name": "app_roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "company",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "company",
+      "claim.name": "company",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "app-servicio",
+   "name": "Servicio y soporte",
+   "description": "Incidencias y peticiones con niveles de servicio, guardias e informes al cliente.",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "rootUrl": "https://iamagnet-demo.onrender.com",
+   "baseUrl": "/apps/servicio/",
+   "alwaysDisplayInConsole": false,
+   "redirectUris": [
+    "https://iamagnet-demo.onrender.com/apps/servicio/callback",
+    "http://localhost:8080/apps/servicio/callback"
+   ],
+   "webOrigins": [
+    "https://iamagnet-demo.onrender.com",
+    "http://localhost:8080"
+   ],
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*"
+   },
+   "protocolMappers": [
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles servicio",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-servicio",
+      "claim.name": "app_roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "company",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "company",
+      "claim.name": "company",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "app-finanzas",
+   "name": "Finanzas y administración",
+   "description": "Facturas, cobros, gastos, pagos a proveedores y rentabilidad por proyecto.",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "rootUrl": "https://iamagnet-demo.onrender.com",
+   "baseUrl": "/apps/finanzas/",
+   "alwaysDisplayInConsole": false,
+   "redirectUris": [
+    "https://iamagnet-demo.onrender.com/apps/finanzas/callback",
+    "http://localhost:8080/apps/finanzas/callback"
+   ],
+   "webOrigins": [
+    "https://iamagnet-demo.onrender.com",
+    "http://localhost:8080"
+   ],
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*"
+   },
+   "protocolMappers": [
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles finanzas",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-finanzas",
+      "claim.name": "app_roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "company",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "company",
+      "claim.name": "company",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "app-personas",
+   "name": "Personas",
+   "description": "Expedientes, ausencias, registro de jornada, competencias y certificaciones, selección y formación.",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "rootUrl": "https://iamagnet-demo.onrender.com",
+   "baseUrl": "/apps/personas/",
+   "alwaysDisplayInConsole": false,
+   "redirectUris": [
+    "https://iamagnet-demo.onrender.com/apps/personas/callback",
+    "http://localhost:8080/apps/personas/callback"
+   ],
+   "webOrigins": [
+    "https://iamagnet-demo.onrender.com",
+    "http://localhost:8080"
+   ],
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*"
+   },
+   "protocolMappers": [
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles personas",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-personas",
+      "claim.name": "app_roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "company",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "company",
+      "claim.name": "company",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "app-colaboracion",
+   "name": "Colaboración",
+   "description": "Registro documental por cliente, procedimientos y wiki, y tablón interno.",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "rootUrl": "https://iamagnet-demo.onrender.com",
+   "baseUrl": "/apps/colaboracion/",
+   "alwaysDisplayInConsole": false,
+   "redirectUris": [
+    "https://iamagnet-demo.onrender.com/apps/colaboracion/callback",
+    "http://localhost:8080/apps/colaboracion/callback"
+   ],
+   "webOrigins": [
+    "https://iamagnet-demo.onrender.com",
+    "http://localhost:8080"
+   ],
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*"
+   },
+   "protocolMappers": [
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles colaboracion",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-colaboracion",
+      "claim.name": "app_roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "company",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "company",
+      "claim.name": "company",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "app-seguridad",
+   "name": "Identidad y seguridad interna",
+   "description": "Solicitudes y revisiones de acceso, matriz de segregación de tareas, activos, secretos, vulnerabilidades y copias.",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "rootUrl": "https://iamagnet-demo.onrender.com",
+   "baseUrl": "/apps/seguridad/",
+   "alwaysDisplayInConsole": false,
+   "redirectUris": [
+    "https://iamagnet-demo.onrender.com/apps/seguridad/callback",
+    "http://localhost:8080/apps/seguridad/callback"
+   ],
+   "webOrigins": [
+    "https://iamagnet-demo.onrender.com",
+    "http://localhost:8080"
+   ],
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*"
+   },
+   "protocolMappers": [
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles seguridad",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-seguridad",
+      "claim.name": "app_roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "company",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "company",
+      "claim.name": "company",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "app-cumplimiento",
+   "name": "Cumplimiento y gobierno",
+   "description": "RGPD, riesgos, controles ISO 27001 o ENS, auditorías, riesgo de proveedores y gobierno societario.",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "rootUrl": "https://iamagnet-demo.onrender.com",
+   "baseUrl": "/apps/cumplimiento/",
+   "alwaysDisplayInConsole": false,
+   "redirectUris": [
+    "https://iamagnet-demo.onrender.com/apps/cumplimiento/callback",
+    "http://localhost:8080/apps/cumplimiento/callback"
+   ],
+   "webOrigins": [
+    "https://iamagnet-demo.onrender.com",
+    "http://localhost:8080"
+   ],
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*"
+   },
+   "protocolMappers": [
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles cumplimiento",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-cumplimiento",
+      "claim.name": "app_roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "company",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "company",
+      "claim.name": "company",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "app-plataforma",
+   "name": "Plataforma técnica",
+   "description": "Catálogo de activos reutilizables, versiones, reservas del laboratorio y observatorio de mercado.",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "rootUrl": "https://iamagnet-demo.onrender.com",
+   "baseUrl": "/apps/plataforma/",
+   "alwaysDisplayInConsole": false,
+   "redirectUris": [
+    "https://iamagnet-demo.onrender.com/apps/plataforma/callback",
+    "http://localhost:8080/apps/plataforma/callback"
+   ],
+   "webOrigins": [
+    "https://iamagnet-demo.onrender.com",
+    "http://localhost:8080"
+   ],
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*"
+   },
+   "protocolMappers": [
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles plataforma",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-plataforma",
+      "claim.name": "app_roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "company",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "company",
+      "claim.name": "company",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "app-direccion",
+   "name": "Marketing y dirección",
+   "description": "Campañas y newsletter, contenidos web, leads y cuadro de mando de dirección.",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "rootUrl": "https://iamagnet-demo.onrender.com",
+   "baseUrl": "/apps/direccion/",
+   "alwaysDisplayInConsole": false,
+   "redirectUris": [
+    "https://iamagnet-demo.onrender.com/apps/direccion/callback",
+    "http://localhost:8080/apps/direccion/callback"
+   ],
+   "webOrigins": [
+    "https://iamagnet-demo.onrender.com",
+    "http://localhost:8080"
+   ],
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*"
+   },
+   "protocolMappers": [
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles direccion",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-direccion",
+      "claim.name": "app_roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "company",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "company",
+      "claim.name": "company",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "app-monitor",
+   "name": "Monitorización",
+   "description": "Trazas de todas las acciones y del uso de las APIs de todas las aplicaciones.",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "rootUrl": "https://iamagnet-demo.onrender.com",
+   "baseUrl": "/apps/monitor/",
+   "alwaysDisplayInConsole": false,
+   "redirectUris": [
+    "https://iamagnet-demo.onrender.com/apps/monitor/callback",
+    "http://localhost:8080/apps/monitor/callback"
+   ],
+   "webOrigins": [
+    "https://iamagnet-demo.onrender.com",
+    "http://localhost:8080"
+   ],
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*"
+   },
+   "protocolMappers": [
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles monitor",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-monitor",
+      "claim.name": "app_roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "company",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "company",
+      "claim.name": "company",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
   }
  ],
  "users": [
@@ -457,6 +1718,19 @@
    "requiredActions": [
     "webauthn-register-passwordless",
     "CONFIGURE_RECOVERY_AUTHN_CODES"
+   ],
+   "groups": [
+    "/Aplicaciones/Comercial y clientes/Acceso total",
+    "/Aplicaciones/Entrega de proyectos/Acceso total",
+    "/Aplicaciones/Servicio y soporte/Acceso total",
+    "/Aplicaciones/Finanzas y administración/Acceso total",
+    "/Aplicaciones/Personas/Acceso total",
+    "/Aplicaciones/Colaboración/Acceso total",
+    "/Aplicaciones/Identidad y seguridad interna/Acceso total",
+    "/Aplicaciones/Cumplimiento y gobierno/Acceso total",
+    "/Aplicaciones/Plataforma técnica/Acceso total",
+    "/Aplicaciones/Marketing y dirección/Acceso total",
+    "/Aplicaciones/Monitorización/Acceso total"
    ]
   },
   {
@@ -488,6 +1762,19 @@
    "requiredActions": [
     "webauthn-register-passwordless",
     "CONFIGURE_RECOVERY_AUTHN_CODES"
+   ],
+   "groups": [
+    "/Aplicaciones/Comercial y clientes/Acceso total",
+    "/Aplicaciones/Entrega de proyectos/Acceso total",
+    "/Aplicaciones/Servicio y soporte/Acceso total",
+    "/Aplicaciones/Finanzas y administración/Acceso total",
+    "/Aplicaciones/Personas/Acceso total",
+    "/Aplicaciones/Colaboración/Acceso total",
+    "/Aplicaciones/Identidad y seguridad interna/Acceso total",
+    "/Aplicaciones/Cumplimiento y gobierno/Acceso total",
+    "/Aplicaciones/Plataforma técnica/Acceso total",
+    "/Aplicaciones/Marketing y dirección/Acceso total",
+    "/Aplicaciones/Monitorización/Acceso total"
    ]
   },
   {
@@ -519,6 +1806,390 @@
    "requiredActions": [
     "webauthn-register-passwordless",
     "CONFIGURE_RECOVERY_AUTHN_CODES"
+   ],
+   "groups": [
+    "/Aplicaciones/Entrega de proyectos/Consultor",
+    "/Aplicaciones/Personas/Empleado",
+    "/Aplicaciones/Finanzas y administración/Solicitante de gastos",
+    "/Aplicaciones/Colaboración/Editor"
+   ]
+  },
+  {
+   "username": "comercial.prueba@iamagnet.es",
+   "email": "comercial.prueba@iamagnet.es",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Prueba",
+   "lastName": "Comercial",
+   "attributes": {
+    "company": [
+     "IAMagnet (pruebas)"
+    ],
+    "jobTitle": [
+     "Comercial"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_TEST_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "trabajador",
+    "default-roles-empleados"
+   ],
+   "requiredActions": [
+    "webauthn-register-passwordless",
+    "CONFIGURE_RECOVERY_AUTHN_CODES"
+   ],
+   "groups": [
+    "/Aplicaciones/Comercial y clientes/Comercial",
+    "/Aplicaciones/Entrega de proyectos/Consulta",
+    "/Aplicaciones/Finanzas y administración/Solicitante de gastos",
+    "/Aplicaciones/Personas/Empleado",
+    "/Aplicaciones/Colaboración/Editor",
+    "/Aplicaciones/Identidad y seguridad interna/Solicitante de accesos",
+    "/Aplicaciones/Marketing y dirección/Marketing"
+   ]
+  },
+  {
+   "username": "aprobador.prueba@iamagnet.es",
+   "email": "aprobador.prueba@iamagnet.es",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Prueba",
+   "lastName": "Aprobador",
+   "attributes": {
+    "company": [
+     "IAMagnet (pruebas)"
+    ],
+    "jobTitle": [
+     "Director de operaciones"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_TEST_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "trabajador",
+    "default-roles-empleados"
+   ],
+   "requiredActions": [
+    "webauthn-register-passwordless",
+    "CONFIGURE_RECOVERY_AUTHN_CODES"
+   ],
+   "groups": [
+    "/Aplicaciones/Comercial y clientes/Aprobador de ofertas",
+    "/Aplicaciones/Entrega de proyectos/Aprobador de cambios",
+    "/Aplicaciones/Finanzas y administración/Aprobador financiero",
+    "/Aplicaciones/Personas/Responsable de equipo",
+    "/Aplicaciones/Colaboración/Publicador",
+    "/Aplicaciones/Identidad y seguridad interna/Aprobador de accesos",
+    "/Aplicaciones/Plataforma técnica/Aprobador de versiones",
+    "/Aplicaciones/Marketing y dirección/Aprobador de contenidos",
+    "/Aplicaciones/Marketing y dirección/Dirección"
+   ]
+  },
+  {
+   "username": "jefeproyecto.prueba@iamagnet.es",
+   "email": "jefeproyecto.prueba@iamagnet.es",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Prueba",
+   "lastName": "Jefe de proyecto",
+   "attributes": {
+    "company": [
+     "IAMagnet (pruebas)"
+    ],
+    "jobTitle": [
+     "Jefe de proyecto"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_TEST_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "trabajador",
+    "default-roles-empleados"
+   ],
+   "requiredActions": [
+    "webauthn-register-passwordless",
+    "CONFIGURE_RECOVERY_AUTHN_CODES"
+   ],
+   "groups": [
+    "/Aplicaciones/Entrega de proyectos/Jefe de proyecto",
+    "/Aplicaciones/Comercial y clientes/Preventa",
+    "/Aplicaciones/Servicio y soporte/Coordinador de servicio",
+    "/Aplicaciones/Finanzas y administración/Solicitante de gastos",
+    "/Aplicaciones/Personas/Responsable de equipo",
+    "/Aplicaciones/Identidad y seguridad interna/Solicitante de accesos"
+   ]
+  },
+  {
+   "username": "consultor.prueba@iamagnet.es",
+   "email": "consultor.prueba@iamagnet.es",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Prueba",
+   "lastName": "Consultor",
+   "attributes": {
+    "company": [
+     "IAMagnet (pruebas)"
+    ],
+    "jobTitle": [
+     "Consultor IAM"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_TEST_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "trabajador",
+    "default-roles-empleados"
+   ],
+   "requiredActions": [
+    "webauthn-register-passwordless",
+    "CONFIGURE_RECOVERY_AUTHN_CODES"
+   ],
+   "groups": [
+    "/Aplicaciones/Entrega de proyectos/Consultor",
+    "/Aplicaciones/Servicio y soporte/Agente de soporte",
+    "/Aplicaciones/Finanzas y administración/Solicitante de gastos",
+    "/Aplicaciones/Personas/Empleado",
+    "/Aplicaciones/Colaboración/Editor",
+    "/Aplicaciones/Plataforma técnica/Desarrollador",
+    "/Aplicaciones/Identidad y seguridad interna/Solicitante de accesos"
+   ]
+  },
+  {
+   "username": "finanzas.prueba@iamagnet.es",
+   "email": "finanzas.prueba@iamagnet.es",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Prueba",
+   "lastName": "Finanzas",
+   "attributes": {
+    "company": [
+     "IAMagnet (pruebas)"
+    ],
+    "jobTitle": [
+     "Administración"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_TEST_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "trabajador",
+    "default-roles-empleados"
+   ],
+   "requiredActions": [
+    "webauthn-register-passwordless",
+    "CONFIGURE_RECOVERY_AUTHN_CODES"
+   ],
+   "groups": [
+    "/Aplicaciones/Finanzas y administración/Facturación",
+    "/Aplicaciones/Finanzas y administración/Contabilidad",
+    "/Aplicaciones/Personas/Empleado"
+   ]
+  },
+  {
+   "username": "tesoreria.prueba@iamagnet.es",
+   "email": "tesoreria.prueba@iamagnet.es",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Prueba",
+   "lastName": "Tesorería",
+   "attributes": {
+    "company": [
+     "IAMagnet (pruebas)"
+    ],
+    "jobTitle": [
+     "Tesorería"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_TEST_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "trabajador",
+    "default-roles-empleados"
+   ],
+   "requiredActions": [
+    "webauthn-register-passwordless",
+    "CONFIGURE_RECOVERY_AUTHN_CODES"
+   ],
+   "groups": [
+    "/Aplicaciones/Finanzas y administración/Tesorería",
+    "/Aplicaciones/Personas/Empleado"
+   ]
+  },
+  {
+   "username": "rrhh.prueba@iamagnet.es",
+   "email": "rrhh.prueba@iamagnet.es",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Prueba",
+   "lastName": "RR. HH.",
+   "attributes": {
+    "company": [
+     "IAMagnet (pruebas)"
+    ],
+    "jobTitle": [
+     "Personas"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_TEST_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "trabajador",
+    "default-roles-empleados"
+   ],
+   "requiredActions": [
+    "webauthn-register-passwordless",
+    "CONFIGURE_RECOVERY_AUTHN_CODES"
+   ],
+   "groups": [
+    "/Aplicaciones/Personas/Recursos humanos",
+    "/Aplicaciones/Cumplimiento y gobierno/Delegado de protección de datos"
+   ]
+  },
+  {
+   "username": "seguridad.prueba@iamagnet.es",
+   "email": "seguridad.prueba@iamagnet.es",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Prueba",
+   "lastName": "Seguridad",
+   "attributes": {
+    "company": [
+     "IAMagnet (pruebas)"
+    ],
+    "jobTitle": [
+     "Administrador IAM"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_TEST_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "trabajador",
+    "default-roles-empleados"
+   ],
+   "requiredActions": [
+    "webauthn-register-passwordless",
+    "CONFIGURE_RECOVERY_AUTHN_CODES"
+   ],
+   "groups": [
+    "/Aplicaciones/Identidad y seguridad interna/Administrador IAM",
+    "/Aplicaciones/Identidad y seguridad interna/Operaciones de seguridad",
+    "/Aplicaciones/Plataforma técnica/Operador del laboratorio",
+    "/Aplicaciones/Cumplimiento y gobierno/Propietario de control",
+    "/Aplicaciones/Servicio y soporte/Gestor del servicio"
+   ]
+  },
+  {
+   "username": "auditor.prueba@iamagnet.es",
+   "email": "auditor.prueba@iamagnet.es",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Prueba",
+   "lastName": "Auditor",
+   "attributes": {
+    "company": [
+     "IAMagnet (pruebas)"
+    ],
+    "jobTitle": [
+     "Auditor interno"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_TEST_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "trabajador",
+    "default-roles-empleados"
+   ],
+   "requiredActions": [
+    "webauthn-register-passwordless",
+    "CONFIGURE_RECOVERY_AUTHN_CODES"
+   ],
+   "groups": [
+    "/Aplicaciones/Monitorización/Auditor de trazas",
+    "/Aplicaciones/Identidad y seguridad interna/Auditor",
+    "/Aplicaciones/Cumplimiento y gobierno/Auditor",
+    "/Aplicaciones/Finanzas y administración/Consulta",
+    "/Aplicaciones/Entrega de proyectos/Consulta"
+   ]
+  },
+  {
+   "username": "conflicto.prueba@iamagnet.es",
+   "email": "conflicto.prueba@iamagnet.es",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Prueba",
+   "lastName": "Conflicto SoD",
+   "attributes": {
+    "company": [
+     "IAMagnet (pruebas)"
+    ],
+    "jobTitle": [
+     "Caso de prueba de segregación"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_TEST_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "trabajador",
+    "default-roles-empleados"
+   ],
+   "requiredActions": [
+    "webauthn-register-passwordless",
+    "CONFIGURE_RECOVERY_AUTHN_CODES"
+   ],
+   "groups": [
+    "/Aplicaciones/Finanzas y administración/Facturación",
+    "/Aplicaciones/Finanzas y administración/Aprobador financiero"
    ]
   },
   {
@@ -547,5 +2218,788 @@
     }
    }
   ]
- }
+ },
+ "groups": [
+  {
+   "name": "Aplicaciones",
+   "subGroups": [
+    {
+     "name": "Comercial y clientes",
+     "attributes": {
+      "aplicacion": [
+       "crm"
+      ],
+      "url": [
+       "https://iamagnet-demo.onrender.com/apps/crm/"
+      ]
+     },
+     "subGroups": [
+      {
+       "name": "Comercial",
+       "clientRoles": {
+        "app-crm": [
+         "comercial"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Preventa",
+       "clientRoles": {
+        "app-crm": [
+         "preventa"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Aprobador de ofertas",
+       "clientRoles": {
+        "app-crm": [
+         "aprobador-ofertas"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Legal",
+       "clientRoles": {
+        "app-crm": [
+         "legal"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Alianzas con fabricantes",
+       "clientRoles": {
+        "app-crm": [
+         "alianzas"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Consulta",
+       "clientRoles": {
+        "app-crm": [
+         "consulta"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Acceso total",
+       "clientRoles": {
+        "app-crm": [
+         "comercial",
+         "preventa",
+         "aprobador-ofertas",
+         "legal",
+         "alianzas",
+         "consulta"
+        ]
+       },
+       "subGroups": [],
+       "attributes": {
+        "nota": [
+         "Acceso completo del administrador (excepción a la segregación de tareas)"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Entrega de proyectos",
+     "attributes": {
+      "aplicacion": [
+       "proyectos"
+      ],
+      "url": [
+       "https://iamagnet-demo.onrender.com/apps/proyectos/"
+      ]
+     },
+     "subGroups": [
+      {
+       "name": "Jefe de proyecto",
+       "clientRoles": {
+        "app-proyectos": [
+         "jefe-proyecto"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Consultor",
+       "clientRoles": {
+        "app-proyectos": [
+         "consultor"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Aprobador de cambios",
+       "clientRoles": {
+        "app-proyectos": [
+         "aprobador-cambios"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Oficina de proyectos (PMO)",
+       "clientRoles": {
+        "app-proyectos": [
+         "pmo"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Consulta",
+       "clientRoles": {
+        "app-proyectos": [
+         "consulta"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Acceso total",
+       "clientRoles": {
+        "app-proyectos": [
+         "jefe-proyecto",
+         "consultor",
+         "aprobador-cambios",
+         "pmo",
+         "consulta"
+        ]
+       },
+       "subGroups": [],
+       "attributes": {
+        "nota": [
+         "Acceso completo del administrador (excepción a la segregación de tareas)"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Servicio y soporte",
+     "attributes": {
+      "aplicacion": [
+       "servicio"
+      ],
+      "url": [
+       "https://iamagnet-demo.onrender.com/apps/servicio/"
+      ]
+     },
+     "subGroups": [
+      {
+       "name": "Agente de soporte",
+       "clientRoles": {
+        "app-servicio": [
+         "agente"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Coordinador de servicio",
+       "clientRoles": {
+        "app-servicio": [
+         "coordinador"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Gestor del servicio",
+       "clientRoles": {
+        "app-servicio": [
+         "gestor-servicio"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Consulta",
+       "clientRoles": {
+        "app-servicio": [
+         "consulta"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Acceso total",
+       "clientRoles": {
+        "app-servicio": [
+         "agente",
+         "coordinador",
+         "gestor-servicio",
+         "consulta"
+        ]
+       },
+       "subGroups": [],
+       "attributes": {
+        "nota": [
+         "Acceso completo del administrador (excepción a la segregación de tareas)"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Finanzas y administración",
+     "attributes": {
+      "aplicacion": [
+       "finanzas"
+      ],
+      "url": [
+       "https://iamagnet-demo.onrender.com/apps/finanzas/"
+      ]
+     },
+     "subGroups": [
+      {
+       "name": "Facturación",
+       "clientRoles": {
+        "app-finanzas": [
+         "facturacion"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Aprobador financiero",
+       "clientRoles": {
+        "app-finanzas": [
+         "aprobador"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Tesorería",
+       "clientRoles": {
+        "app-finanzas": [
+         "tesoreria"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Contabilidad",
+       "clientRoles": {
+        "app-finanzas": [
+         "contabilidad"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Solicitante de gastos",
+       "clientRoles": {
+        "app-finanzas": [
+         "solicitante"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Consulta",
+       "clientRoles": {
+        "app-finanzas": [
+         "consulta"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Acceso total",
+       "clientRoles": {
+        "app-finanzas": [
+         "facturacion",
+         "aprobador",
+         "tesoreria",
+         "contabilidad",
+         "solicitante",
+         "consulta"
+        ]
+       },
+       "subGroups": [],
+       "attributes": {
+        "nota": [
+         "Acceso completo del administrador (excepción a la segregación de tareas)"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Personas",
+     "attributes": {
+      "aplicacion": [
+       "personas"
+      ],
+      "url": [
+       "https://iamagnet-demo.onrender.com/apps/personas/"
+      ]
+     },
+     "subGroups": [
+      {
+       "name": "Empleado",
+       "clientRoles": {
+        "app-personas": [
+         "empleado"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Responsable de equipo",
+       "clientRoles": {
+        "app-personas": [
+         "responsable"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Recursos humanos",
+       "clientRoles": {
+        "app-personas": [
+         "rrhh"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Selección",
+       "clientRoles": {
+        "app-personas": [
+         "seleccion"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Consulta",
+       "clientRoles": {
+        "app-personas": [
+         "consulta"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Acceso total",
+       "clientRoles": {
+        "app-personas": [
+         "empleado",
+         "responsable",
+         "rrhh",
+         "seleccion",
+         "consulta"
+        ]
+       },
+       "subGroups": [],
+       "attributes": {
+        "nota": [
+         "Acceso completo del administrador (excepción a la segregación de tareas)"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Colaboración",
+     "attributes": {
+      "aplicacion": [
+       "colaboracion"
+      ],
+      "url": [
+       "https://iamagnet-demo.onrender.com/apps/colaboracion/"
+      ]
+     },
+     "subGroups": [
+      {
+       "name": "Editor",
+       "clientRoles": {
+        "app-colaboracion": [
+         "editor"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Publicador",
+       "clientRoles": {
+        "app-colaboracion": [
+         "publicador"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Consulta",
+       "clientRoles": {
+        "app-colaboracion": [
+         "consulta"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Acceso total",
+       "clientRoles": {
+        "app-colaboracion": [
+         "editor",
+         "publicador",
+         "consulta"
+        ]
+       },
+       "subGroups": [],
+       "attributes": {
+        "nota": [
+         "Acceso completo del administrador (excepción a la segregación de tareas)"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Identidad y seguridad interna",
+     "attributes": {
+      "aplicacion": [
+       "seguridad"
+      ],
+      "url": [
+       "https://iamagnet-demo.onrender.com/apps/seguridad/"
+      ]
+     },
+     "subGroups": [
+      {
+       "name": "Solicitante de accesos",
+       "clientRoles": {
+        "app-seguridad": [
+         "solicitante"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Aprobador de accesos",
+       "clientRoles": {
+        "app-seguridad": [
+         "aprobador-accesos"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Administrador IAM",
+       "clientRoles": {
+        "app-seguridad": [
+         "administrador-iam"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Operaciones de seguridad",
+       "clientRoles": {
+        "app-seguridad": [
+         "operaciones-seguridad"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Auditor",
+       "clientRoles": {
+        "app-seguridad": [
+         "auditor"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Acceso total",
+       "clientRoles": {
+        "app-seguridad": [
+         "solicitante",
+         "aprobador-accesos",
+         "administrador-iam",
+         "operaciones-seguridad",
+         "auditor"
+        ]
+       },
+       "subGroups": [],
+       "attributes": {
+        "nota": [
+         "Acceso completo del administrador (excepción a la segregación de tareas)"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Cumplimiento y gobierno",
+     "attributes": {
+      "aplicacion": [
+       "cumplimiento"
+      ],
+      "url": [
+       "https://iamagnet-demo.onrender.com/apps/cumplimiento/"
+      ]
+     },
+     "subGroups": [
+      {
+       "name": "Responsable de cumplimiento",
+       "clientRoles": {
+        "app-cumplimiento": [
+         "responsable-cumplimiento"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Delegado de protección de datos",
+       "clientRoles": {
+        "app-cumplimiento": [
+         "dpd"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Propietario de control",
+       "clientRoles": {
+        "app-cumplimiento": [
+         "propietario-control"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Auditor",
+       "clientRoles": {
+        "app-cumplimiento": [
+         "auditor"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Secretario del consejo",
+       "clientRoles": {
+        "app-cumplimiento": [
+         "secretario"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Acceso total",
+       "clientRoles": {
+        "app-cumplimiento": [
+         "responsable-cumplimiento",
+         "dpd",
+         "propietario-control",
+         "auditor",
+         "secretario"
+        ]
+       },
+       "subGroups": [],
+       "attributes": {
+        "nota": [
+         "Acceso completo del administrador (excepción a la segregación de tareas)"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Plataforma técnica",
+     "attributes": {
+      "aplicacion": [
+       "plataforma"
+      ],
+      "url": [
+       "https://iamagnet-demo.onrender.com/apps/plataforma/"
+      ]
+     },
+     "subGroups": [
+      {
+       "name": "Desarrollador",
+       "clientRoles": {
+        "app-plataforma": [
+         "desarrollador"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Aprobador de versiones",
+       "clientRoles": {
+        "app-plataforma": [
+         "aprobador-release"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Operador del laboratorio",
+       "clientRoles": {
+        "app-plataforma": [
+         "operador-laboratorio"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Consulta",
+       "clientRoles": {
+        "app-plataforma": [
+         "consulta"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Acceso total",
+       "clientRoles": {
+        "app-plataforma": [
+         "desarrollador",
+         "aprobador-release",
+         "operador-laboratorio",
+         "consulta"
+        ]
+       },
+       "subGroups": [],
+       "attributes": {
+        "nota": [
+         "Acceso completo del administrador (excepción a la segregación de tareas)"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Marketing y dirección",
+     "attributes": {
+      "aplicacion": [
+       "direccion"
+      ],
+      "url": [
+       "https://iamagnet-demo.onrender.com/apps/direccion/"
+      ]
+     },
+     "subGroups": [
+      {
+       "name": "Marketing",
+       "clientRoles": {
+        "app-direccion": [
+         "marketing"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Aprobador de contenidos",
+       "clientRoles": {
+        "app-direccion": [
+         "aprobador-contenidos"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Dirección",
+       "clientRoles": {
+        "app-direccion": [
+         "direccion"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Consulta",
+       "clientRoles": {
+        "app-direccion": [
+         "consulta"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Acceso total",
+       "clientRoles": {
+        "app-direccion": [
+         "marketing",
+         "aprobador-contenidos",
+         "direccion",
+         "consulta"
+        ]
+       },
+       "subGroups": [],
+       "attributes": {
+        "nota": [
+         "Acceso completo del administrador (excepción a la segregación de tareas)"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Monitorización",
+     "attributes": {
+      "aplicacion": [
+       "monitor"
+      ],
+      "url": [
+       "https://iamagnet-demo.onrender.com/apps/monitor/"
+      ]
+     },
+     "subGroups": [
+      {
+       "name": "Auditor de trazas",
+       "clientRoles": {
+        "app-monitor": [
+         "auditor"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Responsable de monitorización",
+       "clientRoles": {
+        "app-monitor": [
+         "responsable-monitor"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Acceso total",
+       "clientRoles": {
+        "app-monitor": [
+         "auditor",
+         "responsable-monitor"
+        ]
+       },
+       "subGroups": [],
+       "attributes": {
+        "nota": [
+         "Acceso completo del administrador (excepción a la segregación de tareas)"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

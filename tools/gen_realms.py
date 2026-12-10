@@ -346,8 +346,137 @@ marketing = realm("marketing", "Newsletter y formación eIDAS",
              annotations={"inputType": "multiselect-checkboxes", "inputOptionLabels": {"si": "Quiero recibir la newsletter de IAMagnet y acceder a su formación básica de eIDAS. Puedo darme de baja en cualquier momento."}})]),
 )
 
+
+# =====================================================================================
+# 5. APLICACIONES (catálogo compartido con la web): un cliente OIDC por app, roles de cliente para
+#    segregar tareas y grupos /Aplicaciones/<app>/<rol>. La consola de cuenta de Keycloak muestra a
+#    cada usuario sus grupos (= aplicaciones y roles) en «Grupos».
+# =====================================================================================
+CATALOG = json.load(open(os.path.join(HERE, "catalog.json")))["apps"]
+TOTAL = "Acceso total"
+PORTAL_PERMS_FROM = {"clientes": "portal-clientes", "proveedores": "portal-proveedores", "marketing": "formacion-eidas"}
+PORTAL_REALM_ROLE = {("clientes", "Consulta"): "cliente", ("clientes", "Finanzas"): "cliente-finanzas", ("clientes", "Responsable"): "cliente-responsable",
+                     ("proveedores", "Proveedor"): "proveedor", ("proveedores", "Responsable"): "proveedor-responsable", ("marketing", "Suscriptor"): "suscriptor"}
+
+
+def app_client(a):
+    base = WEB + "/apps/" + a["id"]
+    return {"clientId": a["client"], "name": a["name"], "description": a["desc"], "enabled": True, "publicClient": True, "protocol": "openid-connect",
+            "standardFlowEnabled": True, "implicitFlowEnabled": False, "directAccessGrantsEnabled": False, "serviceAccountsEnabled": False,
+            "frontchannelLogout": True, "consentRequired": False, "rootUrl": WEB, "baseUrl": "/apps/" + a["id"] + "/",
+            "alwaysDisplayInConsole": a["id"] in ("lanzador", "portal-clientes", "portal-proveedores", "formacion-eidas"),
+            "redirectUris": [base + "/callback", LOCAL + "/apps/" + a["id"] + "/callback"], "webOrigins": [WEB, LOCAL],
+            "attributes": {"pkce.code.challenge.method": "S256", "post.logout.redirect.uris": WEB + "/*##" + LOCAL + "/*"},
+            "protocolMappers": [
+                {"name": "roles", "protocol": "openid-connect", "protocolMapper": "oidc-usermodel-realm-role-mapper",
+                 "config": {"claim.name": "roles", "multivalued": "true", "jsonType.label": "String", "id.token.claim": "true", "access.token.claim": "true", "userinfo.token.claim": "true"}},
+                *[{"name": "roles " + x["id"], "protocol": "openid-connect", "protocolMapper": "oidc-usermodel-client-role-mapper",
+                   "config": {"usermodel.clientRoleMapping.clientId": x["client"], "claim.name": ("apps." + x["id"].replace("-", "_")) if a["id"] == "lanzador" else "app_roles",
+                              "multivalued": "true", "jsonType.label": "String", "id.token.claim": "true", "access.token.claim": "false", "userinfo.token.claim": "true"}}
+                  for x in (CATALOG if a["id"] == "lanzador" else [a]) if x["realm"] == a["realm"] and x["roles"]],
+                {"name": "company", "protocol": "openid-connect", "protocolMapper": "oidc-usermodel-attribute-mapper",
+                 "config": {"user.attribute": "company", "claim.name": "company", "jsonType.label": "String", "id.token.claim": "true", "access.token.claim": "false", "userinfo.token.claim": "true"}}]}
+
+
+def add_apps(r, members):
+    """members: {username: [rutas de grupo]}"""
+    name = r["realm"]
+    apps = [a for a in CATALOG if a["realm"] == name]
+    # los permisos de los portales pasan del cliente iamagnet-web al cliente de su app
+    pc = PORTAL_PERMS_FROM.get(name)
+    if pc and "iamagnet-web" in r["roles"].get("client", {}):
+        r["roles"]["client"][pc] = r["roles"]["client"].pop("iamagnet-web")
+        for role in r["roles"]["realm"] + [r["defaultRole"]]:
+            cl = role.get("composites", {}).get("client")
+            if cl and "iamagnet-web" in cl:
+                cl[pc] = cl.pop("iamagnet-web")
+        for c in r["clients"]:
+            if c["clientId"] == "iamagnet-web":
+                c["protocolMappers"] = [m for m in c["protocolMappers"] if m["name"] != "permisos"]
+    r["roles"].setdefault("client", {})
+    sub = []
+    for a in apps:
+        r["clients"].append(app_client(a))
+        if a["roles"]:
+            existing = {x["name"] for x in r["roles"]["client"].get(a["client"], [])}
+            r["roles"]["client"].setdefault(a["client"], []).extend(
+                {"name": k, "description": v, "clientRole": True} for k, v in a["roles"].items() if k not in existing)
+        if not a["roles"]:
+            continue
+        groups = a.get("groups") or {v: [k] for k, v in a["roles"].items()}
+        g = {"name": a["name"], "attributes": {"aplicacion": [a["id"]], "url": [WEB + "/apps/" + a["id"] + "/"]}, "subGroups": []}
+        for label, roles in groups.items():
+            sg = {"name": label, "clientRoles": {a["client"]: roles}, "subGroups": []}
+            rr = PORTAL_REALM_ROLE.get((name, label))
+            if rr:
+                sg["realmRoles"] = [rr]
+            g["subGroups"].append(sg)
+        g["subGroups"].append({"name": TOTAL, "clientRoles": {a["client"]: list(a["roles"])}, "subGroups": [],
+                               "attributes": {"nota": ["Acceso completo del administrador (excepción a la segregación de tareas)"]}})
+        sub.append(g)
+    r["groups"] = [{"name": "Aplicaciones", "subGroups": sub}]
+    for u in r["users"]:
+        if u["username"] in members:
+            u["groups"] = members[u["username"]]
+
+
+def gp(app_id, label):
+    a = next(x for x in CATALOG if x["id"] == app_id)
+    return "/Aplicaciones/" + a["name"] + "/" + (label if label == TOTAL or a.get("groups") else a["roles"][label])
+
+
+INTERNAL = [a["id"] for a in CATALOG if a["realm"] == "empleados" and a["roles"]]
+ALL_INTERNAL = [gp(i, TOTAL) for i in INTERNAL]
+ONB = ONBOARD
+
+
+def tu(email, first, last, job, groups):
+    return user(email, first, last, ["trabajador", "default-roles-empleados"], "IAMAGNET_TEST_PASSWORD", "IAMagnet (pruebas)", job, required=ONB) | {"groups": groups}
+
+
+# usuarios de prueba por rol (cada uno con roles compatibles entre sí)
+empleados["users"][-1:-1] = [
+    tu("comercial.prueba@iamagnet.es", "Prueba", "Comercial", "Comercial", [gp("crm", "comercial"), gp("proyectos", "consulta"), gp("finanzas", "solicitante"), gp("personas", "empleado"), gp("colaboracion", "editor"), gp("seguridad", "solicitante"), gp("direccion", "marketing")]),
+    tu("aprobador.prueba@iamagnet.es", "Prueba", "Aprobador", "Director de operaciones", [gp("crm", "aprobador-ofertas"), gp("proyectos", "aprobador-cambios"), gp("finanzas", "aprobador"), gp("personas", "responsable"), gp("colaboracion", "publicador"), gp("seguridad", "aprobador-accesos"), gp("plataforma", "aprobador-release"), gp("direccion", "aprobador-contenidos"), gp("direccion", "direccion")]),
+    tu("jefeproyecto.prueba@iamagnet.es", "Prueba", "Jefe de proyecto", "Jefe de proyecto", [gp("proyectos", "jefe-proyecto"), gp("crm", "preventa"), gp("servicio", "coordinador"), gp("finanzas", "solicitante"), gp("personas", "responsable"), gp("seguridad", "solicitante")]),
+    tu("consultor.prueba@iamagnet.es", "Prueba", "Consultor", "Consultor IAM", [gp("proyectos", "consultor"), gp("servicio", "agente"), gp("finanzas", "solicitante"), gp("personas", "empleado"), gp("colaboracion", "editor"), gp("plataforma", "desarrollador"), gp("seguridad", "solicitante")]),
+    tu("finanzas.prueba@iamagnet.es", "Prueba", "Finanzas", "Administración", [gp("finanzas", "facturacion"), gp("finanzas", "contabilidad"), gp("personas", "empleado")]),
+    tu("tesoreria.prueba@iamagnet.es", "Prueba", "Tesorería", "Tesorería", [gp("finanzas", "tesoreria"), gp("personas", "empleado")]),
+    tu("rrhh.prueba@iamagnet.es", "Prueba", "RR. HH.", "Personas", [gp("personas", "rrhh"), gp("cumplimiento", "dpd")]),
+    tu("seguridad.prueba@iamagnet.es", "Prueba", "Seguridad", "Administrador IAM", [gp("seguridad", "administrador-iam"), gp("seguridad", "operaciones-seguridad"), gp("plataforma", "operador-laboratorio"), gp("cumplimiento", "propietario-control"), gp("servicio", "gestor-servicio")]),
+    tu("auditor.prueba@iamagnet.es", "Prueba", "Auditor", "Auditor interno", [gp("monitor", "auditor"), gp("seguridad", "auditor"), gp("cumplimiento", "auditor"), gp("finanzas", "consulta"), gp("proyectos", "consulta")]),
+    tu("conflicto.prueba@iamagnet.es", "Prueba", "Conflicto SoD", "Caso de prueba de segregación", [gp("finanzas", "facturacion"), gp("finanzas", "aprobador")]),
+]
+add_apps(empleados, {"alexrgteleco@gmail.com": ALL_INTERNAL, "admin.prueba@iamagnet.es": ALL_INTERNAL,
+                     "trabajador.prueba@iamagnet.es": [gp("proyectos", "consultor"), gp("personas", "empleado"), gp("finanzas", "solicitante"), gp("colaboracion", "editor")]})
+
+
+def admin_in(r, apps_ids, org=None):
+    u = user("alexrgteleco@gmail.com", "Alejandro", "Rodríguez García", ["default-roles-" + r["realm"]], "IAMAGNET_ADMIN_PASSWORD", "IAMagnet", "Administrador")
+    r["users"].insert(0, u)
+    return {"alexrgteleco@gmail.com": [gp(i, TOTAL) for i in apps_ids]}
+
+
+m = admin_in(clientes, ["portal-clientes"]); m["cliente.prueba@iamagnet.es"] = [gp("portal-clientes", "Responsable")]
+add_apps(clientes, m)
+for u in clientes["users"]:
+    if u["username"] == "cliente.prueba@iamagnet.es":
+        u["realmRoles"] = ["default-roles-clientes"]
+m = admin_in(proveedores, ["portal-proveedores"]); m["proveedor.prueba@iamagnet.es"] = [gp("portal-proveedores", "Responsable")]
+add_apps(proveedores, m)
+for u in proveedores["users"]:
+    if u["username"] == "proveedor.prueba@iamagnet.es":
+        u["realmRoles"] = ["default-roles-proveedores"]
+m = admin_in(marketing, ["formacion-eidas"]); m["suscriptor.prueba@iamagnet.es"] = [gp("formacion-eidas", "Suscriptor")]
+add_apps(marketing, m)
+marketing["defaultGroups"] = [gp("formacion-eidas", "Suscriptor")]
+marketing["defaultRole"]["composites"]["realm"] = [x for x in marketing["defaultRole"]["composites"]["realm"] if x != "suscriptor"]
+marketing["defaultRole"]["composites"].pop("client", None)
+
+OUT = os.environ.get("OUT_DIR", IMPORT)
+os.makedirs(OUT, exist_ok=True)
 for r in (empleados, clientes, proveedores, marketing):
-    p = os.path.join(IMPORT, f"{r['realm']}-realm.json")
+    p = os.path.join(OUT, f"{r['realm']}-realm.json")
     with open(p, "w") as f:
         json.dump(r, f, ensure_ascii=False, indent=1)
         f.write("\n")

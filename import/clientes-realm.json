@@ -56,7 +56,7 @@
     "composite": true,
     "composites": {
      "client": {
-      "iamagnet-web": [
+      "portal-clientes": [
        "relacion:ver",
        "contratos:ver",
        "proyectos:ver",
@@ -73,7 +73,7 @@
     "composite": true,
     "composites": {
      "client": {
-      "iamagnet-web": [
+      "portal-clientes": [
        "facturas:ver"
       ]
      },
@@ -88,7 +88,7 @@
     "composite": true,
     "composites": {
      "client": {
-      "iamagnet-web": [
+      "portal-clientes": [
        "aceptaciones:firmar",
        "usuarios-empresa:gestionar"
       ]
@@ -104,7 +104,7 @@
    }
   ],
   "client": {
-   "iamagnet-web": [
+   "portal-clientes": [
     {
      "name": "relacion:ver",
      "description": "Resumen de la relación con IAMagnet: contactos, acuerdos de nivel de servicio y próximos hitos",
@@ -231,20 +231,6 @@
       "access.token.claim": "false",
       "userinfo.token.claim": "true"
      }
-    },
-    {
-     "name": "permisos",
-     "protocol": "openid-connect",
-     "protocolMapper": "oidc-usermodel-client-role-mapper",
-     "config": {
-      "usermodel.clientRoleMapping.clientId": "iamagnet-web",
-      "claim.name": "permisos",
-      "multivalued": "true",
-      "jsonType.label": "String",
-      "id.token.claim": "true",
-      "access.token.claim": "true",
-      "userinfo.token.claim": "true"
-     }
     }
    ]
   },
@@ -264,6 +250,77 @@
     "jwks.url": "https://iamagnet-demo.onrender.com/api/backend/jwks",
     "token.endpoint.auth.signing.alg": "RS256"
    }
+  },
+  {
+   "clientId": "portal-clientes",
+   "name": "Portal de clientes",
+   "description": "Tu relación con IAMagnet: contratos, proyectos, facturas, documentos y servicio.",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "rootUrl": "https://iamagnet-demo.onrender.com",
+   "baseUrl": "/apps/portal-clientes/",
+   "alwaysDisplayInConsole": true,
+   "redirectUris": [
+    "https://iamagnet-demo.onrender.com/apps/portal-clientes/callback",
+    "http://localhost:8080/apps/portal-clientes/callback"
+   ],
+   "webOrigins": [
+    "https://iamagnet-demo.onrender.com",
+    "http://localhost:8080"
+   ],
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*"
+   },
+   "protocolMappers": [
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles portal-clientes",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "portal-clientes",
+      "claim.name": "app_roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "company",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "company",
+      "claim.name": "company",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
   }
  ],
  "organizations": [
@@ -293,6 +350,35 @@
  ],
  "users": [
   {
+   "username": "alexrgteleco@gmail.com",
+   "email": "alexrgteleco@gmail.com",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Alejandro",
+   "lastName": "Rodríguez García",
+   "attributes": {
+    "company": [
+     "IAMagnet"
+    ],
+    "jobTitle": [
+     "Administrador"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_ADMIN_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "default-roles-clientes"
+   ],
+   "groups": [
+    "/Aplicaciones/Portal de clientes/Acceso total"
+   ]
+  },
+  {
    "username": "cliente.prueba@iamagnet.es",
    "email": "cliente.prueba@iamagnet.es",
    "emailVerified": true,
@@ -315,8 +401,10 @@
     }
    ],
    "realmRoles": [
-    "cliente-responsable",
     "default-roles-clientes"
+   ],
+   "groups": [
+    "/Aplicaciones/Portal de clientes/Responsable"
    ]
   },
   {
@@ -345,5 +433,102 @@
     }
    }
   ]
- }
+ },
+ "groups": [
+  {
+   "name": "Aplicaciones",
+   "subGroups": [
+    {
+     "name": "Portal de clientes",
+     "attributes": {
+      "aplicacion": [
+       "portal-clientes"
+      ],
+      "url": [
+       "https://iamagnet-demo.onrender.com/apps/portal-clientes/"
+      ]
+     },
+     "subGroups": [
+      {
+       "name": "Consulta",
+       "clientRoles": {
+        "portal-clientes": [
+         "relacion:ver",
+         "contratos:ver",
+         "proyectos:ver",
+         "documentos:ver",
+         "servicio:ver",
+         "servicio:abrir"
+        ]
+       },
+       "subGroups": [],
+       "realmRoles": [
+        "cliente"
+       ]
+      },
+      {
+       "name": "Finanzas",
+       "clientRoles": {
+        "portal-clientes": [
+         "relacion:ver",
+         "contratos:ver",
+         "proyectos:ver",
+         "documentos:ver",
+         "servicio:ver",
+         "servicio:abrir",
+         "facturas:ver"
+        ]
+       },
+       "subGroups": [],
+       "realmRoles": [
+        "cliente-finanzas"
+       ]
+      },
+      {
+       "name": "Responsable",
+       "clientRoles": {
+        "portal-clientes": [
+         "relacion:ver",
+         "contratos:ver",
+         "proyectos:ver",
+         "documentos:ver",
+         "servicio:ver",
+         "servicio:abrir",
+         "facturas:ver",
+         "aceptaciones:firmar",
+         "usuarios-empresa:gestionar"
+        ]
+       },
+       "subGroups": [],
+       "realmRoles": [
+        "cliente-responsable"
+       ]
+      },
+      {
+       "name": "Acceso total",
+       "clientRoles": {
+        "portal-clientes": [
+         "relacion:ver",
+         "contratos:ver",
+         "proyectos:ver",
+         "documentos:ver",
+         "facturas:ver",
+         "servicio:ver",
+         "servicio:abrir",
+         "aceptaciones:firmar",
+         "usuarios-empresa:gestionar"
+        ]
+       },
+       "subGroups": [],
+       "attributes": {
+        "nota": [
+         "Acceso completo del administrador (excepción a la segregación de tareas)"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

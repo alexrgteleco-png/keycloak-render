@@ -57,7 +57,7 @@
     "composite": true,
     "composites": {
      "client": {
-      "iamagnet-web": [
+      "formacion-eidas": [
        "newsletter:recibir",
        "formacion-basica:ver"
       ]
@@ -70,7 +70,7 @@
    }
   ],
   "client": {
-   "iamagnet-web": [
+   "formacion-eidas": [
     {
      "name": "newsletter:recibir",
      "description": "Recibir la newsletter de IAMagnet",
@@ -91,8 +91,7 @@
    "realm": [
     "user",
     "offline_access",
-    "uma_authorization",
-    "suscriptor"
+    "uma_authorization"
    ]
   }
  },
@@ -163,20 +162,6 @@
       "access.token.claim": "false",
       "userinfo.token.claim": "true"
      }
-    },
-    {
-     "name": "permisos",
-     "protocol": "openid-connect",
-     "protocolMapper": "oidc-usermodel-client-role-mapper",
-     "config": {
-      "usermodel.clientRoleMapping.clientId": "iamagnet-web",
-      "claim.name": "permisos",
-      "multivalued": "true",
-      "jsonType.label": "String",
-      "id.token.claim": "true",
-      "access.token.claim": "true",
-      "userinfo.token.claim": "true"
-     }
     }
    ]
   },
@@ -196,9 +181,109 @@
     "jwks.url": "https://iamagnet-demo.onrender.com/api/backend/jwks",
     "token.endpoint.auth.signing.alg": "RS256"
    }
+  },
+  {
+   "clientId": "formacion-eidas",
+   "name": "Formación eIDAS",
+   "description": "Formación básica sobre eIDAS 2 y la Cartera Europea de Identidad Digital, y tu suscripción a la newsletter.",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "rootUrl": "https://iamagnet-demo.onrender.com",
+   "baseUrl": "/apps/formacion-eidas/",
+   "alwaysDisplayInConsole": true,
+   "redirectUris": [
+    "https://iamagnet-demo.onrender.com/apps/formacion-eidas/callback",
+    "http://localhost:8080/apps/formacion-eidas/callback"
+   ],
+   "webOrigins": [
+    "https://iamagnet-demo.onrender.com",
+    "http://localhost:8080"
+   ],
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*"
+   },
+   "protocolMappers": [
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles formacion-eidas",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "formacion-eidas",
+      "claim.name": "app_roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "company",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "company",
+      "claim.name": "company",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
   }
  ],
  "users": [
+  {
+   "username": "alexrgteleco@gmail.com",
+   "email": "alexrgteleco@gmail.com",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Alejandro",
+   "lastName": "Rodríguez García",
+   "attributes": {
+    "company": [
+     "IAMagnet"
+    ],
+    "jobTitle": [
+     "Administrador"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_ADMIN_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "default-roles-marketing"
+   ],
+   "groups": [
+    "/Aplicaciones/Formación eIDAS/Acceso total"
+   ]
+  },
   {
    "username": "suscriptor.prueba@iamagnet.es",
    "email": "suscriptor.prueba@iamagnet.es",
@@ -229,6 +314,9 @@
    ],
    "realmRoles": [
     "default-roles-marketing"
+   ],
+   "groups": [
+    "/Aplicaciones/Formación eIDAS/Suscriptor"
    ]
   },
   {
@@ -257,5 +345,56 @@
     }
    }
   ]
- }
+ },
+ "groups": [
+  {
+   "name": "Aplicaciones",
+   "subGroups": [
+    {
+     "name": "Formación eIDAS",
+     "attributes": {
+      "aplicacion": [
+       "formacion-eidas"
+      ],
+      "url": [
+       "https://iamagnet-demo.onrender.com/apps/formacion-eidas/"
+      ]
+     },
+     "subGroups": [
+      {
+       "name": "Suscriptor",
+       "clientRoles": {
+        "formacion-eidas": [
+         "formacion-basica:ver",
+         "newsletter:recibir"
+        ]
+       },
+       "subGroups": [],
+       "realmRoles": [
+        "suscriptor"
+       ]
+      },
+      {
+       "name": "Acceso total",
+       "clientRoles": {
+        "formacion-eidas": [
+         "formacion-basica:ver",
+         "newsletter:recibir"
+        ]
+       },
+       "subGroups": [],
+       "attributes": {
+        "nota": [
+         "Acceso completo del administrador (excepción a la segregación de tareas)"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "defaultGroups": [
+  "/Aplicaciones/Formación eIDAS/Suscriptor"
+ ]
 }
