@@ -97,3 +97,11 @@ Las contraseñas de los usuarios iniciales salen de `IAMAGNET_ADMIN_PASSWORD` y 
 - Roles: `ClinicaAdmin` (única cuenta de la web de gestión, usuario `ClinicaAdmin` con la contraseña de `IAMAGNET_ADMIN_PASSWORD` hasta que registre su passkey) y `ClinicaEnduser` (la web de la clínica lo concede cuando el paciente tiene PID verificado y passkey).
 - Clientes: `clinica-web` (web de gestión, PKCE), `clinica-app` (app Android, PKCE, `es.iamagnet.clinica:/oauth2redirect`), `clinica-backend` y `clinica-onboarding` (cuentas de servicio con `private_key_jwt`).
 - Flujo del navegador `clinica navegador`: sesión, redirección al proveedor con `kc_idp_hint=eudi-wallet`, o usuario con passkey (la contraseña solo existe para el administrador antes de tener passkey).
+
+## Aplicaciones de IAMagnet (suite /apps de la web)
+
+- `tools/catalog.json` (copia de `iamagnet-demo/suite/catalog.json`) define las aplicaciones, sus roles y los pares de roles incompatibles.
+- Cada aplicación es un cliente OIDC público con PKCE (`app-crm`, `app-finanzas`… en `empleados`; `portal-clientes`, `portal-proveedores` y `formacion-eidas` en su realm). Sus roles son roles de ese cliente.
+- Los roles se asignan con grupos `/Aplicaciones/<aplicación>/<rol>`. Cada usuario ve sus aplicaciones y roles en su cuenta: `/realms/<realm>/account/groups`.
+- El administrador está en `/Aplicaciones/<aplicación>/Acceso total` en todas las aplicaciones (excepción a la segregación, que queda marcada en la monitorización).
+- `reimport/`: los realms que se dejen ahí se sobrescriben una vez al arrancar (`kc.sh import --override true`). Se vacía en el commit siguiente, porque el plan gratuito reinicia el servicio a menudo.
