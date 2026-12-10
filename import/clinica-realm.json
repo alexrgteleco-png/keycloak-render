@@ -1,0 +1,569 @@
+{
+ "realm": "clinica",
+ "enabled": true,
+ "displayName": "Clínica de Fisioterapia · demo IAMagnet",
+ "displayNameHtml": "<span style=\"font-weight:800\">Clínica de Fisioterapia</span><br><span style=\"font-size:.5em;font-weight:600\">demo eIDAS 2 de <span style=\"color:#d7262e\">IAM</span>agnet</span>",
+ "registrationAllowed": false,
+ "registrationEmailAsUsername": false,
+ "loginWithEmailAllowed": true,
+ "duplicateEmailsAllowed": false,
+ "verifyEmail": false,
+ "resetPasswordAllowed": false,
+ "rememberMe": false,
+ "editUsernameAllowed": false,
+ "bruteForceProtected": true,
+ "failureFactor": 10,
+ "permanentLockout": false,
+ "maxFailureWaitSeconds": 900,
+ "waitIncrementSeconds": 60,
+ "passwordPolicy": "length(8) and notUsername",
+ "internationalizationEnabled": true,
+ "supportedLocales": [
+  "es",
+  "en"
+ ],
+ "defaultLocale": "es",
+ "sslRequired": "external",
+ "accessTokenLifespan": 300,
+ "ssoSessionIdleTimeout": 7200,
+ "ssoSessionMaxLifespan": 36000,
+ "revokeRefreshToken": true,
+ "refreshTokenMaxReuse": 0,
+ "webAuthnPolicyPasswordlessRpEntityName": "Clínica Fisio (demo IAMagnet)",
+ "webAuthnPolicyPasswordlessSignatureAlgorithms": [
+  "ES256",
+  "RS256"
+ ],
+ "webAuthnPolicyPasswordlessRpId": "",
+ "webAuthnPolicyPasswordlessAttestationConveyancePreference": "none",
+ "webAuthnPolicyPasswordlessAuthenticatorAttachment": "not specified",
+ "webAuthnPolicyPasswordlessRequireResidentKey": "Yes",
+ "webAuthnPolicyPasswordlessUserVerificationRequirement": "required",
+ "webAuthnPolicyPasswordlessCreateTimeout": 0,
+ "webAuthnPolicyPasswordlessAvoidSameAuthenticatorRegister": true,
+ "webAuthnPolicyPasswordlessAcceptableAaguids": [],
+ "webAuthnPolicyPasswordlessExtraOrigins": [],
+ "webAuthnPolicyPasswordlessPasskeysEnabled": true,
+ "webAuthnPolicyPasswordlessMediation": "conditional",
+ "browserFlow": "clinica navegador",
+ "authenticationFlows": [
+  {
+   "alias": "clinica navegador",
+   "description": "Sesión existente, alta con EUDI Wallet (kc_idp_hint=eudi-wallet) o passkey. La contraseña solo existe para el administrador mientras no tenga passkey.",
+   "providerId": "basic-flow",
+   "topLevel": true,
+   "builtIn": false,
+   "authenticationExecutions": [
+    {
+     "requirement": "ALTERNATIVE",
+     "priority": 10,
+     "userSetupAllowed": false,
+     "authenticatorFlow": false,
+     "authenticator": "auth-cookie"
+    },
+    {
+     "requirement": "ALTERNATIVE",
+     "priority": 20,
+     "userSetupAllowed": false,
+     "authenticatorFlow": false,
+     "authenticator": "identity-provider-redirector"
+    },
+    {
+     "requirement": "ALTERNATIVE",
+     "priority": 30,
+     "userSetupAllowed": false,
+     "authenticatorFlow": true,
+     "flowAlias": "clinica formularios"
+    }
+   ]
+  },
+  {
+   "alias": "clinica formularios",
+   "description": "Usuario con autocompletado de passkeys y botón «Iniciar sesión con passkey»",
+   "providerId": "basic-flow",
+   "topLevel": false,
+   "builtIn": false,
+   "authenticationExecutions": [
+    {
+     "requirement": "REQUIRED",
+     "priority": 10,
+     "userSetupAllowed": false,
+     "authenticatorFlow": false,
+     "authenticator": "auth-username-form"
+    },
+    {
+     "requirement": "CONDITIONAL",
+     "priority": 20,
+     "userSetupAllowed": false,
+     "authenticatorFlow": true,
+     "flowAlias": "clinica si no usó passkey"
+    }
+   ]
+  },
+  {
+   "alias": "clinica si no usó passkey",
+   "description": "Solo si el usuario escribió su nombre de usuario en lugar de elegir una passkey",
+   "providerId": "basic-flow",
+   "topLevel": false,
+   "builtIn": false,
+   "authenticationExecutions": [
+    {
+     "requirement": "REQUIRED",
+     "priority": 10,
+     "userSetupAllowed": false,
+     "authenticatorFlow": false,
+     "authenticator": "conditional-credential",
+     "authenticatorConfig": "clinica no ha usado passkey"
+    },
+    {
+     "requirement": "CONDITIONAL",
+     "priority": 20,
+     "userSetupAllowed": false,
+     "authenticatorFlow": true,
+     "flowAlias": "clinica cuenta con passkey"
+    },
+    {
+     "requirement": "CONDITIONAL",
+     "priority": 30,
+     "userSetupAllowed": false,
+     "authenticatorFlow": true,
+     "flowAlias": "clinica sin passkey"
+    }
+   ]
+  },
+  {
+   "alias": "clinica cuenta con passkey",
+   "description": "La cuenta tiene passkey: se pide la passkey, nunca la contraseña",
+   "providerId": "basic-flow",
+   "topLevel": false,
+   "builtIn": false,
+   "authenticationExecutions": [
+    {
+     "requirement": "REQUIRED",
+     "priority": 10,
+     "userSetupAllowed": false,
+     "authenticatorFlow": false,
+     "authenticator": "conditional-user-configured"
+    },
+    {
+     "requirement": "REQUIRED",
+     "priority": 20,
+     "userSetupAllowed": false,
+     "authenticatorFlow": false,
+     "authenticator": "webauthn-authenticator-passwordless"
+    }
+   ]
+  },
+  {
+   "alias": "clinica sin passkey",
+   "description": "Cuenta sin passkey (solo el administrador antes de registrarla): contraseña",
+   "providerId": "basic-flow",
+   "topLevel": false,
+   "builtIn": false,
+   "authenticationExecutions": [
+    {
+     "requirement": "REQUIRED",
+     "priority": 10,
+     "userSetupAllowed": false,
+     "authenticatorFlow": false,
+     "authenticator": "conditional-credential",
+     "authenticatorConfig": "clinica sigue sin passkey"
+    },
+    {
+     "requirement": "REQUIRED",
+     "priority": 20,
+     "userSetupAllowed": false,
+     "authenticatorFlow": false,
+     "authenticator": "auth-password-form"
+    }
+   ]
+  },
+  {
+   "alias": "clinica sin alta previa",
+   "description": "Deniega el acceso por la EUDI Wallet si el paciente no fue creado por el servicio de onboarding",
+   "providerId": "basic-flow",
+   "topLevel": true,
+   "builtIn": false,
+   "authenticationExecutions": [
+    {
+     "requirement": "REQUIRED",
+     "priority": 10,
+     "userSetupAllowed": false,
+     "authenticatorFlow": false,
+     "authenticator": "deny-access-authenticator"
+    }
+   ]
+  }
+ ],
+ "authenticatorConfig": [
+  {
+   "alias": "clinica no ha usado passkey",
+   "config": {
+    "credentials": "webauthn-passwordless",
+    "included": "false"
+   }
+  },
+  {
+   "alias": "clinica sigue sin passkey",
+   "config": {
+    "credentials": "webauthn-passwordless",
+    "included": "false"
+   }
+  }
+ ],
+ "requiredActions": [
+  {
+   "alias": "webauthn-register-passwordless",
+   "name": "Registrar passkey",
+   "providerId": "webauthn-register-passwordless",
+   "enabled": true,
+   "defaultAction": false,
+   "priority": 10,
+   "config": {}
+  },
+  {
+   "alias": "UPDATE_PROFILE",
+   "name": "Actualizar perfil",
+   "providerId": "UPDATE_PROFILE",
+   "enabled": true,
+   "defaultAction": false,
+   "priority": 20,
+   "config": {}
+  },
+  {
+   "alias": "VERIFY_PROFILE",
+   "name": "Verificar perfil",
+   "providerId": "VERIFY_PROFILE",
+   "enabled": false,
+   "defaultAction": false,
+   "priority": 30,
+   "config": {}
+  },
+  {
+   "alias": "delete_credential",
+   "name": "Eliminar credencial",
+   "providerId": "delete_credential",
+   "enabled": true,
+   "defaultAction": false,
+   "priority": 40,
+   "config": {}
+  },
+  {
+   "alias": "update_user_locale",
+   "name": "Idioma del usuario",
+   "providerId": "update_user_locale",
+   "enabled": true,
+   "defaultAction": false,
+   "priority": 50,
+   "config": {}
+  },
+  {
+   "alias": "idp_link",
+   "name": "Vincular proveedor de identidad",
+   "providerId": "idp_link",
+   "enabled": true,
+   "defaultAction": false,
+   "priority": 60,
+   "config": {}
+  },
+  {
+   "alias": "UPDATE_PASSWORD",
+   "name": "Actualizar contraseña",
+   "providerId": "UPDATE_PASSWORD",
+   "enabled": true,
+   "defaultAction": false,
+   "priority": 70,
+   "config": {}
+  },
+  {
+   "alias": "VERIFY_EMAIL",
+   "name": "Verificar correo",
+   "providerId": "VERIFY_EMAIL",
+   "enabled": false,
+   "defaultAction": false,
+   "priority": 80,
+   "config": {}
+  },
+  {
+   "alias": "CONFIGURE_TOTP",
+   "name": "Configurar OTP",
+   "providerId": "CONFIGURE_TOTP",
+   "enabled": false,
+   "defaultAction": false,
+   "priority": 90,
+   "config": {}
+  },
+  {
+   "alias": "webauthn-register",
+   "name": "Registrar llave de seguridad (2FA)",
+   "providerId": "webauthn-register",
+   "enabled": false,
+   "defaultAction": false,
+   "priority": 100,
+   "config": {}
+  },
+  {
+   "alias": "CONFIGURE_RECOVERY_AUTHN_CODES",
+   "name": "Códigos de recuperación",
+   "providerId": "CONFIGURE_RECOVERY_AUTHN_CODES",
+   "enabled": false,
+   "defaultAction": false,
+   "priority": 110,
+   "config": {}
+  },
+  {
+   "alias": "TERMS_AND_CONDITIONS",
+   "name": "Términos y condiciones",
+   "providerId": "TERMS_AND_CONDITIONS",
+   "enabled": false,
+   "defaultAction": false,
+   "priority": 120,
+   "config": {}
+  },
+  {
+   "alias": "delete_account",
+   "name": "Borrar cuenta",
+   "providerId": "delete_account",
+   "enabled": false,
+   "defaultAction": false,
+   "priority": 130,
+   "config": {}
+  }
+ ],
+ "roles": {
+  "realm": [
+   {
+    "name": "ClinicaAdmin",
+    "description": "Administración de la clínica: única persona que entra en la web de gestión de citas"
+   },
+   {
+    "name": "ClinicaEnduser",
+    "description": "Paciente con alta completa (PID de la EUDI Wallet verificado y passkey registrada)"
+   },
+   {
+    "name": "user",
+    "description": "Usuario del realm"
+   }
+  ]
+ },
+ "defaultRole": {
+  "name": "default-roles-clinica",
+  "composite": true,
+  "composites": {
+   "realm": [
+    "user",
+    "offline_access",
+    "uma_authorization"
+   ]
+  }
+ },
+ "clients": [
+  {
+   "clientId": "clinica-web",
+   "name": "Gestión de citas de la clínica",
+   "description": "Web de administración (solo rol ClinicaAdmin)",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "redirectUris": [
+    "https://clinica-fisio-demo.onrender.com/auth/callback",
+    "http://localhost:8090/auth/callback"
+   ],
+   "webOrigins": [
+    "https://clinica-fisio-demo.onrender.com",
+    "http://localhost:8090"
+   ],
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "https://clinica-fisio-demo.onrender.com/*##http://localhost:8090/*"
+   },
+   "protocolMappers": [
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "clinica-app",
+   "name": "App de pacientes (Android)",
+   "description": "Pedir y gestionar citas; alta con EUDI Wallet y acceso con passkey",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "redirectUris": [
+    "es.iamagnet.clinica:/oauth2redirect"
+   ],
+   "webOrigins": [],
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "es.iamagnet.clinica:/logout"
+   },
+   "protocolMappers": [
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "clinica-backend",
+   "name": "Backend de la web de la clínica (pacientes y citas)",
+   "enabled": true,
+   "publicClient": false,
+   "clientAuthenticatorType": "client-jwt",
+   "standardFlowEnabled": false,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": true,
+   "protocol": "openid-connect",
+   "attributes": {
+    "use.jwks.url": "true",
+    "jwks.url": "https://clinica-fisio-demo.onrender.com/api/backend/jwks",
+    "token.endpoint.auth.signing.alg": "RS256"
+   }
+  },
+  {
+   "clientId": "clinica-onboarding",
+   "name": "Onboarding de pacientes con EUDI Wallet (IAMagnet)",
+   "enabled": true,
+   "publicClient": false,
+   "clientAuthenticatorType": "client-jwt",
+   "standardFlowEnabled": false,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": true,
+   "protocol": "openid-connect",
+   "attributes": {
+    "use.jwks.url": "true",
+    "jwks.url": "https://iamagnet-demo.onrender.com/eudi-idp/backend/jwks",
+    "token.endpoint.auth.signing.alg": "RS256"
+   }
+  }
+ ],
+ "users": [
+  {
+   "username": "clinicaadmin",
+   "email": "clinicaadmin@iamagnet.es",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Administración",
+   "lastName": "Clínica",
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_ADMIN_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "ClinicaAdmin",
+    "default-roles-clinica"
+   ]
+  },
+  {
+   "username": "service-account-clinica-backend",
+   "enabled": true,
+   "serviceAccountClientId": "clinica-backend",
+   "clientRoles": {
+    "realm-management": [
+     "view-users",
+     "query-users",
+     "manage-users",
+     "view-realm"
+    ]
+   }
+  },
+  {
+   "username": "service-account-clinica-onboarding",
+   "enabled": true,
+   "serviceAccountClientId": "clinica-onboarding",
+   "clientRoles": {
+    "realm-management": [
+     "view-users",
+     "query-users",
+     "manage-users"
+    ]
+   }
+  }
+ ],
+ "identityProviders": [
+  {
+   "alias": "eudi-wallet",
+   "displayName": "Registrarme con mi EUDI Wallet",
+   "providerId": "oidc",
+   "enabled": true,
+   "trustEmail": false,
+   "storeToken": false,
+   "addReadTokenRoleOnCreate": false,
+   "linkOnly": false,
+   "hideOnLogin": false,
+   "firstBrokerLoginFlowAlias": "clinica sin alta previa",
+   "config": {
+    "issuer": "https://iamagnet-demo.onrender.com/eudi-idp",
+    "authorizationUrl": "https://iamagnet-demo.onrender.com/eudi-idp/authorize",
+    "tokenUrl": "https://iamagnet-demo.onrender.com/eudi-idp/token",
+    "jwksUrl": "https://iamagnet-demo.onrender.com/.well-known/jwks.json",
+    "useJwksUrl": "true",
+    "validateSignature": "true",
+    "clientId": "keycloak-clinica",
+    "clientAuthMethod": "private_key_jwt",
+    "clientAssertionSigningAlg": "RS256",
+    "pkceEnabled": "true",
+    "pkceMethod": "S256",
+    "defaultScope": "openid",
+    "disableUserInfo": "true",
+    "syncMode": "IMPORT",
+    "backchannelSupported": "false",
+    "loginHint": "false",
+    "uiLocales": "false",
+    "guiOrder": "1",
+    "hideOnLoginPage": "false",
+    "forwardParameters": "origen"
+   }
+  }
+ ],
+ "components": {
+  "org.keycloak.userprofile.UserProfileProvider": [
+   {
+    "providerId": "declarative-user-profile",
+    "subComponents": {},
+    "config": {
+     "kc.user.profile.config": [
+      "{\"unmanagedAttributePolicy\": \"ADMIN_EDIT\", \"attributes\": [{\"name\": \"username\", \"displayName\": \"Usuario\", \"validations\": {\"length\": {\"min\": 3, \"max\": 255}, \"username-prohibited-characters\": {}, \"up-username-not-idn-homograph\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\"]}, \"multivalued\": false}, {\"name\": \"email\", \"displayName\": \"Correo electrónico\", \"validations\": {\"email\": {}, \"length\": {\"max\": 254}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"annotations\": {\"inputType\": \"html5-email\"}}, {\"name\": \"firstName\", \"displayName\": \"Nombre\", \"validations\": {\"length\": {\"max\": 120}, \"person-name-prohibited-characters\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"admin\"]}}, {\"name\": \"lastName\", \"displayName\": \"Apellidos\", \"validations\": {\"length\": {\"max\": 120}, \"person-name-prohibited-characters\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"admin\"]}}], \"groups\": []}"
+     ]
+    }
+   }
+  ]
+ }
+}

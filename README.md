@@ -87,3 +87,13 @@ Las contraseñas de los usuarios iniciales salen de `IAMAGNET_ADMIN_PASSWORD` y 
 
 - Registro abierto con correo de empresa, sector y consentimiento expreso para la newsletter.
 - Todo usuario nuevo recibe `suscriptor` (`newsletter:recibir` y `formacion-basica:ver`): formación básica de conceptos eIDAS, no la formación interna. Sesión recordada 30 días.
+
+## Realm `clinica` (prototipo eIDAS 2 para pymes: clínica de fisioterapia)
+
+`tools/gen_clinica_realm.py` genera `import/clinica-realm.json` (se importa al arrancar si el realm no existe).
+
+- **Pacientes:** solo se dan de alta con la EUDI Wallet. El proveedor de identidad `eudi-wallet` (OIDC, código + PKCE, `private_key_jwt` sin secreto) es el servicio de onboarding de https://iamagnet-demo.onrender.com/eudi-idp, que verifica el PID con el certificado de acceso de la wallet de referencia de la UE y crea al paciente con los datos del PID, sin contraseña y con la acción obligatoria «Registrar passkey».
+- Si alguien vuelve de la wallet sin haber pasado por ese alta, el flujo de primer acceso `clinica sin alta previa` deniega la entrada.
+- Roles: `ClinicaAdmin` (única cuenta de la web de gestión, usuario `ClinicaAdmin` con la contraseña de `IAMAGNET_ADMIN_PASSWORD` hasta que registre su passkey) y `ClinicaEnduser` (la web de la clínica lo concede cuando el paciente tiene PID verificado y passkey).
+- Clientes: `clinica-web` (web de gestión, PKCE), `clinica-app` (app Android, PKCE, `es.iamagnet.clinica:/oauth2redirect`), `clinica-backend` y `clinica-onboarding` (cuentas de servicio con `private_key_jwt`).
+- Flujo del navegador `clinica navegador`: sesión, redirección al proveedor con `kc_idp_hint=eudi-wallet`, o usuario con passkey (la contraseña solo existe para el administrador antes de tener passkey).
