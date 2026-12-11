@@ -1,5 +1,5 @@
 {
- "about": "Catálogo de aplicaciones de IAMagnet y modelo de roles. Lo leen la web (suite/) y el generador de realms de Keycloak (keycloak-render/tools/gen_realms.py). Cada app es un cliente OIDC; cada rol es un rol de cliente; cada rol tiene un grupo /Aplicaciones/<app>/<rol> en Keycloak. sod: pares de roles incompatibles en la misma persona. dept: departamento propietario (capa L1). roleMeta: rol → [tipo, techo de sensibilidad] (capa L2); el código del rol es FUN-<dept>-<rol>. Los permisos atómicos (capa L4) salen de suite/apps.js.",
+ "about": "Catálogo de aplicaciones de IAMagnet y modelo de roles. Lo leen la web (suite/) y el generador de realms de Keycloak (keycloak-render/tools/gen_realms.py). Cada app es un cliente OIDC; cada rol es un rol de cliente; cada rol tiene un grupo /Aplicaciones/<app>/<rol> en Keycloak. sod: pares de roles incompatibles en la misma persona. dept: departamento propietario (capa L1). roleMeta: rol → [tipo, techo de sensibilidad] (capa L2); el código del rol es FUN-<dept>-<rol>. Los permisos atómicos (capa L4) salen de suite/apps.js. crossSod: pares de roles incompatibles entre aplicaciones (app:rol). policy: parámetros de las políticas (caducidad máxima de los roles sensibles y recertificación por uso). Este fichero es la única fuente del catálogo: keycloak-render lo copia con tools/sync_catalog.py y comprueba su huella.",
  "model": {
   "layers": [["L0","Tipo de identidad","Naturaleza de la identidad y su techo de sensibilidad"],["L1","Departamento","Área propietaria de cada aplicación y de sus roles"],["L2","Rol funcional","Lo que la identidad hace en el proceso (grupo de Keycloak)"],["L3","Ámbito","Sobre qué aplicaciones o departamentos ejerce un rol de gobierno"],["L4","Permiso atómico","aplicación.sección.acción, con el nivel de sensibilidad de la sección"]],
   "identityTypes": {"humano-interno":{"label":"Persona de IAMagnet","realm":"empleados","techo":"N3"},"humano-externo":{"label":"Persona de un cliente, proveedor o suscriptor","realm":"clientes · proveedores · marketing","techo":"N2"},"agente-delegado":{"label":"Agente delegado: actúa en nombre de una persona","realm":"empleados (cliente confidencial)","techo":"N2"},"agente-autonomo":{"label":"Agente autónomo: mandato propio con una persona propietaria","realm":"empleados (cuenta de servicio)","techo":"N2"},"workload":{"label":"Servicio técnico sin IA","realm":"empleados (cuenta de servicio)","techo":"N2"}},
@@ -9,6 +9,15 @@
   "autonomy": {"A0":"Sugerir: solo lectura, la persona ejecuta","A1":"Consultar datos de su ámbito","A2":"Crear y editar borradores (reversible)","A3":"Además, mover registros de estado (las aprobaciones siguen siendo humanas)"},
   "governanceRoles": {"propietario-rol":"scoped","revisor-accesos":"scoped","aprobador-accesos":"global","administrador-iam":"global"}
  },
+ "crossSod": [
+  ["crm:comercial", "finanzas:aprobador", "Vende y aprueba la facturación y los gastos de sus propias ventas"],
+  ["proyectos:jefe-proyecto", "finanzas:aprobador", "Dirige un proyecto y aprueba sus gastos y su rentabilidad"],
+  ["personas:rrhh", "finanzas:tesoreria", "Da de alta a personas y paga: riesgo de nóminas o pagos ficticios"],
+  ["cumplimiento:responsable-cumplimiento", "finanzas:contabilidad", "Homologa proveedores y registra sus facturas: riesgo de proveedor ficticio"],
+  ["gobierno:administrador-iam", "monitor:auditor", "Administra los accesos y audita las trazas de esos mismos accesos"],
+  ["seguridad:operaciones-seguridad", "monitor:auditor", "Opera la seguridad y audita las trazas de su propia operación"]
+ ],
+ "policy": {"sensitiveRoleMaxDays": 90, "sensitiveRoleTypes": ["aprobacion", "administracion"], "sensitiveRoleLevels": ["N3"], "recertUnusedDays": 90, "recertDecisionDays": 30},
  "apps": [
   {"id": "lanzador", "client": "app-lanzador", "realm": "empleados", "dept": "DIR", "name": "Mis aplicaciones", "desc": "Acceso a todas las aplicaciones de IAMagnet que tienes asignadas.",
    "roles": {},

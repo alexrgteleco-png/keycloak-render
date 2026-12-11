@@ -261,11 +261,29 @@
     "https://iamagnet-demo.onrender.com",
     "http://localhost:8080"
    ],
+   "fullScopeAllowed": false,
    "attributes": {
     "pkce.code.challenge.method": "S256",
-    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*"
+    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
+    "iamagnet.catalogo": "a6698817841f3ed6f22624b010c1804adcd018bafe834db37a178ab71cb2dbfe"
    },
    "protocolMappers": [
+    {
+     "name": "organizacion",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-organization-membership-mapper",
+     "config": {
+      "claim.name": "organizacion",
+      "multivalued": "true",
+      "jsonType.label": "JSON",
+      "addOrganizationId": "true",
+      "addOrganizationAttributes": "false",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true",
+      "introspection.token.claim": "true"
+     }
+    },
     {
      "name": "roles",
      "protocol": "openid-connect",
@@ -487,10 +505,12 @@
    "serviceAccountClientId": "iamagnet-backend",
    "clientRoles": {
     "realm-management": [
-     "view-users",
      "manage-users",
      "query-users",
-     "view-realm"
+     "view-clients",
+     "view-events",
+     "view-realm",
+     "view-users"
     ]
    }
   }
@@ -587,5 +607,21 @@
     }
    ]
   }
- ]
+ ],
+ "eventsEnabled": true,
+ "eventsExpiration": 604800,
+ "adminEventsEnabled": true,
+ "adminEventsDetailsEnabled": true,
+ "enabledEventTypes": [
+  "UPDATE_PASSWORD",
+  "UPDATE_CREDENTIAL",
+  "REMOVE_CREDENTIAL",
+  "REMOVE_TOTP",
+  "LOGOUT",
+  "DELETE_ACCOUNT",
+  "LOGIN_ERROR"
+ ],
+ "attributes": {
+  "adminEventsExpiration": "604800"
+ }
 }

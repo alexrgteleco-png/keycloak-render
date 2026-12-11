@@ -1,0 +1,717 @@
+{
+ "realm": "clientes",
+ "enabled": true,
+ "displayName": "IAMagnet · Clientes",
+ "displayNameHtml": "<span style=\"font-weight:800;letter-spacing:-.02em\"><span style=\"color:#d7262e\">IAM</span>agnet</span><br><span style=\"font-size:.55em;font-weight:600\">Ideas for <span style=\"color:#d7262e\">eIDAS</span></span><br><span style=\"font-size:.45em;font-weight:600;color:#5b646e\">Clientes</span>",
+ "registrationAllowed": false,
+ "registrationEmailAsUsername": true,
+ "loginWithEmailAllowed": true,
+ "duplicateEmailsAllowed": false,
+ "verifyEmail": false,
+ "resetPasswordAllowed": false,
+ "rememberMe": false,
+ "editUsernameAllowed": false,
+ "bruteForceProtected": true,
+ "failureFactor": 10,
+ "permanentLockout": false,
+ "maxFailureWaitSeconds": 900,
+ "waitIncrementSeconds": 60,
+ "passwordPolicy": "length(8) and notUsername and notEmail",
+ "internationalizationEnabled": true,
+ "supportedLocales": [
+  "es",
+  "ca",
+  "en",
+  "fr"
+ ],
+ "defaultLocale": "es",
+ "sslRequired": "external",
+ "accessTokenLifespan": 300,
+ "ssoSessionIdleTimeout": 7200,
+ "ssoSessionMaxLifespan": 36000,
+ "revokeRefreshToken": true,
+ "refreshTokenMaxReuse": 0,
+ "webAuthnPolicyPasswordlessRpEntityName": "IAMagnet",
+ "webAuthnPolicyPasswordlessSignatureAlgorithms": [
+  "ES256",
+  "RS256"
+ ],
+ "webAuthnPolicyPasswordlessRpId": "",
+ "webAuthnPolicyPasswordlessAttestationConveyancePreference": "none",
+ "webAuthnPolicyPasswordlessAuthenticatorAttachment": "not specified",
+ "webAuthnPolicyPasswordlessRequireResidentKey": "Yes",
+ "webAuthnPolicyPasswordlessUserVerificationRequirement": "required",
+ "webAuthnPolicyPasswordlessCreateTimeout": 0,
+ "webAuthnPolicyPasswordlessAvoidSameAuthenticatorRegister": true,
+ "webAuthnPolicyPasswordlessAcceptableAaguids": [],
+ "webAuthnPolicyPasswordlessExtraOrigins": [],
+ "webAuthnPolicyPasswordlessPasskeysEnabled": true,
+ "webAuthnPolicyPasswordlessMediation": "conditional",
+ "organizationsEnabled": true,
+ "roles": {
+  "realm": [
+   {
+    "name": "cliente",
+    "description": "Cliente: consulta de su relación, contratos, proyectos, documentos y servicio",
+    "composite": true,
+    "composites": {
+     "client": {
+      "portal-clientes": [
+       "relacion:ver",
+       "contratos:ver",
+       "proyectos:ver",
+       "documentos:ver",
+       "servicio:ver",
+       "servicio:abrir"
+      ]
+     }
+    }
+   },
+   {
+    "name": "cliente-finanzas",
+    "description": "Cliente (finanzas): además, facturas y vencimientos",
+    "composite": true,
+    "composites": {
+     "client": {
+      "portal-clientes": [
+       "facturas:ver"
+      ]
+     },
+     "realm": [
+      "cliente"
+     ]
+    }
+   },
+   {
+    "name": "cliente-responsable",
+    "description": "Responsable del cliente: todo lo anterior, aceptación de entregables y gestión de usuarios de su empresa",
+    "composite": true,
+    "composites": {
+     "client": {
+      "portal-clientes": [
+       "aceptaciones:firmar",
+       "usuarios-empresa:gestionar"
+      ]
+     },
+     "realm": [
+      "cliente-finanzas"
+     ]
+    }
+   },
+   {
+    "name": "user",
+    "description": "Usuario del realm (sin acceso hasta que IAMagnet le asigne un rol)"
+   }
+  ],
+  "client": {
+   "portal-clientes": [
+    {
+     "name": "relacion:ver",
+     "description": "Resumen de la relación con IAMagnet: contactos, acuerdos de nivel de servicio y próximos hitos",
+     "clientRole": true
+    },
+    {
+     "name": "contratos:ver",
+     "description": "Estado de contratos, pedidos y renovaciones",
+     "clientRole": true
+    },
+    {
+     "name": "proyectos:ver",
+     "description": "Proyectos, fases, hitos, entregables y actas",
+     "clientRole": true
+    },
+    {
+     "name": "documentos:ver",
+     "description": "Documentación entregada (diseños, informes del assessment, manuales)",
+     "clientRole": true
+    },
+    {
+     "name": "facturas:ver",
+     "description": "Facturas, vencimientos y estado de cobro",
+     "clientRole": true
+    },
+    {
+     "name": "servicio:ver",
+     "description": "Servicio en operación: incidencias, peticiones y consumo de horas",
+     "clientRole": true
+    },
+    {
+     "name": "servicio:abrir",
+     "description": "Abrir incidencias y peticiones",
+     "clientRole": true
+    },
+    {
+     "name": "aceptaciones:firmar",
+     "description": "Aceptar entregables y actas de hito",
+     "clientRole": true
+    },
+    {
+     "name": "usuarios-empresa:gestionar",
+     "description": "Invitar o dar de baja a usuarios de su empresa",
+     "clientRole": true
+    }
+   ]
+  }
+ },
+ "defaultRole": {
+  "name": "default-roles-clientes",
+  "composite": true,
+  "composites": {
+   "realm": [
+    "user",
+    "offline_access",
+    "uma_authorization"
+   ]
+  }
+ },
+ "clients": [
+  {
+   "clientId": "iamagnet-web",
+   "name": "Web de IAMagnet",
+   "description": "Portal de clientes",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "rootUrl": "https://iamagnet-demo.onrender.com",
+   "baseUrl": "/",
+   "redirectUris": [
+    "https://iamagnet-demo.onrender.com/auth/callback",
+    "http://localhost:8080/auth/callback"
+   ],
+   "webOrigins": [
+    "https://iamagnet-demo.onrender.com",
+    "http://localhost:8080"
+   ],
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*"
+   },
+   "protocolMappers": [
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "company",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "company",
+      "claim.name": "company",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "jobTitle",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "jobTitle",
+      "claim.name": "job_title",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "iamagnet-backend",
+   "name": "Backend de la web de IAMagnet (gestión de altas)",
+   "enabled": true,
+   "publicClient": false,
+   "clientAuthenticatorType": "client-jwt",
+   "standardFlowEnabled": false,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": true,
+   "protocol": "openid-connect",
+   "attributes": {
+    "use.jwks.url": "true",
+    "jwks.url": "https://iamagnet-demo.onrender.com/api/backend/jwks",
+    "token.endpoint.auth.signing.alg": "RS256"
+   }
+  },
+  {
+   "clientId": "portal-clientes",
+   "name": "Portal de clientes",
+   "description": "Tu relación con IAMagnet: contratos, proyectos, facturas, documentos y servicio.",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "rootUrl": "https://iamagnet-demo.onrender.com",
+   "baseUrl": "/apps/portal-clientes/",
+   "alwaysDisplayInConsole": true,
+   "redirectUris": [
+    "https://iamagnet-demo.onrender.com/apps/portal-clientes/callback",
+    "http://localhost:8080/apps/portal-clientes/callback"
+   ],
+   "webOrigins": [
+    "https://iamagnet-demo.onrender.com",
+    "http://localhost:8080"
+   ],
+   "fullScopeAllowed": false,
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
+    "iamagnet.catalogo": "a6698817841f3ed6f22624b010c1804adcd018bafe834db37a178ab71cb2dbfe"
+   },
+   "protocolMappers": [
+    {
+     "name": "organizacion",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-organization-membership-mapper",
+     "config": {
+      "claim.name": "organizacion",
+      "multivalued": "true",
+      "jsonType.label": "JSON",
+      "addOrganizationId": "true",
+      "addOrganizationAttributes": "false",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true",
+      "introspection.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles portal-clientes",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "portal-clientes",
+      "claim.name": "app_roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "company",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "company",
+      "claim.name": "company",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
+  }
+ ],
+ "organizations": [
+  {
+   "name": "Nordia Banco",
+   "alias": "nordia-banco",
+   "enabled": true,
+   "description": "Organización ficticia de la simulación",
+   "domains": [
+    {
+     "name": "nordia-banco.sim.iamagnet.es",
+     "verified": false
+    }
+   ],
+   "members": [
+    {
+     "username": "pablo.serrano@nordiabanco.sim.iamagnet.es",
+     "membershipType": "UNMANAGED"
+    },
+    {
+     "username": "nuria.campos@nordiabanco.sim.iamagnet.es",
+     "membershipType": "UNMANAGED"
+    },
+    {
+     "username": "andres.lozano@nordiabanco.sim.iamagnet.es",
+     "membershipType": "UNMANAGED"
+    }
+   ]
+  },
+  {
+   "name": "Caja Levantina",
+   "alias": "caja-levantina",
+   "enabled": true,
+   "description": "Organización ficticia de la simulación",
+   "domains": [
+    {
+     "name": "caja-levantina.sim.iamagnet.es",
+     "verified": false
+    }
+   ],
+   "members": [
+    {
+     "username": "rosa.ferrer@cajalevantina.sim.iamagnet.es",
+     "membershipType": "UNMANAGED"
+    },
+    {
+     "username": "ivan.soler@cajalevantina.sim.iamagnet.es",
+     "membershipType": "UNMANAGED"
+    }
+   ]
+  }
+ ],
+ "users": [
+  {
+   "username": "alexrgteleco@gmail.com",
+   "email": "alexrgteleco@gmail.com",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Alejandro",
+   "lastName": "Rodríguez García",
+   "attributes": {
+    "company": [
+     "IAMagnet"
+    ],
+    "jobTitle": [
+     "Administrador"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_ADMIN_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "default-roles-clientes"
+   ],
+   "groups": [
+    "/Aplicaciones/Portal de clientes/Acceso total"
+   ],
+   "id": "bb40fb28-7342-5179-82ea-01900a4a99bc"
+  },
+  {
+   "id": "17858e2a-e547-5710-9617-5f7d28835f1f",
+   "username": "pablo.serrano@nordiabanco.sim.iamagnet.es",
+   "email": "pablo.serrano@nordiabanco.sim.iamagnet.es",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Pablo",
+   "lastName": "Serrano Gómez",
+   "attributes": {
+    "company": [
+     "Nordia Banco"
+    ],
+    "jobTitle": [
+     "CISO adjunto"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_TEST_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "default-roles-clientes"
+   ],
+   "groups": [
+    "/Aplicaciones/Portal de clientes/Responsable"
+   ]
+  },
+  {
+   "id": "401b9090-81fe-5662-aaf1-eed367a62824",
+   "username": "nuria.campos@nordiabanco.sim.iamagnet.es",
+   "email": "nuria.campos@nordiabanco.sim.iamagnet.es",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Nuria",
+   "lastName": "Campos Vera",
+   "attributes": {
+    "company": [
+     "Nordia Banco"
+    ],
+    "jobTitle": [
+     "Control de gestión"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_TEST_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "default-roles-clientes"
+   ],
+   "groups": [
+    "/Aplicaciones/Portal de clientes/Finanzas"
+   ]
+  },
+  {
+   "id": "0ccfcda1-cdb2-556f-9ef8-874abb7b88b2",
+   "username": "andres.lozano@nordiabanco.sim.iamagnet.es",
+   "email": "andres.lozano@nordiabanco.sim.iamagnet.es",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Andrés",
+   "lastName": "Lozano Ibáñez",
+   "attributes": {
+    "company": [
+     "Nordia Banco"
+    ],
+    "jobTitle": [
+     "Arquitecto de identidad"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_TEST_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "default-roles-clientes"
+   ],
+   "groups": [
+    "/Aplicaciones/Portal de clientes/Consulta"
+   ]
+  },
+  {
+   "id": "1536f33d-ad7b-5546-97e2-a3c81fad3981",
+   "username": "rosa.ferrer@cajalevantina.sim.iamagnet.es",
+   "email": "rosa.ferrer@cajalevantina.sim.iamagnet.es",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Rosa",
+   "lastName": "Ferrer Climent",
+   "attributes": {
+    "company": [
+     "Caja Levantina"
+    ],
+    "jobTitle": [
+     "Directora de canales digitales"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_TEST_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "default-roles-clientes"
+   ],
+   "groups": [
+    "/Aplicaciones/Portal de clientes/Responsable"
+   ]
+  },
+  {
+   "id": "356e6c56-e4fb-553c-91fa-e1c19bdf6e4c",
+   "username": "ivan.soler@cajalevantina.sim.iamagnet.es",
+   "email": "ivan.soler@cajalevantina.sim.iamagnet.es",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Iván",
+   "lastName": "Soler Martí",
+   "attributes": {
+    "company": [
+     "Caja Levantina"
+    ],
+    "jobTitle": [
+     "Responsable de IAM"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_TEST_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "default-roles-clientes"
+   ],
+   "groups": [
+    "/Aplicaciones/Portal de clientes/Consulta"
+   ]
+  },
+  {
+   "username": "service-account-iamagnet-backend",
+   "enabled": true,
+   "serviceAccountClientId": "iamagnet-backend",
+   "clientRoles": {
+    "realm-management": [
+     "manage-users",
+     "query-users",
+     "view-clients",
+     "view-events",
+     "view-realm",
+     "view-users"
+    ]
+   }
+  }
+ ],
+ "components": {
+  "org.keycloak.userprofile.UserProfileProvider": [
+   {
+    "providerId": "declarative-user-profile",
+    "subComponents": {},
+    "config": {
+     "kc.user.profile.config": [
+      "{\"unmanagedAttributePolicy\": \"ADMIN_EDIT\", \"attributes\": [{\"name\": \"username\", \"displayName\": \"Usuario\", \"validations\": {\"length\": {\"min\": 3, \"max\": 255}, \"username-prohibited-characters\": {}, \"up-username-not-idn-homograph\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false}, {\"name\": \"email\", \"displayName\": \"Correo de empresa\", \"validations\": {\"email\": {}, \"length\": {\"max\": 254}, \"pattern\": {\"pattern\": \"^(?i)(alexrgteleco@gmail\\\\.com|[a-z0-9._%+-]+@(?!(?:gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|rocketmail|icloud|me|mac|aol|gmx|proton|protonmail|pm|tutanota|tuta|zoho|zohomail|yandex|mail|email|yopmail|mailinator|guerrillamail|terra|movistar|telefonica|orange|wanadoo|jazztel|vodafone|ono|ya|euskaltel|telecable)\\\\.)(?:[a-z0-9-]+\\\\.)+(?:es|cat|eus|gal)|[a-z0-9._%+-]+@(?:[a-z0-9-]+\\\\.)*(?:santander|gruposantander|bbva|caixabank|bancsabadell|bankinter|abanca|ibercaja|cajamar|kutxabank|telefonica|iberdrola|repsol|inditex|mapfre|naturgy|endesa|ferrovial|acciona|amadeus|indracompany|minsait|renfe|iberia|redeia|cellnextelecom|grifols|cepsa|moeveglobal|aena|mercadona|elcorteingles|melia|sacyr|prosegur|securitasdirect|masorange|lineadirecta|mutua|sanitas|santalucia|grupocatalanaoccidente)\\\\.com)$\", \"error-message\": \"Usa un correo válido para este acceso.\"}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}, \"annotations\": {\"inputType\": \"html5-email\", \"inputHelperTextBefore\": \"Correo de tu empresa.\"}}, {\"name\": \"firstName\", \"displayName\": \"Nombre\", \"validations\": {\"length\": {\"min\": 2, \"max\": 80}, \"person-name-prohibited-characters\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}}, {\"name\": \"lastName\", \"displayName\": \"Apellidos\", \"validations\": {\"length\": {\"max\": 80}, \"person-name-prohibited-characters\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}}, {\"name\": \"jobTitle\", \"displayName\": \"Cargo\", \"validations\": {\"length\": {\"max\": 80}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false}, {\"name\": \"company\", \"displayName\": \"Empresa\", \"validations\": {\"length\": {\"min\": 2, \"max\": 120}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}}], \"groups\": []}"
+     ]
+    }
+   }
+  ]
+ },
+ "groups": [
+  {
+   "name": "Aplicaciones",
+   "subGroups": [
+    {
+     "name": "Portal de clientes",
+     "attributes": {
+      "aplicacion": [
+       "portal-clientes"
+      ],
+      "url": [
+       "https://iamagnet-demo.onrender.com/apps/portal-clientes/"
+      ]
+     },
+     "subGroups": [
+      {
+       "name": "Consulta",
+       "clientRoles": {
+        "portal-clientes": [
+         "relacion:ver",
+         "contratos:ver",
+         "proyectos:ver",
+         "documentos:ver",
+         "servicio:ver",
+         "servicio:abrir"
+        ]
+       },
+       "subGroups": [],
+       "realmRoles": [
+        "cliente"
+       ]
+      },
+      {
+       "name": "Finanzas",
+       "clientRoles": {
+        "portal-clientes": [
+         "relacion:ver",
+         "contratos:ver",
+         "proyectos:ver",
+         "documentos:ver",
+         "servicio:ver",
+         "servicio:abrir",
+         "facturas:ver"
+        ]
+       },
+       "subGroups": [],
+       "realmRoles": [
+        "cliente-finanzas"
+       ]
+      },
+      {
+       "name": "Responsable",
+       "clientRoles": {
+        "portal-clientes": [
+         "relacion:ver",
+         "contratos:ver",
+         "proyectos:ver",
+         "documentos:ver",
+         "servicio:ver",
+         "servicio:abrir",
+         "facturas:ver",
+         "aceptaciones:firmar",
+         "usuarios-empresa:gestionar"
+        ]
+       },
+       "subGroups": [],
+       "realmRoles": [
+        "cliente-responsable"
+       ]
+      },
+      {
+       "name": "Acceso total",
+       "clientRoles": {
+        "portal-clientes": [
+         "relacion:ver",
+         "contratos:ver",
+         "proyectos:ver",
+         "documentos:ver",
+         "facturas:ver",
+         "servicio:ver",
+         "servicio:abrir",
+         "aceptaciones:firmar",
+         "usuarios-empresa:gestionar"
+        ]
+       },
+       "subGroups": [],
+       "attributes": {
+        "nota": [
+         "Acceso completo del administrador (excepción a la segregación de tareas)"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "eventsEnabled": true,
+ "eventsExpiration": 604800,
+ "adminEventsEnabled": true,
+ "adminEventsDetailsEnabled": true,
+ "enabledEventTypes": [
+  "UPDATE_PASSWORD",
+  "UPDATE_CREDENTIAL",
+  "REMOVE_CREDENTIAL",
+  "REMOVE_TOTP",
+  "LOGOUT",
+  "DELETE_ACCOUNT",
+  "LOGIN_ERROR"
+ ],
+ "attributes": {
+  "adminEventsExpiration": "604800"
+ }
+}

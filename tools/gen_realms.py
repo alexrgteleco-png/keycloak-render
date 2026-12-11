@@ -363,7 +363,16 @@ marketing = realm("marketing", "Newsletter y formación eIDAS",
 #    segregar tareas y grupos /Aplicaciones/<app>/<rol>. La consola de cuenta de Keycloak muestra a
 #    cada usuario sus grupos (= aplicaciones y roles) en «Grupos».
 # =====================================================================================
-CATALOG = json.load(open(os.path.join(HERE, "catalog.json")))["apps"]
+# Catálogo: única fuente en iamagnet-demo/suite/catalog.json (tools/sync_catalog.py lo copia y guarda su huella)
+import hashlib
+_cat_bytes = open(os.path.join(HERE, "catalog.json"), "rb").read()
+CATALOG_SHA = hashlib.sha256(_cat_bytes).hexdigest()
+if open(os.path.join(HERE, "catalog.sha256")).read().strip() != CATALOG_SHA:
+    raise SystemExit("tools/catalog.json no coincide con tools/catalog.sha256: ejecuta tools/sync_catalog.py")
+_src = os.path.join(HERE, "..", "..", "iamagnet-demo", "suite", "catalog.json")
+if os.path.exists(_src) and hashlib.sha256(open(_src, "rb").read()).hexdigest() != CATALOG_SHA:
+    raise SystemExit("El catálogo de iamagnet-demo ha cambiado: ejecuta tools/sync_catalog.py antes de generar los realms")
+CATALOG = json.loads(_cat_bytes)["apps"]
 TOTAL = "Acceso total"
 PORTAL_PERMS_FROM = {"clientes": "portal-clientes", "proveedores": "portal-proveedores", "marketing": "formacion-eidas"}
 PORTAL_REALM_ROLE = {("clientes", "Consulta"): "cliente", ("clientes", "Finanzas"): "cliente-finanzas", ("clientes", "Responsable"): "cliente-responsable",
@@ -377,8 +386,14 @@ def app_client(a):
             "frontchannelLogout": True, "consentRequired": False, "rootUrl": WEB, "baseUrl": "/apps/" + a["id"] + "/",
             "alwaysDisplayInConsole": a["id"] in ("lanzador", "portal-clientes", "portal-proveedores", "formacion-eidas"),
             "redirectUris": [base + "/callback", LOCAL + "/apps/" + a["id"] + "/callback"], "webOrigins": [WEB, LOCAL],
-            "attributes": {"pkce.code.challenge.method": "S256", "post.logout.redirect.uris": WEB + "/*##" + LOCAL + "/*"},
-            "protocolMappers": [
+            # M10: cada cliente solo pone en sus tokens sus propios roles (sin fullScope); el lanzador, los de todas las apps
+            "fullScopeAllowed": False,
+            "attributes": {"pkce.code.challenge.method": "S256", "post.logout.redirect.uris": WEB + "/*##" + LOCAL + "/*", "iamagnet.catalogo": CATALOG_SHA},
+            "protocolMappers": ([
+                # M5: organización con su id (reclamación «organizacion»), para aislar cada portal por id y no solo por alias
+                {"name": "organizacion", "protocol": "openid-connect", "protocolMapper": "oidc-organization-membership-mapper",
+                 "config": {"claim.name": "organizacion", "multivalued": "true", "jsonType.label": "JSON", "addOrganizationId": "true", "addOrganizationAttributes": "false",
+                            "id.token.claim": "true", "access.token.claim": "true", "userinfo.token.claim": "true", "introspection.token.claim": "true"}}] if a["realm"] in ("clientes", "proveedores") else []) + [
                 {"name": "roles", "protocol": "openid-connect", "protocolMapper": "oidc-usermodel-realm-role-mapper",
                  "config": {"claim.name": "roles", "multivalued": "true", "jsonType.label": "String", "id.token.claim": "true", "access.token.claim": "true", "userinfo.token.claim": "true"}},
                 *[{"name": "roles " + x["id"], "protocol": "openid-connect", "protocolMapper": "oidc-usermodel-client-role-mapper",
@@ -426,6 +441,17 @@ def add_apps(r, members):
                                "attributes": {"nota": ["Acceso completo del administrador (excepción a la segregación de tareas)"]}})
         sub.append(g)
     r["groups"] = [{"name": "Aplicaciones", "subGroups": sub}]
+    # el lanzador muestra los roles de todas las apps: su ámbito incluye los roles de cliente de cada una
+    if any(a["id"] == "lanzador" for a in apps):
+        csm = r.setdefault("clientScopeMappings", {})
+        for a in apps:
+            if a["roles"] and a["id"] != "lanzador":
+                csm.setdefault(a["client"], []).append({"client": "app-lanzador", "roles": list(a["roles"])})
+    # M12: eventos de usuario y de administración para el puente de señales (CAEP) de la web; se guardan 7 días
+    if name in ("empleados", "clientes", "proveedores"):
+        r.update({"eventsEnabled": True, "eventsExpiration": 604800, "adminEventsEnabled": True, "adminEventsDetailsEnabled": True,
+                  "enabledEventTypes": ["UPDATE_PASSWORD", "UPDATE_CREDENTIAL", "REMOVE_CREDENTIAL", "REMOVE_TOTP", "LOGOUT", "DELETE_ACCOUNT", "LOGIN_ERROR"]})
+        r.setdefault("attributes", {})["adminEventsExpiration"] = "604800"
     for u in r["users"]:
         if u["username"] in members:
             u["groups"] = members[u["username"]]
@@ -500,7 +526,7 @@ def sim_user(email, first, last, job, company, groups, password_var="IAMAGNET_TE
 SA_E = next(u for u in empleados["users"] if u.get("serviceAccountClientId"))
 # la app Gobierno de identidades da de alta las identidades agénticas como clientes confidenciales: el backend del realm
 # empleados también gestiona clientes
-SA_E = SA_E | {"clientRoles": {"realm-management": SA_E["clientRoles"]["realm-management"] + ["view-clients", "manage-clients"]}}
+SA_E = SA_E | {"clientRoles": {"realm-management": SA_E["clientRoles"]["realm-management"] + ["view-clients", "manage-clients", "view-events"]}}
 emp = []
 for p in SIM["empleados"]:
     if p["groups"] == "TOTAL":
@@ -510,6 +536,8 @@ for p in SIM["empleados"]:
 empleados["users"] = emp + [SA_E]
 for r, key, app in ((clientes, "clientes", "portal-clientes"), (proveedores, "proveedores", "portal-proveedores")):
     sa = next(u for u in r["users"] if u.get("serviceAccountClientId"))
+    # deriva del catálogo (M8) y puente de señales (M12): el backend del portal lee clientes y eventos
+    sa = sa | {"clientRoles": {"realm-management": sorted(set(sa["clientRoles"].get("realm-management", []) + ["view-clients", "view-events"]))}}
     admin = next(u for u in r["users"] if u["username"] == "alexrgteleco@gmail.com")
     admin["id"] = sim_id("alexrgteleco@gmail.com#" + key)
     users, orgs = [admin], []
