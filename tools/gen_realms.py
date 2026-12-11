@@ -170,8 +170,19 @@ def flow(alias, desc, executions, top=False):
     return {"alias": alias, "description": desc, "providerId": "basic-flow", "topLevel": top, "builtIn": False, "authenticationExecutions": executions}
 
 
+# Interruptor: con PASSKEYS = False los empleados entran con usuario y contraseña (sin alta obligatoria de passkey).
+# Los flujos sin contraseña se mantienen en el realm para volver a activarlos cambiando solo esta línea.
+PASSKEYS = False
 BROWSER = "navegador sin contraseña"
+PASSWORD_BROWSER = "navegador con contraseña"
 emp_flows = [
+    flow(PASSWORD_BROWSER, "Temporal: sesión existente, o usuario y contraseña. Las passkeys se pueden registrar desde la cuenta pero no se exigen.", [
+        ex("auth-cookie", "ALTERNATIVE", 10),
+        ex(None, "ALTERNATIVE", 20, flow="con contraseña - formularios"),
+    ], top=True),
+    flow("con contraseña - formularios", "Usuario y contraseña", [
+        ex("auth-username-password-form", "REQUIRED", 10),
+    ]),
     flow(BROWSER, "Passkeys como único método: sesión existente, o usuario + passkey. La contraseña solo sirve una vez, para dar de alta la primera passkey.", [
         ex("auth-cookie", "ALTERNATIVE", 10),
         ex(None, "ALTERNATIVE", 20, flow="sin contraseña - formularios"),
@@ -209,8 +220,8 @@ def ra(alias, name, enabled, default=False, prio=10, provider=None, config=None)
 
 
 emp_required_actions = [
-    ra("webauthn-register-passwordless", "Registrar passkey", True, True, 10),
-    ra("CONFIGURE_RECOVERY_AUTHN_CODES", "Códigos de recuperación", True, True, 20, config={"warning_threshold": "4"}),
+    ra("webauthn-register-passwordless", "Registrar passkey", True, PASSKEYS, 10),
+    ra("CONFIGURE_RECOVERY_AUTHN_CODES", "Códigos de recuperación", True, PASSKEYS, 20, config={"warning_threshold": "4"}),
     ra("TERMS_AND_CONDITIONS", "Términos y condiciones", False, False, 30),
     ra("UPDATE_PROFILE", "Actualizar perfil", True, False, 40),
     ra("VERIFY_PROFILE", "Verificar perfil", True, False, 50),
@@ -223,12 +234,12 @@ emp_required_actions = [
     ra("webauthn-register", "Registrar llave de seguridad (2FA)", False, False, 120),
     ra("delete_account", "Borrar cuenta", False, False, 130),
 ]
-ONBOARD = ["webauthn-register-passwordless", "CONFIGURE_RECOVERY_AUTHN_CODES"]
+ONBOARD = ["webauthn-register-passwordless", "CONFIGURE_RECOVERY_AUTHN_CODES"] if PASSKEYS else []
 
 empleados = realm("empleados", "Empleados",
     failureFactor=5, ssoSessionIdleTimeout=28800, ssoSessionMaxLifespan=36000,
     **passkeys("optional"),
-    browserFlow=BROWSER, authenticationFlows=emp_flows, authenticatorConfig=emp_configs, requiredActions=emp_required_actions,
+    browserFlow=BROWSER if PASSKEYS else PASSWORD_BROWSER, authenticationFlows=emp_flows, authenticatorConfig=emp_configs, requiredActions=emp_required_actions,
     roles={"realm": [rrole("admin", "Administrador de IAMagnet", realm_comp=["trabajador"]), rrole("trabajador", "Trabajador interno"),
                      rrole("user", "Usuario del realm")]},
     defaultRole=default_role("empleados"),

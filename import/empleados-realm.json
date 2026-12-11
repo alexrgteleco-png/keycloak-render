@@ -47,8 +47,47 @@
  "webAuthnPolicyPasswordlessExtraOrigins": [],
  "webAuthnPolicyPasswordlessPasskeysEnabled": true,
  "webAuthnPolicyPasswordlessMediation": "optional",
- "browserFlow": "navegador sin contraseña",
+ "browserFlow": "navegador con contraseña",
  "authenticationFlows": [
+  {
+   "alias": "navegador con contraseña",
+   "description": "Temporal: sesión existente, o usuario y contraseña. Las passkeys se pueden registrar desde la cuenta pero no se exigen.",
+   "providerId": "basic-flow",
+   "topLevel": true,
+   "builtIn": false,
+   "authenticationExecutions": [
+    {
+     "requirement": "ALTERNATIVE",
+     "priority": 10,
+     "userSetupAllowed": false,
+     "authenticatorFlow": false,
+     "authenticator": "auth-cookie"
+    },
+    {
+     "requirement": "ALTERNATIVE",
+     "priority": 20,
+     "userSetupAllowed": false,
+     "authenticatorFlow": true,
+     "flowAlias": "con contraseña - formularios"
+    }
+   ]
+  },
+  {
+   "alias": "con contraseña - formularios",
+   "description": "Usuario y contraseña",
+   "providerId": "basic-flow",
+   "topLevel": false,
+   "builtIn": false,
+   "authenticationExecutions": [
+    {
+     "requirement": "REQUIRED",
+     "priority": 10,
+     "userSetupAllowed": false,
+     "authenticatorFlow": false,
+     "authenticator": "auth-username-password-form"
+    }
+   ]
+  },
   {
    "alias": "navegador sin contraseña",
    "description": "Passkeys como único método: sesión existente, o usuario + passkey. La contraseña solo sirve una vez, para dar de alta la primera passkey.",
@@ -203,7 +242,7 @@
    "name": "Registrar passkey",
    "providerId": "webauthn-register-passwordless",
    "enabled": true,
-   "defaultAction": true,
+   "defaultAction": false,
    "priority": 10
   },
   {
@@ -211,7 +250,7 @@
    "name": "Códigos de recuperación",
    "providerId": "CONFIGURE_RECOVERY_AUTHN_CODES",
    "enabled": true,
-   "defaultAction": true,
+   "defaultAction": false,
    "priority": 20,
    "config": {
     "warning_threshold": "4"
@@ -1728,10 +1767,6 @@
     "/Aplicaciones/Plataforma técnica/Acceso total",
     "/Aplicaciones/Marketing y dirección/Acceso total",
     "/Aplicaciones/Monitorización/Acceso total"
-   ],
-   "requiredActions": [
-    "webauthn-register-passwordless",
-    "CONFIGURE_RECOVERY_AUTHN_CODES"
    ]
   },
   {
@@ -1775,10 +1810,6 @@
     "/Aplicaciones/Servicio y soporte/Consulta",
     "/Aplicaciones/Identidad y seguridad interna/Solicitante de accesos",
     "/Aplicaciones/Colaboración/Consulta"
-   ],
-   "requiredActions": [
-    "webauthn-register-passwordless",
-    "CONFIGURE_RECOVERY_AUTHN_CODES"
    ]
   },
   {
@@ -1826,10 +1857,6 @@
     "/Aplicaciones/Plataforma técnica/Aprobador de versiones",
     "/Aplicaciones/Marketing y dirección/Aprobador de contenidos",
     "/Aplicaciones/Marketing y dirección/Dirección"
-   ],
-   "requiredActions": [
-    "webauthn-register-passwordless",
-    "CONFIGURE_RECOVERY_AUTHN_CODES"
    ]
   },
   {
@@ -1871,10 +1898,6 @@
     "/Aplicaciones/Identidad y seguridad interna/Administrador IAM",
     "/Aplicaciones/Identidad y seguridad interna/Operaciones de seguridad",
     "/Aplicaciones/Cumplimiento y gobierno/Propietario de control"
-   ],
-   "requiredActions": [
-    "webauthn-register-passwordless",
-    "CONFIGURE_RECOVERY_AUTHN_CODES"
    ]
   },
   {
@@ -1912,10 +1935,6 @@
     "/Aplicaciones/Personas/Recursos humanos",
     "/Aplicaciones/Cumplimiento y gobierno/Delegado de protección de datos",
     "/Aplicaciones/Identidad y seguridad interna/Solicitante de accesos"
-   ],
-   "requiredActions": [
-    "webauthn-register-passwordless",
-    "CONFIGURE_RECOVERY_AUTHN_CODES"
    ]
   },
   {
@@ -1953,10 +1972,6 @@
     "/Aplicaciones/Personas/Empleado",
     "/Aplicaciones/Finanzas y administración/Solicitante de gastos",
     "/Aplicaciones/Identidad y seguridad interna/Solicitante de accesos"
-   ],
-   "requiredActions": [
-    "webauthn-register-passwordless",
-    "CONFIGURE_RECOVERY_AUTHN_CODES"
    ]
   },
   {
@@ -1995,10 +2010,6 @@
     "/Aplicaciones/Personas/Empleado",
     "/Aplicaciones/Finanzas y administración/Solicitante de gastos",
     "/Aplicaciones/Identidad y seguridad interna/Solicitante de accesos"
-   ],
-   "requiredActions": [
-    "webauthn-register-passwordless",
-    "CONFIGURE_RECOVERY_AUTHN_CODES"
    ]
   },
   {
@@ -2034,10 +2045,6 @@
     "/Aplicaciones/Cumplimiento y gobierno/Auditor",
     "/Aplicaciones/Finanzas y administración/Consulta",
     "/Aplicaciones/Entrega de proyectos/Consulta"
-   ],
-   "requiredActions": [
-    "webauthn-register-passwordless",
-    "CONFIGURE_RECOVERY_AUTHN_CODES"
    ]
   },
   {
