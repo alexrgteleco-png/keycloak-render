@@ -311,27 +311,41 @@
  ],
  "organizations": [
   {
-   "name": "Fabricante de prueba",
-   "alias": "fabricante-prueba",
+   "name": "Fabricante A",
+   "alias": "fabricante-a",
    "enabled": true,
-   "description": "Organización de pruebas del portal de proveedores",
+   "description": "Organización ficticia de la simulación",
    "domains": [
     {
-     "name": "fabricante-prueba.iamagnet.es",
+     "name": "fabricante-a.sim.iamagnet.es",
      "verified": false
     }
    ],
-   "attributes": {
-    "producto": [
-     "Producto de prueba"
-    ],
-    "estadoRelacion": [
-     "en evaluación"
-    ]
-   },
    "members": [
     {
-     "username": "proveedor.prueba@iamagnet.es",
+     "username": "giulia.romano@fabricante-a.sim.iamagnet.es",
+     "membershipType": "UNMANAGED"
+    },
+    {
+     "username": "marc.vidal@fabricante-a.sim.iamagnet.es",
+     "membershipType": "UNMANAGED"
+    }
+   ]
+  },
+  {
+   "name": "Fabricante B",
+   "alias": "fabricante-b",
+   "enabled": true,
+   "description": "Organización ficticia de la simulación",
+   "domains": [
+    {
+     "name": "fabricante-b.sim.iamagnet.es",
+     "verified": false
+    }
+   ],
+   "members": [
+    {
+     "username": "lena.hoffmann@fabricante-b.sim.iamagnet.es",
      "membershipType": "UNMANAGED"
     }
    ]
@@ -365,24 +379,26 @@
    ],
    "groups": [
     "/Aplicaciones/Portal de proveedores/Acceso total"
-   ]
+   ],
+   "id": "3bf8eda3-6117-5107-876b-d37a330d7807"
   },
   {
-   "username": "proveedor.prueba@iamagnet.es",
-   "email": "proveedor.prueba@iamagnet.es",
+   "id": "a2ad92ff-cb8b-5161-9e09-f473a27aed71",
+   "username": "giulia.romano@fabricante-a.sim.iamagnet.es",
+   "email": "giulia.romano@fabricante-a.sim.iamagnet.es",
    "emailVerified": true,
    "enabled": true,
-   "firstName": "Prueba",
-   "lastName": "Proveedor",
+   "firstName": "Giulia",
+   "lastName": "Romano",
    "attributes": {
     "company": [
-     "Fabricante de prueba"
+     "Fabricante A"
     ],
     "jobTitle": [
-     "Responsable de alianzas"
+     "Partner manager"
     ],
     "product": [
-     "Producto de prueba"
+     "Producto de Fabricante A"
     ]
    },
    "credentials": [
@@ -400,21 +416,22 @@
    ]
   },
   {
-   "username": "pendiente.prueba@iamagnet.es",
-   "email": "pendiente.prueba@iamagnet.es",
+   "id": "bcf9197a-7561-580e-bdde-e7a026335c0e",
+   "username": "marc.vidal@fabricante-a.sim.iamagnet.es",
+   "email": "marc.vidal@fabricante-a.sim.iamagnet.es",
    "emailVerified": true,
    "enabled": true,
-   "firstName": "Prueba",
-   "lastName": "Pendiente",
+   "firstName": "Marc",
+   "lastName": "Vidal",
    "attributes": {
     "company": [
-     "Fabricante pendiente"
+     "Fabricante A"
     ],
     "jobTitle": [
-     "Product manager"
+     "Ingeniero de preventa"
     ],
     "product": [
-     "Producto pendiente"
+     "Producto de Fabricante A"
     ]
    },
    "credentials": [
@@ -426,6 +443,42 @@
    ],
    "realmRoles": [
     "default-roles-proveedores"
+   ],
+   "groups": [
+    "/Aplicaciones/Portal de proveedores/Proveedor"
+   ]
+  },
+  {
+   "id": "3eb68ede-240f-527a-a90b-8da34c186bee",
+   "username": "lena.hoffmann@fabricante-b.sim.iamagnet.es",
+   "email": "lena.hoffmann@fabricante-b.sim.iamagnet.es",
+   "emailVerified": true,
+   "enabled": true,
+   "firstName": "Lena",
+   "lastName": "Hoffmann",
+   "attributes": {
+    "company": [
+     "Fabricante B"
+    ],
+    "jobTitle": [
+     "Channel manager"
+    ],
+    "product": [
+     "Producto de Fabricante B"
+    ]
+   },
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${IAMAGNET_TEST_PASSWORD}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "default-roles-proveedores"
+   ],
+   "groups": [
+    "/Aplicaciones/Portal de proveedores/Responsable"
    ]
   },
   {

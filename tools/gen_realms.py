@@ -473,6 +473,46 @@ marketing["defaultGroups"] = [gp("formacion-eidas", "Suscriptor")]
 marketing["defaultRole"]["composites"]["realm"] = [x for x in marketing["defaultRole"]["composites"]["realm"] if x != "suscriptor"]
 marketing["defaultRole"]["composites"].pop("client", None)
 
+# =====================================================================================
+# 6. SIMULACIÓN DEL MES 7: personas ficticias (tools/sim_people.json, copia de iamagnet-demo/suite/sim/people.json).
+#    Ids fijos (uuid5) para que la web relacione cada persona con sus datos simulados.
+# =====================================================================================
+import uuid
+SIM = json.load(open(os.path.join(HERE, "sim_people.json")))
+def sim_id(email): return str(uuid.uuid5(uuid.NAMESPACE_URL, "iamagnet-sim:" + email))
+def sim_user(email, first, last, job, company, groups, password_var="IAMAGNET_TEST_PASSWORD", required=None, extra=None, realm_default=None):
+    u = {"id": sim_id(email), "username": email, "email": email, "emailVerified": True, "enabled": True, "firstName": first, "lastName": last,
+         "attributes": {"company": [company], "jobTitle": [job], **(extra or {})}, "credentials": [{"type": "password", "value": "${" + password_var + "}", "temporary": False}],
+         "realmRoles": [realm_default], "groups": groups}
+    if required: u["requiredActions"] = required
+    return u
+SA_E = next(u for u in empleados["users"] if u.get("serviceAccountClientId"))
+emp = []
+for p in SIM["empleados"]:
+    if p["groups"] == "TOTAL":
+        emp.append(sim_user(p["email"], p["first"], p["last"], p["job"], "IAMagnet", ALL_INTERNAL, "IAMAGNET_ADMIN_PASSWORD", ONB, realm_default="default-roles-empleados") | {"realmRoles": ["admin", "default-roles-empleados"]})
+    else:
+        emp.append(sim_user(p["email"], p["first"], p["last"], p["job"], "IAMagnet", [gp(a, r) for a, r in p["groups"]], required=ONB, realm_default="default-roles-empleados") | {"realmRoles": ["trabajador", "default-roles-empleados"]})
+empleados["users"] = emp + [SA_E]
+for r, key, app in ((clientes, "clientes", "portal-clientes"), (proveedores, "proveedores", "portal-proveedores")):
+    sa = next(u for u in r["users"] if u.get("serviceAccountClientId"))
+    admin = next(u for u in r["users"] if u["username"] == "alexrgteleco@gmail.com")
+    admin["id"] = sim_id("alexrgteleco@gmail.com#" + key)
+    users, orgs = [admin], []
+    for o in SIM[key]:
+        orgs.append({"name": o["name"], "alias": o["org"], "enabled": True, "description": "Organización ficticia de la simulación", "domains": [{"name": o["org"] + ".sim.iamagnet.es", "verified": False}],
+                     "members": [{"username": u["email"], "membershipType": "UNMANAGED"} for u in o["users"]]})
+        for u in o["users"]:
+            users.append(sim_user(u["email"], u["first"], u["last"], u["job"], o["name"], [gp(app, u["group"])], realm_default="default-roles-" + key,
+                                  extra={"product": ["Producto de " + o["name"]]} if key == "proveedores" else None))
+    r["users"] = users + [sa]
+    r["organizations"] = orgs
+sa = next(u for u in marketing["users"] if u.get("serviceAccountClientId"))
+admin = next(u for u in marketing["users"] if u["username"] == "alexrgteleco@gmail.com")
+admin["id"] = sim_id("alexrgteleco@gmail.com#marketing")
+marketing["users"] = [admin] + [sim_user(p["email"], p["first"], p["last"], p["job"], p["company"], [gp("formacion-eidas", "Suscriptor")], realm_default="default-roles-marketing",
+                                         extra={"newsletterConsent": ["si"], "interests": p["interests"]}) for p in SIM["marketing"]] + [sa]
+
 OUT = os.environ.get("OUT_DIR", IMPORT)
 os.makedirs(OUT, exist_ok=True)
 for r in (empleados, clientes, proveedores, marketing):
