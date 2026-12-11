@@ -531,16 +531,6 @@
      "clientRole": true
     },
     {
-     "name": "aprobador-accesos",
-     "description": "Aprobador de accesos",
-     "clientRole": true
-    },
-    {
-     "name": "administrador-iam",
-     "description": "Administrador IAM",
-     "clientRole": true
-    },
-    {
      "name": "operaciones-seguridad",
      "description": "Operaciones de seguridad",
      "clientRole": true
@@ -631,6 +621,28 @@
     {
      "name": "responsable-monitor",
      "description": "Responsable de monitorización",
+     "clientRole": true
+    }
+   ],
+   "app-gobierno": [
+    {
+     "name": "propietario-rol",
+     "description": "Propietario de roles",
+     "clientRole": true
+    },
+    {
+     "name": "aprobador-accesos",
+     "description": "Aprobador de accesos",
+     "clientRole": true
+    },
+    {
+     "name": "administrador-iam",
+     "description": "Administrador IAM",
+     "clientRole": true
+    },
+    {
+     "name": "revisor-accesos",
+     "description": "Revisor de accesos",
      "clientRole": true
     }
    ]
@@ -923,6 +935,20 @@
      "config": {
       "usermodel.clientRoleMapping.clientId": "app-monitor",
       "claim.name": "apps.monitor",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles gobierno",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-gobierno",
+      "claim.name": "apps.gobierno",
       "multivalued": "true",
       "jsonType.label": "String",
       "id.token.claim": "true",
@@ -1373,8 +1399,8 @@
   },
   {
    "clientId": "app-seguridad",
-   "name": "Identidad y seguridad interna",
-   "description": "Solicitudes y revisiones de acceso, matriz de segregación de tareas, activos, secretos, vulnerabilidades y copias.",
+   "name": "Seguridad interna",
+   "description": "Tus solicitudes de acceso, inventario de activos, secretos, vulnerabilidades y copias. La aprobación y el aprovisionamiento de accesos están en Gobierno de identidades.",
    "enabled": true,
    "publicClient": true,
    "protocol": "openid-connect",
@@ -1725,6 +1751,77 @@
      }
     }
    ]
+  },
+  {
+   "clientId": "app-gobierno",
+   "name": "Gobierno de identidades",
+   "description": "Modelo de roles, aprobación y aprovisionamiento de accesos, ámbitos, identidades agénticas, segregación de tareas y auditorías de permisos y de su uso.",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "rootUrl": "https://iamagnet-demo.onrender.com",
+   "baseUrl": "/apps/gobierno/",
+   "alwaysDisplayInConsole": false,
+   "redirectUris": [
+    "https://iamagnet-demo.onrender.com/apps/gobierno/callback",
+    "http://localhost:8080/apps/gobierno/callback"
+   ],
+   "webOrigins": [
+    "https://iamagnet-demo.onrender.com",
+    "http://localhost:8080"
+   ],
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*"
+   },
+   "protocolMappers": [
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles gobierno",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-gobierno",
+      "claim.name": "app_roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "company",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "company",
+      "claim.name": "company",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
   }
  ],
  "users": [
@@ -1762,11 +1859,12 @@
     "/Aplicaciones/Finanzas y administración/Acceso total",
     "/Aplicaciones/Personas/Acceso total",
     "/Aplicaciones/Colaboración/Acceso total",
-    "/Aplicaciones/Identidad y seguridad interna/Acceso total",
+    "/Aplicaciones/Seguridad interna/Acceso total",
     "/Aplicaciones/Cumplimiento y gobierno/Acceso total",
     "/Aplicaciones/Plataforma técnica/Acceso total",
     "/Aplicaciones/Marketing y dirección/Acceso total",
-    "/Aplicaciones/Monitorización/Acceso total"
+    "/Aplicaciones/Monitorización/Acceso total",
+    "/Aplicaciones/Gobierno de identidades/Acceso total"
    ]
   },
   {
@@ -1808,8 +1906,9 @@
     "/Aplicaciones/Personas/Selección",
     "/Aplicaciones/Entrega de proyectos/Consulta",
     "/Aplicaciones/Servicio y soporte/Consulta",
-    "/Aplicaciones/Identidad y seguridad interna/Solicitante de accesos",
-    "/Aplicaciones/Colaboración/Consulta"
+    "/Aplicaciones/Seguridad interna/Solicitante de accesos",
+    "/Aplicaciones/Colaboración/Consulta",
+    "/Aplicaciones/Gobierno de identidades/Propietario de roles"
    ]
   },
   {
@@ -1849,8 +1948,8 @@
     "/Aplicaciones/Servicio y soporte/Gestor del servicio",
     "/Aplicaciones/Personas/Empleado",
     "/Aplicaciones/Personas/Responsable de equipo",
-    "/Aplicaciones/Identidad y seguridad interna/Aprobador de accesos",
-    "/Aplicaciones/Identidad y seguridad interna/Solicitante de accesos",
+    "/Aplicaciones/Gobierno de identidades/Aprobador de accesos",
+    "/Aplicaciones/Seguridad interna/Solicitante de accesos",
     "/Aplicaciones/Colaboración/Publicador",
     "/Aplicaciones/Cumplimiento y gobierno/Responsable de cumplimiento",
     "/Aplicaciones/Cumplimiento y gobierno/Secretario del consejo",
@@ -1894,9 +1993,9 @@
     "/Aplicaciones/Plataforma técnica/Desarrollador",
     "/Aplicaciones/Personas/Empleado",
     "/Aplicaciones/Finanzas y administración/Solicitante de gastos",
-    "/Aplicaciones/Identidad y seguridad interna/Solicitante de accesos",
-    "/Aplicaciones/Identidad y seguridad interna/Administrador IAM",
-    "/Aplicaciones/Identidad y seguridad interna/Operaciones de seguridad",
+    "/Aplicaciones/Seguridad interna/Solicitante de accesos",
+    "/Aplicaciones/Gobierno de identidades/Administrador IAM",
+    "/Aplicaciones/Seguridad interna/Operaciones de seguridad",
     "/Aplicaciones/Cumplimiento y gobierno/Propietario de control"
    ]
   },
@@ -1934,7 +2033,7 @@
     "/Aplicaciones/Personas/Empleado",
     "/Aplicaciones/Personas/Recursos humanos",
     "/Aplicaciones/Cumplimiento y gobierno/Delegado de protección de datos",
-    "/Aplicaciones/Identidad y seguridad interna/Solicitante de accesos"
+    "/Aplicaciones/Seguridad interna/Solicitante de accesos"
    ]
   },
   {
@@ -1971,7 +2070,7 @@
     "/Aplicaciones/Colaboración/Editor",
     "/Aplicaciones/Personas/Empleado",
     "/Aplicaciones/Finanzas y administración/Solicitante de gastos",
-    "/Aplicaciones/Identidad y seguridad interna/Solicitante de accesos"
+    "/Aplicaciones/Seguridad interna/Solicitante de accesos"
    ]
   },
   {
@@ -2009,7 +2108,7 @@
     "/Aplicaciones/Colaboración/Editor",
     "/Aplicaciones/Personas/Empleado",
     "/Aplicaciones/Finanzas y administración/Solicitante de gastos",
-    "/Aplicaciones/Identidad y seguridad interna/Solicitante de accesos"
+    "/Aplicaciones/Seguridad interna/Solicitante de accesos"
    ]
   },
   {
@@ -2041,10 +2140,11 @@
    ],
    "groups": [
     "/Aplicaciones/Monitorización/Auditor de trazas",
-    "/Aplicaciones/Identidad y seguridad interna/Auditor",
+    "/Aplicaciones/Seguridad interna/Auditor",
     "/Aplicaciones/Cumplimiento y gobierno/Auditor",
     "/Aplicaciones/Finanzas y administración/Consulta",
-    "/Aplicaciones/Entrega de proyectos/Consulta"
+    "/Aplicaciones/Entrega de proyectos/Consulta",
+    "/Aplicaciones/Gobierno de identidades/Revisor de accesos"
    ]
   },
   {
@@ -2056,7 +2156,9 @@
      "view-users",
      "manage-users",
      "query-users",
-     "view-realm"
+     "view-realm",
+     "view-clients",
+     "manage-clients"
     ]
    }
   }
@@ -2525,7 +2627,7 @@
      ]
     },
     {
-     "name": "Identidad y seguridad interna",
+     "name": "Seguridad interna",
      "attributes": {
       "aplicacion": [
        "seguridad"
@@ -2540,24 +2642,6 @@
        "clientRoles": {
         "app-seguridad": [
          "solicitante"
-        ]
-       },
-       "subGroups": []
-      },
-      {
-       "name": "Aprobador de accesos",
-       "clientRoles": {
-        "app-seguridad": [
-         "aprobador-accesos"
-        ]
-       },
-       "subGroups": []
-      },
-      {
-       "name": "Administrador IAM",
-       "clientRoles": {
-        "app-seguridad": [
-         "administrador-iam"
         ]
        },
        "subGroups": []
@@ -2585,8 +2669,6 @@
        "clientRoles": {
         "app-seguridad": [
          "solicitante",
-         "aprobador-accesos",
-         "administrador-iam",
          "operaciones-seguridad",
          "auditor"
         ]
@@ -2843,6 +2925,72 @@
         "app-monitor": [
          "auditor",
          "responsable-monitor"
+        ]
+       },
+       "subGroups": [],
+       "attributes": {
+        "nota": [
+         "Acceso completo del administrador (excepción a la segregación de tareas)"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Gobierno de identidades",
+     "attributes": {
+      "aplicacion": [
+       "gobierno"
+      ],
+      "url": [
+       "https://iamagnet-demo.onrender.com/apps/gobierno/"
+      ]
+     },
+     "subGroups": [
+      {
+       "name": "Propietario de roles",
+       "clientRoles": {
+        "app-gobierno": [
+         "propietario-rol"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Aprobador de accesos",
+       "clientRoles": {
+        "app-gobierno": [
+         "aprobador-accesos"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Administrador IAM",
+       "clientRoles": {
+        "app-gobierno": [
+         "administrador-iam"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Revisor de accesos",
+       "clientRoles": {
+        "app-gobierno": [
+         "revisor-accesos"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Acceso total",
+       "clientRoles": {
+        "app-gobierno": [
+         "propietario-rol",
+         "aprobador-accesos",
+         "administrador-iam",
+         "revisor-accesos"
         ]
        },
        "subGroups": [],

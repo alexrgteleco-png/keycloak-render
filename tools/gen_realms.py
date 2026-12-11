@@ -448,14 +448,14 @@ def tu(email, first, last, job, groups):
 # usuarios de prueba por rol (cada uno con roles compatibles entre sí)
 empleados["users"][-1:-1] = [
     tu("comercial.prueba@iamagnet.es", "Prueba", "Comercial", "Comercial", [gp("crm", "comercial"), gp("proyectos", "consulta"), gp("finanzas", "solicitante"), gp("personas", "empleado"), gp("colaboracion", "editor"), gp("seguridad", "solicitante"), gp("direccion", "marketing")]),
-    tu("aprobador.prueba@iamagnet.es", "Prueba", "Aprobador", "Director de operaciones", [gp("crm", "aprobador-ofertas"), gp("proyectos", "aprobador-cambios"), gp("finanzas", "aprobador"), gp("personas", "responsable"), gp("colaboracion", "publicador"), gp("seguridad", "aprobador-accesos"), gp("plataforma", "aprobador-release"), gp("direccion", "aprobador-contenidos"), gp("direccion", "direccion")]),
+    tu("aprobador.prueba@iamagnet.es", "Prueba", "Aprobador", "Director de operaciones", [gp("crm", "aprobador-ofertas"), gp("proyectos", "aprobador-cambios"), gp("finanzas", "aprobador"), gp("personas", "responsable"), gp("colaboracion", "publicador"), gp("gobierno", "aprobador-accesos"), gp("plataforma", "aprobador-release"), gp("direccion", "aprobador-contenidos"), gp("direccion", "direccion")]),
     tu("jefeproyecto.prueba@iamagnet.es", "Prueba", "Jefe de proyecto", "Jefe de proyecto", [gp("proyectos", "jefe-proyecto"), gp("crm", "preventa"), gp("servicio", "coordinador"), gp("finanzas", "solicitante"), gp("personas", "responsable"), gp("seguridad", "solicitante")]),
     tu("consultor.prueba@iamagnet.es", "Prueba", "Consultor", "Consultor IAM", [gp("proyectos", "consultor"), gp("servicio", "agente"), gp("finanzas", "solicitante"), gp("personas", "empleado"), gp("colaboracion", "editor"), gp("plataforma", "desarrollador"), gp("seguridad", "solicitante")]),
     tu("finanzas.prueba@iamagnet.es", "Prueba", "Finanzas", "Administración", [gp("finanzas", "facturacion"), gp("finanzas", "contabilidad"), gp("personas", "empleado")]),
     tu("tesoreria.prueba@iamagnet.es", "Prueba", "Tesorería", "Tesorería", [gp("finanzas", "tesoreria"), gp("personas", "empleado")]),
     tu("rrhh.prueba@iamagnet.es", "Prueba", "RR. HH.", "Personas", [gp("personas", "rrhh"), gp("cumplimiento", "dpd")]),
-    tu("seguridad.prueba@iamagnet.es", "Prueba", "Seguridad", "Administrador IAM", [gp("seguridad", "administrador-iam"), gp("seguridad", "operaciones-seguridad"), gp("plataforma", "operador-laboratorio"), gp("cumplimiento", "propietario-control"), gp("servicio", "gestor-servicio")]),
-    tu("auditor.prueba@iamagnet.es", "Prueba", "Auditor", "Auditor interno", [gp("monitor", "auditor"), gp("seguridad", "auditor"), gp("cumplimiento", "auditor"), gp("finanzas", "consulta"), gp("proyectos", "consulta")]),
+    tu("seguridad.prueba@iamagnet.es", "Prueba", "Seguridad", "Administrador IAM", [gp("gobierno", "administrador-iam"), gp("seguridad", "operaciones-seguridad"), gp("plataforma", "operador-laboratorio"), gp("cumplimiento", "propietario-control"), gp("servicio", "gestor-servicio")]),
+    tu("auditor.prueba@iamagnet.es", "Prueba", "Auditor", "Auditor interno", [gp("monitor", "auditor"), gp("seguridad", "auditor"), gp("cumplimiento", "auditor"), gp("gobierno", "revisor-accesos"), gp("finanzas", "consulta"), gp("proyectos", "consulta")]),
     tu("conflicto.prueba@iamagnet.es", "Prueba", "Conflicto SoD", "Caso de prueba de segregación", [gp("finanzas", "facturacion"), gp("finanzas", "aprobador")]),
 ]
 add_apps(empleados, {"alexrgteleco@gmail.com": ALL_INTERNAL, "admin.prueba@iamagnet.es": ALL_INTERNAL,
@@ -498,6 +498,9 @@ def sim_user(email, first, last, job, company, groups, password_var="IAMAGNET_TE
     if required: u["requiredActions"] = required
     return u
 SA_E = next(u for u in empleados["users"] if u.get("serviceAccountClientId"))
+# la app Gobierno de identidades da de alta las identidades agénticas como clientes confidenciales: el backend del realm
+# empleados también gestiona clientes
+SA_E = SA_E | {"clientRoles": {"realm-management": SA_E["clientRoles"]["realm-management"] + ["view-clients", "manage-clients"]}}
 emp = []
 for p in SIM["empleados"]:
     if p["groups"] == "TOTAL":

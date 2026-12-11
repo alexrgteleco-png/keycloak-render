@@ -105,3 +105,10 @@ Las contraseñas de los usuarios iniciales salen de `IAMAGNET_ADMIN_PASSWORD` y 
 - Los roles se asignan con grupos `/Aplicaciones/<aplicación>/<rol>`. Cada usuario ve sus aplicaciones y roles en su cuenta: `/realms/<realm>/account/groups`.
 - El administrador está en `/Aplicaciones/<aplicación>/Acceso total` en todas las aplicaciones (excepción a la segregación, que queda marcada en la monitorización).
 - `reimport/`: los realms que se dejen ahí se sobrescriben una vez al arrancar (`kc.sh import --override true`). Se vacía en el commit siguiente, porque el plan gratuito reinicia el servicio a menudo.
+
+### Modelo de roles y Gobierno de identidades
+
+- `tools/catalog.json` también lleva el modelo de roles: departamento propietario de cada aplicación (`dept`) y, por rol, su tipo y su techo de sensibilidad (`roleMeta`). Keycloak solo usa los roles y los grupos; el resto lo aplica la web.
+- Cliente `app-gobierno` (Gobierno de identidades) con los roles Propietario de roles, Aprobador de accesos, Administrador IAM y Revisor de accesos. La web solo enseña la aplicación a quien tiene uno de esos roles con un ámbito vigente.
+- La aprobación y el aprovisionamiento de accesos pasan de «Seguridad interna» (antes «Identidad y seguridad interna») a Gobierno de identidades; en Seguridad interna queda el autoservicio de solicitudes.
+- La cuenta de servicio `iamagnet-backend` del realm `empleados` tiene además `view-clients` y `manage-clients`: al activar una identidad agéntica, la web crea su cliente confidencial (`agt-…`, `private_key_jwt` con las claves públicas del agente, sin secretos) y lo desactiva al suspenderla o retirarla.
