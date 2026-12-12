@@ -523,6 +523,12 @@ SA_E = next(u for u in empleados["users"] if u.get("serviceAccountClientId"))
 SA_E = SA_E | {"clientRoles": {"realm-management": SA_E["clientRoles"]["realm-management"] + ["view-clients", "manage-clients", "view-events"]}}
 ADMIN_E = next(u for u in empleados["users"] if u["username"] == "alexrgteleco@gmail.com")
 empleados["users"] = [ADMIN_E, SA_E]
+# VPN corporativa: solo el grupo VPNUsers puede conectarse; el administrador está dentro para no perder el acceso.
+# Cliente público iamagnet-vpn (PKCE, redirección a 127.0.0.1:8891) con los grupos en el token de acceso.
+# Para los realms ya creados lo prepara la web al arrancar (iamagnet-demo/vpn-setup.js), con la misma definición.
+empleados["groups"].append({"name": "VPNUsers", "path": "/VPNUsers", "attributes": {"descripcion": ["Personas con acceso a la VPN corporativa de IAMagnet"]}, "subGroups": []})
+ADMIN_E["groups"] = ADMIN_E["groups"] + ["/VPNUsers"]
+empleados["clients"].append(json.loads('{"clientId": "iamagnet-vpn", "name": "IAMagnet VPN", "description": "Cliente de la VPN corporativa (Windows)", "enabled": true, "publicClient": true, "protocol": "openid-connect", "standardFlowEnabled": true, "implicitFlowEnabled": false, "directAccessGrantsEnabled": false, "serviceAccountsEnabled": false, "frontchannelLogout": false, "fullScopeAllowed": false, "redirectUris": ["http://127.0.0.1:8891/callback"], "webOrigins": [], "attributes": {"pkce.code.challenge.method": "S256", "post.logout.redirect.uris": "http://127.0.0.1:8891/*"}, "protocolMappers": [{"name": "grupos", "protocol": "openid-connect", "protocolMapper": "oidc-group-membership-mapper", "consentRequired": false, "config": {"full.path": "false", "claim.name": "groups", "access.token.claim": "true", "id.token.claim": "false", "userinfo.token.claim": "true", "introspection.token.claim": "true"}}]}'))
 for r, key in ((clientes, "clientes"), (proveedores, "proveedores")):
     sa = next(u for u in r["users"] if u.get("serviceAccountClientId"))
     # deriva del catálogo (M8) y puente de señales (M12): el backend del portal lee clientes y eventos

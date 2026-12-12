@@ -1952,6 +1952,44 @@
      }
     }
    ]
+  },
+  {
+   "clientId": "iamagnet-vpn",
+   "name": "IAMagnet VPN",
+   "description": "Cliente de la VPN corporativa (Windows)",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": false,
+   "fullScopeAllowed": false,
+   "redirectUris": [
+    "http://127.0.0.1:8891/callback"
+   ],
+   "webOrigins": [],
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "http://127.0.0.1:8891/*"
+   },
+   "protocolMappers": [
+    {
+     "name": "grupos",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-group-membership-mapper",
+     "consentRequired": false,
+     "config": {
+      "full.path": "false",
+      "claim.name": "groups",
+      "access.token.claim": "true",
+      "id.token.claim": "false",
+      "userinfo.token.claim": "true",
+      "introspection.token.claim": "true"
+     }
+    }
+   ]
   }
  ],
  "users": [
@@ -1994,7 +2032,8 @@
     "/Aplicaciones/Marketing y dirección/Acceso total",
     "/Aplicaciones/Academia eIDAS/Acceso total",
     "/Aplicaciones/Monitorización/Acceso total",
-    "/Aplicaciones/Gobierno de identidades/Acceso total"
+    "/Aplicaciones/Gobierno de identidades/Acceso total",
+    "/VPNUsers"
    ]
   },
   {
@@ -2910,6 +2949,16 @@
      ]
     }
    ]
+  },
+  {
+   "name": "VPNUsers",
+   "path": "/VPNUsers",
+   "attributes": {
+    "descripcion": [
+     "Personas con acceso a la VPN corporativa de IAMagnet"
+    ]
+   },
+   "subGroups": []
   }
  ],
  "clientScopeMappings": {

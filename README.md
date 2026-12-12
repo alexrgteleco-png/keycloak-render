@@ -112,3 +112,10 @@ Las contraseñas de los usuarios iniciales salen de `IAMAGNET_ADMIN_PASSWORD` y 
 - Cliente `app-gobierno` (Gobierno de identidades) con los roles Propietario de roles, Aprobador de accesos, Administrador IAM y Revisor de accesos. La web solo enseña la aplicación a quien tiene uno de esos roles con un ámbito vigente.
 - La aprobación y el aprovisionamiento de accesos pasan de «Seguridad interna» (antes «Identidad y seguridad interna») a Gobierno de identidades; en Seguridad interna queda el autoservicio de solicitudes.
 - La cuenta de servicio `iamagnet-backend` del realm `empleados` tiene además `view-clients` y `manage-clients`: al activar una identidad agéntica, la web crea su cliente confidencial (`agt-…`, `private_key_jwt` con las claves públicas del agente, sin secretos) y lo desactiva al suspenderla o retirarla.
+
+## VPN corporativa (guardia delante de Keycloak)
+
+- `guard/` es una guardia (Go, biblioteca estándar) que escucha en el puerto público 8080 y reenvía a Keycloak, que ahora escucha solo en `127.0.0.1:8081`.
+- La consola de administración (`/admin`, salvo la API REST `/admin/realms/...`) y el realm `master` solo responden con la cabecera `X-IAMagnet-VPN` firmada por la pasarela VPN de IAMagnet (`iamagnet-vpn`). El resto de realms y la API REST siguen igual.
+- Emergencia: la variable `VPN_GUARD=off` en Render desactiva la exigencia.
+- Realm `empleados`: grupo `VPNUsers` (solo sus miembros pueden conectarse a la VPN; el administrador está dentro) y cliente público `iamagnet-vpn` (PKCE, redirección a `http://127.0.0.1:8891/callback`, grupos en el token). En los realms ya creados los prepara la web al arrancar.

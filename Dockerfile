@@ -12,14 +12,24 @@ ENV KC_CACHE=local
 WORKDIR /opt/keycloak
 RUN /opt/keycloak/bin/kc.sh build
 
+# Fase 1b: guardia VPN (consola de administración y realm master solo a través de la VPN de IAMagnet)
+FROM golang:1.24-alpine AS guard
+WORKDIR /src
+COPY guard/ ./
+RUN CGO_ENABLED=0 go test ./... && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /vpn-guard .
+
 # Fase 2: imagen final
 FROM quay.io/keycloak/keycloak:26.7.2
 COPY --from=builder /opt/keycloak/ /opt/keycloak/
+COPY --from=guard /vpn-guard /opt/keycloak/bin/vpn-guard
 
 # Render termina el TLS en su proxy y reenvía HTTP al contenedor
 ENV KC_DB=postgres
 ENV KC_HTTP_ENABLED=true
-ENV KC_HTTP_PORT=8080
+# Keycloak escucha solo en local (8081); el puerto público 8080 es de la guardia VPN, que reenvía a Keycloak.
+# Emergencia: VPN_GUARD=off en Render deja pasar la consola sin VPN.
+ENV KC_HTTP_HOST=127.0.0.1
+ENV KC_HTTP_PORT=8081
 ENV KC_PROXY_HEADERS=xforwarded
 
 # --- Ahorro de memoria ---
@@ -49,4 +59,4 @@ COPY reimport/ /opt/keycloak/data/reimport/
 EXPOSE 8080
 
 # Si no defines KC_HOSTNAME, usa la URL pública que Render inyecta (RENDER_EXTERNAL_URL)
-ENTRYPOINT ["/bin/bash", "-c", "export KC_HOSTNAME=\"${KC_HOSTNAME:-$RENDER_EXTERNAL_URL}\"; if ls /opt/keycloak/data/reimport/*.json >/dev/null 2>&1; then echo 'Reimportando realms con override'; /opt/keycloak/bin/kc.sh import --optimized --dir /opt/keycloak/data/reimport --override true || echo 'Reimportacion fallida'; fi; exec /opt/keycloak/bin/kc.sh start --optimized --import-realm"]
+ENTRYPOINT ["/bin/bash", "-c", "export KC_HOSTNAME=\"${KC_HOSTNAME:-$RENDER_EXTERNAL_URL}\"; if ls /opt/keycloak/data/reimport/*.json >/dev/null 2>&1; then echo 'Reimportando realms con override'; /opt/keycloak/bin/kc.sh import --optimized --dir /opt/keycloak/data/reimport --override true || echo 'Reimportacion fallida'; fi; (while true; do /opt/keycloak/bin/vpn-guard; echo 'guardia VPN reiniciada'; sleep 1; done) & exec /opt/keycloak/bin/kc.sh start --optimized --import-realm"]
