@@ -40,7 +40,7 @@ Exporta el realm periódicamente (Realm settings → Action → Partial export).
 - Rol `admin` para el usuario administrador `alexrgteleco@gmail.com`; su contraseña inicial sale de la variable de entorno `IAMAGNET_ADMIN_PASSWORD`.
 - Roles de la web: `admin`, `proveedor`, `trabajador` y `cliente`. Un usuario sin ninguno de ellos está pendiente de alta hasta que un administrador lo aprueba desde el panel de la web.
 - Cliente confidencial `iamagnet-backend` (cuenta de servicio con `view-users`, `query-users`, `manage-users` y `view-realm`) para que la web gestione las altas. Se autentica con una aserción JWT firmada (`private_key_jwt`); Keycloak lee la clave pública en https://iamagnet-demo.onrender.com/api/backend/jwks, así que no hay secreto compartido.
-- Usuarios de prueba `admin.prueba@iamagnet.es`, `proveedor.prueba@iamagnet.es`, `trabajador.prueba@iamagnet.es`, `cliente.prueba@iamagnet.es` y `pendiente.prueba@iamagnet.es`, con la contraseña de la variable `IAMAGNET_TEST_PASSWORD`.
+- Sin usuarios de prueba ni de simulación (retirados el 12-12-2026): cada realm solo tiene al administrador `alexrgteleco@gmail.com` (contraseña inicial de la variable `IAMAGNET_ADMIN_PASSWORD`, acceso total) y la cuenta de servicio del backend.
 - Sin SMTP configurado: no hay verificación de correo ni recuperación de contraseña. Cuando haya servidor de correo, actívalos en la consola de administración.
 
 ## Realms separados por tipo de usuario
