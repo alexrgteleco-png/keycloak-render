@@ -150,6 +150,13 @@
      "description": "Invitar o dar de baja a usuarios de su empresa",
      "clientRole": true
     }
+   ],
+   "academia-clientes": [
+    {
+     "name": "formacion:ver",
+     "description": "Ver las formaciones contratadas",
+     "clientRole": true
+    }
    ]
   }
  },
@@ -279,7 +286,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "a6698817841f3ed6f22624b010c1804adcd018bafe834db37a178ab71cb2dbfe"
+    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
    },
    "protocolMappers": [
     {
@@ -317,6 +324,95 @@
      "protocolMapper": "oidc-usermodel-client-role-mapper",
      "config": {
       "usermodel.clientRoleMapping.clientId": "portal-clientes",
+      "claim.name": "app_roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "company",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "company",
+      "claim.name": "company",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "academia-clientes",
+   "name": "Academia eIDAS",
+   "description": "Las formaciones online que tu empresa ha contratado con IAMagnet: lecciones, vídeos, materiales, tests y certificados.",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "rootUrl": "https://iamagnet-demo.onrender.com",
+   "baseUrl": "/apps/academia-clientes/",
+   "alwaysDisplayInConsole": false,
+   "redirectUris": [
+    "https://iamagnet-demo.onrender.com/apps/academia-clientes/callback",
+    "http://localhost:8080/apps/academia-clientes/callback"
+   ],
+   "webOrigins": [
+    "https://iamagnet-demo.onrender.com",
+    "http://localhost:8080"
+   ],
+   "fullScopeAllowed": false,
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
+    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
+   },
+   "protocolMappers": [
+    {
+     "name": "organizacion",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-organization-membership-mapper",
+     "config": {
+      "claim.name": "organizacion",
+      "multivalued": "true",
+      "jsonType.label": "JSON",
+      "addOrganizationId": "true",
+      "addOrganizationAttributes": "false",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true",
+      "introspection.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles academia-clientes",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "academia-clientes",
       "claim.name": "app_roles",
       "multivalued": "true",
       "jsonType.label": "String",
@@ -418,7 +514,8 @@
     "default-roles-clientes"
    ],
    "groups": [
-    "/Aplicaciones/Portal de clientes/Acceso total"
+    "/Aplicaciones/Portal de clientes/Acceso total",
+    "/Aplicaciones/Academia eIDAS/Acceso total"
    ],
    "id": "bb40fb28-7342-5179-82ea-01900a4a99bc"
   },
@@ -449,7 +546,8 @@
     "default-roles-clientes"
    ],
    "groups": [
-    "/Aplicaciones/Portal de clientes/Responsable"
+    "/Aplicaciones/Portal de clientes/Responsable",
+    "/Aplicaciones/Academia eIDAS/Alumno"
    ]
   },
   {
@@ -479,7 +577,8 @@
     "default-roles-clientes"
    ],
    "groups": [
-    "/Aplicaciones/Portal de clientes/Finanzas"
+    "/Aplicaciones/Portal de clientes/Finanzas",
+    "/Aplicaciones/Academia eIDAS/Alumno"
    ]
   },
   {
@@ -509,7 +608,8 @@
     "default-roles-clientes"
    ],
    "groups": [
-    "/Aplicaciones/Portal de clientes/Consulta"
+    "/Aplicaciones/Portal de clientes/Consulta",
+    "/Aplicaciones/Academia eIDAS/Alumno"
    ]
   },
   {
@@ -539,7 +639,8 @@
     "default-roles-clientes"
    ],
    "groups": [
-    "/Aplicaciones/Portal de clientes/Responsable"
+    "/Aplicaciones/Portal de clientes/Responsable",
+    "/Aplicaciones/Academia eIDAS/Alumno"
    ]
   },
   {
@@ -569,7 +670,8 @@
     "default-roles-clientes"
    ],
    "groups": [
-    "/Aplicaciones/Portal de clientes/Consulta"
+    "/Aplicaciones/Portal de clientes/Consulta",
+    "/Aplicaciones/Academia eIDAS/Alumno"
    ]
   },
   {
@@ -684,6 +786,42 @@
          "servicio:abrir",
          "aceptaciones:firmar",
          "usuarios-empresa:gestionar"
+        ]
+       },
+       "subGroups": [],
+       "attributes": {
+        "nota": [
+         "Acceso completo del administrador (excepción a la segregación de tareas)"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Academia eIDAS",
+     "attributes": {
+      "aplicacion": [
+       "academia-clientes"
+      ],
+      "url": [
+       "https://iamagnet-demo.onrender.com/apps/academia-clientes/"
+      ]
+     },
+     "subGroups": [
+      {
+       "name": "Alumno",
+       "clientRoles": {
+        "academia-clientes": [
+         "formacion:ver"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Acceso total",
+       "clientRoles": {
+        "academia-clientes": [
+         "formacion:ver"
         ]
        },
        "subGroups": [],

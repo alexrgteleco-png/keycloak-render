@@ -473,19 +473,19 @@ def tu(email, first, last, job, groups):
 
 # usuarios de prueba por rol (cada uno con roles compatibles entre sí)
 empleados["users"][-1:-1] = [
-    tu("comercial.prueba@iamagnet.es", "Prueba", "Comercial", "Comercial", [gp("crm", "comercial"), gp("proyectos", "consulta"), gp("finanzas", "solicitante"), gp("personas", "empleado"), gp("colaboracion", "editor"), gp("seguridad", "solicitante"), gp("direccion", "marketing")]),
-    tu("aprobador.prueba@iamagnet.es", "Prueba", "Aprobador", "Director de operaciones", [gp("crm", "aprobador-ofertas"), gp("proyectos", "aprobador-cambios"), gp("finanzas", "aprobador"), gp("personas", "responsable"), gp("colaboracion", "publicador"), gp("gobierno", "aprobador-accesos"), gp("plataforma", "aprobador-release"), gp("direccion", "aprobador-contenidos"), gp("direccion", "direccion")]),
-    tu("jefeproyecto.prueba@iamagnet.es", "Prueba", "Jefe de proyecto", "Jefe de proyecto", [gp("proyectos", "jefe-proyecto"), gp("crm", "preventa"), gp("servicio", "coordinador"), gp("finanzas", "solicitante"), gp("personas", "responsable"), gp("seguridad", "solicitante")]),
-    tu("consultor.prueba@iamagnet.es", "Prueba", "Consultor", "Consultor IAM", [gp("proyectos", "consultor"), gp("servicio", "agente"), gp("finanzas", "solicitante"), gp("personas", "empleado"), gp("colaboracion", "editor"), gp("plataforma", "desarrollador"), gp("seguridad", "solicitante")]),
+    tu("comercial.prueba@iamagnet.es", "Prueba", "Comercial", "Comercial", [gp("crm", "comercial"), gp("proyectos", "consulta"), gp("finanzas", "solicitante"), gp("personas", "empleado"), gp("colaboracion", "editor"), gp("seguridad", "solicitante"), gp("direccion", "marketing"), gp("academia", "formacion:aprender")]),
+    tu("aprobador.prueba@iamagnet.es", "Prueba", "Aprobador", "Director de operaciones", [gp("crm", "aprobador-ofertas"), gp("proyectos", "aprobador-cambios"), gp("finanzas", "aprobador"), gp("personas", "responsable"), gp("colaboracion", "publicador"), gp("gobierno", "aprobador-accesos"), gp("plataforma", "aprobador-release"), gp("direccion", "aprobador-contenidos"), gp("direccion", "direccion"), gp("academia", "cursos:gestionar")]),
+    tu("jefeproyecto.prueba@iamagnet.es", "Prueba", "Jefe de proyecto", "Jefe de proyecto", [gp("proyectos", "jefe-proyecto"), gp("crm", "preventa"), gp("servicio", "coordinador"), gp("finanzas", "solicitante"), gp("personas", "responsable"), gp("seguridad", "solicitante"), gp("academia", "formacion:aprender")]),
+    tu("consultor.prueba@iamagnet.es", "Prueba", "Consultor", "Consultor IAM", [gp("proyectos", "consultor"), gp("servicio", "agente"), gp("finanzas", "solicitante"), gp("personas", "empleado"), gp("colaboracion", "editor"), gp("plataforma", "desarrollador"), gp("seguridad", "solicitante"), gp("academia", "formacion:aprender")]),
     tu("finanzas.prueba@iamagnet.es", "Prueba", "Finanzas", "Administración", [gp("finanzas", "facturacion"), gp("finanzas", "contabilidad"), gp("personas", "empleado")]),
     tu("tesoreria.prueba@iamagnet.es", "Prueba", "Tesorería", "Tesorería", [gp("finanzas", "tesoreria"), gp("personas", "empleado")]),
     tu("rrhh.prueba@iamagnet.es", "Prueba", "RR. HH.", "Personas", [gp("personas", "rrhh"), gp("cumplimiento", "dpd")]),
     tu("seguridad.prueba@iamagnet.es", "Prueba", "Seguridad", "Administrador IAM", [gp("gobierno", "administrador-iam"), gp("seguridad", "operaciones-seguridad"), gp("plataforma", "operador-laboratorio"), gp("cumplimiento", "propietario-control"), gp("servicio", "gestor-servicio")]),
-    tu("auditor.prueba@iamagnet.es", "Prueba", "Auditor", "Auditor interno", [gp("monitor", "auditor"), gp("seguridad", "auditor"), gp("cumplimiento", "auditor"), gp("gobierno", "revisor-accesos"), gp("finanzas", "consulta"), gp("proyectos", "consulta")]),
+    tu("auditor.prueba@iamagnet.es", "Prueba", "Auditor", "Auditor interno", [gp("monitor", "auditor"), gp("seguridad", "auditor"), gp("cumplimiento", "auditor"), gp("gobierno", "revisor-accesos"), gp("finanzas", "consulta"), gp("proyectos", "consulta"), gp("academia", "estadisticas:ver")]),
     tu("conflicto.prueba@iamagnet.es", "Prueba", "Conflicto SoD", "Caso de prueba de segregación", [gp("finanzas", "facturacion"), gp("finanzas", "aprobador")]),
 ]
 add_apps(empleados, {"alexrgteleco@gmail.com": ALL_INTERNAL, "admin.prueba@iamagnet.es": ALL_INTERNAL,
-                     "trabajador.prueba@iamagnet.es": [gp("proyectos", "consultor"), gp("personas", "empleado"), gp("finanzas", "solicitante"), gp("colaboracion", "editor")]})
+                     "trabajador.prueba@iamagnet.es": [gp("proyectos", "consultor"), gp("personas", "empleado"), gp("finanzas", "solicitante"), gp("colaboracion", "editor"), gp("academia", "formacion:aprender")]})
 
 
 def admin_in(r, apps_ids, org=None):
@@ -494,7 +494,7 @@ def admin_in(r, apps_ids, org=None):
     return {"alexrgteleco@gmail.com": [gp(i, TOTAL) for i in apps_ids]}
 
 
-m = admin_in(clientes, ["portal-clientes"]); m["cliente.prueba@iamagnet.es"] = [gp("portal-clientes", "Responsable")]
+m = admin_in(clientes, ["portal-clientes", "academia-clientes"]); m["cliente.prueba@iamagnet.es"] = [gp("portal-clientes", "Responsable"), gp("academia-clientes", "Alumno")]
 add_apps(clientes, m)
 for u in clientes["users"]:
     if u["username"] == "cliente.prueba@iamagnet.es":
@@ -545,7 +545,7 @@ for r, key, app in ((clientes, "clientes", "portal-clientes"), (proveedores, "pr
         orgs.append({"name": o["name"], "alias": o["org"], "enabled": True, "description": "Organización ficticia de la simulación", "domains": [{"name": o["org"] + ".sim.iamagnet.es", "verified": False}],
                      "members": [{"username": u["email"], "membershipType": "UNMANAGED"} for u in o["users"]]})
         for u in o["users"]:
-            users.append(sim_user(u["email"], u["first"], u["last"], u["job"], o["name"], [gp(app, u["group"])], realm_default="default-roles-" + key,
+            users.append(sim_user(u["email"], u["first"], u["last"], u["job"], o["name"], [gp(app, u["group"])] + ([gp("academia-clientes", "Alumno")] if key == "clientes" else []), realm_default="default-roles-" + key,
                                   extra={"product": ["Producto de " + o["name"]]} if key == "proveedores" else None))
     r["users"] = users + [sa]
     r["organizations"] = orgs

@@ -612,6 +612,23 @@
      "clientRole": true
     }
    ],
+   "app-academia": [
+    {
+     "name": "formacion:aprender",
+     "description": "Alumno",
+     "clientRole": true
+    },
+    {
+     "name": "cursos:gestionar",
+     "description": "Administrador de formación",
+     "clientRole": true
+    },
+    {
+     "name": "estadisticas:ver",
+     "description": "Estadísticas de uso",
+     "clientRole": true
+    }
+   ],
    "app-monitor": [
     {
      "name": "auditor",
@@ -774,7 +791,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "a6698817841f3ed6f22624b010c1804adcd018bafe834db37a178ab71cb2dbfe"
+    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
    },
    "protocolMappers": [
     {
@@ -931,6 +948,20 @@
      }
     },
     {
+     "name": "roles academia",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-academia",
+      "claim.name": "apps.academia",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
      "name": "roles monitor",
      "protocol": "openid-connect",
      "protocolMapper": "oidc-usermodel-client-role-mapper",
@@ -1001,7 +1032,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "a6698817841f3ed6f22624b010c1804adcd018bafe834db37a178ab71cb2dbfe"
+    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
    },
    "protocolMappers": [
     {
@@ -1074,7 +1105,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "a6698817841f3ed6f22624b010c1804adcd018bafe834db37a178ab71cb2dbfe"
+    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
    },
    "protocolMappers": [
     {
@@ -1147,7 +1178,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "a6698817841f3ed6f22624b010c1804adcd018bafe834db37a178ab71cb2dbfe"
+    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
    },
    "protocolMappers": [
     {
@@ -1220,7 +1251,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "a6698817841f3ed6f22624b010c1804adcd018bafe834db37a178ab71cb2dbfe"
+    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
    },
    "protocolMappers": [
     {
@@ -1293,7 +1324,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "a6698817841f3ed6f22624b010c1804adcd018bafe834db37a178ab71cb2dbfe"
+    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
    },
    "protocolMappers": [
     {
@@ -1366,7 +1397,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "a6698817841f3ed6f22624b010c1804adcd018bafe834db37a178ab71cb2dbfe"
+    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
    },
    "protocolMappers": [
     {
@@ -1439,7 +1470,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "a6698817841f3ed6f22624b010c1804adcd018bafe834db37a178ab71cb2dbfe"
+    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
    },
    "protocolMappers": [
     {
@@ -1512,7 +1543,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "a6698817841f3ed6f22624b010c1804adcd018bafe834db37a178ab71cb2dbfe"
+    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
    },
    "protocolMappers": [
     {
@@ -1585,7 +1616,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "a6698817841f3ed6f22624b010c1804adcd018bafe834db37a178ab71cb2dbfe"
+    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
    },
    "protocolMappers": [
     {
@@ -1658,7 +1689,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "a6698817841f3ed6f22624b010c1804adcd018bafe834db37a178ab71cb2dbfe"
+    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
    },
    "protocolMappers": [
     {
@@ -1680,6 +1711,79 @@
      "protocolMapper": "oidc-usermodel-client-role-mapper",
      "config": {
       "usermodel.clientRoleMapping.clientId": "app-direccion",
+      "claim.name": "app_roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "company",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "company",
+      "claim.name": "company",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "false",
+      "userinfo.token.claim": "true"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "app-academia",
+   "name": "Academia eIDAS",
+   "description": "Cursos de eIDAS 2 y la Cartera Europea para aprender, gestión de cursos y contrataciones de clientes, y estadísticas de uso.",
+   "enabled": true,
+   "publicClient": true,
+   "protocol": "openid-connect",
+   "standardFlowEnabled": true,
+   "implicitFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "frontchannelLogout": true,
+   "consentRequired": false,
+   "rootUrl": "https://iamagnet-demo.onrender.com",
+   "baseUrl": "/apps/academia/",
+   "alwaysDisplayInConsole": false,
+   "redirectUris": [
+    "https://iamagnet-demo.onrender.com/apps/academia/callback",
+    "http://localhost:8080/apps/academia/callback"
+   ],
+   "webOrigins": [
+    "https://iamagnet-demo.onrender.com",
+    "http://localhost:8080"
+   ],
+   "fullScopeAllowed": false,
+   "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
+    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
+   },
+   "protocolMappers": [
+    {
+     "name": "roles",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-realm-role-mapper",
+     "config": {
+      "claim.name": "roles",
+      "multivalued": "true",
+      "jsonType.label": "String",
+      "id.token.claim": "true",
+      "access.token.claim": "true",
+      "userinfo.token.claim": "true"
+     }
+    },
+    {
+     "name": "roles academia",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-client-role-mapper",
+     "config": {
+      "usermodel.clientRoleMapping.clientId": "app-academia",
       "claim.name": "app_roles",
       "multivalued": "true",
       "jsonType.label": "String",
@@ -1731,7 +1835,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "a6698817841f3ed6f22624b010c1804adcd018bafe834db37a178ab71cb2dbfe"
+    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
    },
    "protocolMappers": [
     {
@@ -1804,7 +1908,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "a6698817841f3ed6f22624b010c1804adcd018bafe834db37a178ab71cb2dbfe"
+    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
    },
    "protocolMappers": [
     {
@@ -1889,6 +1993,7 @@
     "/Aplicaciones/Cumplimiento y gobierno/Acceso total",
     "/Aplicaciones/Plataforma técnica/Acceso total",
     "/Aplicaciones/Marketing y dirección/Acceso total",
+    "/Aplicaciones/Academia eIDAS/Acceso total",
     "/Aplicaciones/Monitorización/Acceso total",
     "/Aplicaciones/Gobierno de identidades/Acceso total"
    ]
@@ -1934,7 +2039,9 @@
     "/Aplicaciones/Servicio y soporte/Consulta",
     "/Aplicaciones/Seguridad interna/Solicitante de accesos",
     "/Aplicaciones/Colaboración/Consulta",
-    "/Aplicaciones/Gobierno de identidades/Propietario de roles"
+    "/Aplicaciones/Gobierno de identidades/Propietario de roles",
+    "/Aplicaciones/Academia eIDAS/Alumno",
+    "/Aplicaciones/Academia eIDAS/Estadísticas de uso"
    ]
   },
   {
@@ -1981,7 +2088,8 @@
     "/Aplicaciones/Cumplimiento y gobierno/Secretario del consejo",
     "/Aplicaciones/Plataforma técnica/Aprobador de versiones",
     "/Aplicaciones/Marketing y dirección/Aprobador de contenidos",
-    "/Aplicaciones/Marketing y dirección/Dirección"
+    "/Aplicaciones/Marketing y dirección/Dirección",
+    "/Aplicaciones/Academia eIDAS/Administrador de formación"
    ]
   },
   {
@@ -2022,7 +2130,8 @@
     "/Aplicaciones/Seguridad interna/Solicitante de accesos",
     "/Aplicaciones/Gobierno de identidades/Administrador IAM",
     "/Aplicaciones/Seguridad interna/Operaciones de seguridad",
-    "/Aplicaciones/Cumplimiento y gobierno/Propietario de control"
+    "/Aplicaciones/Cumplimiento y gobierno/Propietario de control",
+    "/Aplicaciones/Academia eIDAS/Alumno"
    ]
   },
   {
@@ -2059,7 +2168,8 @@
     "/Aplicaciones/Personas/Empleado",
     "/Aplicaciones/Personas/Recursos humanos",
     "/Aplicaciones/Cumplimiento y gobierno/Delegado de protección de datos",
-    "/Aplicaciones/Seguridad interna/Solicitante de accesos"
+    "/Aplicaciones/Seguridad interna/Solicitante de accesos",
+    "/Aplicaciones/Academia eIDAS/Alumno"
    ]
   },
   {
@@ -2096,7 +2206,8 @@
     "/Aplicaciones/Colaboración/Editor",
     "/Aplicaciones/Personas/Empleado",
     "/Aplicaciones/Finanzas y administración/Solicitante de gastos",
-    "/Aplicaciones/Seguridad interna/Solicitante de accesos"
+    "/Aplicaciones/Seguridad interna/Solicitante de accesos",
+    "/Aplicaciones/Academia eIDAS/Alumno"
    ]
   },
   {
@@ -2134,7 +2245,8 @@
     "/Aplicaciones/Colaboración/Editor",
     "/Aplicaciones/Personas/Empleado",
     "/Aplicaciones/Finanzas y administración/Solicitante de gastos",
-    "/Aplicaciones/Seguridad interna/Solicitante de accesos"
+    "/Aplicaciones/Seguridad interna/Solicitante de accesos",
+    "/Aplicaciones/Academia eIDAS/Alumno"
    ]
   },
   {
@@ -2918,6 +3030,62 @@
      ]
     },
     {
+     "name": "Academia eIDAS",
+     "attributes": {
+      "aplicacion": [
+       "academia"
+      ],
+      "url": [
+       "https://iamagnet-demo.onrender.com/apps/academia/"
+      ]
+     },
+     "subGroups": [
+      {
+       "name": "Alumno",
+       "clientRoles": {
+        "app-academia": [
+         "formacion:aprender"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Administrador de formación",
+       "clientRoles": {
+        "app-academia": [
+         "cursos:gestionar"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Estadísticas de uso",
+       "clientRoles": {
+        "app-academia": [
+         "estadisticas:ver"
+        ]
+       },
+       "subGroups": []
+      },
+      {
+       "name": "Acceso total",
+       "clientRoles": {
+        "app-academia": [
+         "formacion:aprender",
+         "cursos:gestionar",
+         "estadisticas:ver"
+        ]
+       },
+       "subGroups": [],
+       "attributes": {
+        "nota": [
+         "Acceso completo del administrador (excepción a la segregación de tareas)"
+        ]
+       }
+      }
+     ]
+    },
+    {
      "name": "Monitorización",
      "attributes": {
       "aplicacion": [
@@ -3145,6 +3313,16 @@
      "aprobador-contenidos",
      "direccion",
      "consulta"
+    ]
+   }
+  ],
+  "app-academia": [
+   {
+    "client": "app-lanzador",
+    "roles": [
+     "formacion:aprender",
+     "cursos:gestionar",
+     "estadisticas:ver"
     ]
    }
   ],
