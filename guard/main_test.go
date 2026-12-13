@@ -99,4 +99,19 @@ func TestGuard(t *testing.T) {
 	if c := do("/admin/master/console/", ""); c != 200 {
 		t.Errorf("con la guardia apagada: %d", c)
 	}
+	g.on = true
+	// Excepción temporal del realm de empleados: abre el login de empleados, nunca la consola ni master
+	g.empleadosHasta = time.Now().Add(time.Hour)
+	if c := do("/realms/empleados/protocol/openid-connect/auth", ""); c != 200 {
+		t.Errorf("empleados con la excepción temporal: %d", c)
+	}
+	for _, p := range []string{"/admin/master/console/", "/realms/master/protocol/openid-connect/auth"} {
+		if c := do(p, ""); c != 403 {
+			t.Errorf("%s con la excepción: %d, se esperaba 403", p, c)
+		}
+	}
+	g.empleadosHasta = time.Now().Add(-time.Minute)
+	if c := do("/realms/empleados/protocol/openid-connect/auth", ""); c != 403 {
+		t.Errorf("excepción caducada: %d", c)
+	}
 }

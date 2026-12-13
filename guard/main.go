@@ -42,7 +42,9 @@ type guard struct {
 	kid  string
 	host string
 	on   bool
-	now  func() time.Time
+	// hasta cuándo el realm de empleados está abierto sin VPN (excepción temporal)
+	empleadosHasta time.Time
+	now            func() time.Time
 }
 
 func loadKey(raw string) (*ecdsa.PublicKey, string) {
@@ -165,7 +167,10 @@ func (g *guard) wrap(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		tok := r.Header.Get("X-IAMagnet-VPN")
 		r.Header.Del("X-IAMagnet-VPN")
-		if g.on && protectedReq(r) && !g.valid(tok, r.Method, r.URL.Path) {
+		// Excepción temporal (VPN_EMPLEADOS_SIN_VPN_HASTA): el realm de empleados se abre sin VPN hasta esa hora; la consola y master, nunca.
+		// Quién entra lo decide después la web, que solo deja pasar sin VPN a los usuarios exentos (VPN_EXEMPT_USERS).
+		temporal := g.now().Before(g.empleadosHasta) && !protected(r.URL.Path) && !protected(r.URL.EscapedPath())
+		if g.on && !temporal && protectedReq(r) && !g.valid(tok, r.Method, r.URL.Path) {
 			log.Printf("denegado sin VPN: %s %s desde %s", r.Method, r.URL.Path, strings.Split(r.Header.Get("X-Forwarded-For"), ",")[0])
 			w.Header().Set("content-type", "text/html; charset=utf-8")
 			w.Header().Set("cache-control", "no-store")
@@ -189,6 +194,16 @@ func main() {
 	pub, kid := loadKey(env("VPN_GATEWAY_JWK", defaultJWK))
 	host := env("KC_PUBLIC_HOST", env("RENDER_EXTERNAL_HOSTNAME", "keycloak-8s55.onrender.com"))
 	g := &guard{pub: pub, kid: kid, host: host, on: env("VPN_GUARD", "on") != "off", now: time.Now}
+	if v := env("VPN_EMPLEADOS_SIN_VPN_HASTA", ""); v != "" {
+		if t, err := time.Parse(time.RFC3339, v); err == nil {
+			g.empleadosHasta = t
+			if time.Now().Before(t) {
+				log.Printf("EXCEPCIÓN TEMPORAL: el realm de empleados se abre sin VPN hasta %s", t.Format(time.RFC3339))
+			}
+		} else {
+			log.Printf("VPN_EMPLEADOS_SIN_VPN_HASTA no válida (%v): se ignora", err)
+		}
+	}
 	up, _ := url.Parse(env("KC_UPSTREAM", "http://127.0.0.1:8081"))
 	tr := http.DefaultTransport.(*http.Transport).Clone()
 	tr.DisableCompression = true
