@@ -54,10 +54,30 @@ func TestGuard(t *testing.T) {
 			t.Errorf("%s sin VPN: %d, se esperaba 403", p, c)
 		}
 	}
-	for _, p := range []string{"/realms/empleados/protocol/openid-connect/auth", "/admin/realms/empleados/users", "/resources/x.css", "/", "/realms/clientes/account"} {
+	for _, p := range []string{"/admin/realms/empleados/users", "/resources/x.css", "/", "/realms/clientes/account", "/realms/clientes/protocol/openid-connect/auth?client_id=iamagnet-web",
+		"/realms/proveedores/protocol/openid-connect/registrations", "/realms/clinica/protocol/openid-connect/auth",
+		// servidor a servidor en el realm de empleados
+		"/realms/empleados/.well-known/openid-configuration", "/realms/empleados/protocol/openid-connect/certs", "/realms/empleados/protocol/openid-connect/token",
+		"/realms/empleados/protocol/openid-connect/userinfo", "/realms/empleados/protocol/openid-connect/token/introspect", "/realms/empleados/protocol/openid-connect/logout",
+		// el cliente de la VPN inicia sesión antes de tener la VPN
+		"/realms/empleados/protocol/openid-connect/auth?client_id=iamagnet-vpn&response_type=code", "/realms/empleados/login-actions/authenticate?session_code=x&execution=y&client_id=iamagnet-vpn&tab_id=z",
+		"/realms/empleados/login-actions/required-action?execution=webauthn-register-passwordless&client_id=iamagnet-vpn&tab_id=z"} {
 		if c := do(p, ""); c != 200 {
 			t.Errorf("%s: %d, se esperaba 200", p, c)
 		}
+	}
+	// Inicio de sesión de empleados (web, apps, cuenta) sin VPN: denegado
+	for _, p := range []string{"/realms/empleados/protocol/openid-connect/auth?client_id=iamagnet-web", "/realms/empleados/protocol/openid-connect/auth?client_id=app-crm",
+		"/realms/empleados/protocol/openid-connect/auth", "/realms/empleados/login-actions/authenticate?session_code=x&client_id=iamagnet-web",
+		"/realms/empleados/login-actions/authenticate?session_code=x", "/realms/empleados/account", "/realms/empleados/account/groups", "/realms/EMPLEADOS/account",
+		"/realms/empleados/protocol/openid-connect/auth?client_id=iamagnet-web&client_id=iamagnet-vpn", "/realms/empleados/protocol/openid-connect/auth?client_id=iamagnet-vpn&client_id=iamagnet-web", "/realms/empleados/./protocol/openid-connect/auth?client_id=iamagnet-web",
+		"/realms/clientes/../empleados/protocol/openid-connect/auth", "/realms/empleados/protocol/openid-connect/registrations?client_id=iamagnet-vpn"} {
+		if c := do(p, ""); c != 403 {
+			t.Errorf("%s sin VPN: %d, se esperaba 403", p, c)
+		}
+	}
+	if c := do("/realms/empleados/protocol/openid-connect/auth?client_id=iamagnet-web", tok(k, "/realms/empleados/protocol/openid-connect/auth", nil)); c != 200 {
+		t.Errorf("login de empleados con VPN: %d", c)
 	}
 	// Con VPN
 	if c := do("/admin/master/console/", tok(k, "/admin/master/console/", nil)); c != 200 {
