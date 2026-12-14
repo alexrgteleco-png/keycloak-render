@@ -28,9 +28,6 @@ ENV KC_DB=postgres
 ENV KC_HTTP_ENABLED=true
 # Keycloak escucha solo en local (8081); el puerto público 8080 es de la guardia VPN, que reenvía a Keycloak.
 # Emergencia: VPN_GUARD=off en Render deja pasar la consola sin VPN.
-# Excepción temporal: hasta esta hora el inicio de sesión de empleados funciona sin VPN (la consola y master siguen con VPN);
-# la web solo deja pasar sin VPN al administrador (VPN_EXEMPT_USERS). Para cerrarla antes, borra o adelanta la línea.
-ENV VPN_EMPLEADOS_SIN_VPN_HASTA=2026-12-16T20:45:00+01:00
 ENV KC_HTTP_HOST=127.0.0.1
 ENV KC_HTTP_PORT=8081
 ENV KC_PROXY_HEADERS=xforwarded
