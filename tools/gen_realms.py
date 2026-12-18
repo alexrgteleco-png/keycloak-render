@@ -353,7 +353,8 @@ marketing = realm("marketing", "Newsletter y formación eIDAS",
              validations={"options": {"options": ["banca", "seguros", "telecomunicaciones", "energia", "salud", "comercio", "transporte", "otro"]}},
              annotations={"inputType": "multiselect", "inputOptionLabels": {"banca": "Banca", "seguros": "Seguros", "telecomunicaciones": "Telecomunicaciones",
                           "energia": "Energía", "salud": "Salud", "comercio": "Comercio", "transporte": "Transporte", "otro": "Otro"}}),
-        attr("newsletterConsent", "Newsletter", validations={"options": {"options": ["si"]}}, multivalued=True,
+        # Opcional (RGPD 7.4): si fuese obligatorio, el campo oculto vacío de Keycloak hace fallar todo registro.
+        attr("newsletterConsent", "Newsletter", required=False, validations={"options": {"options": ["si"]}}, multivalued=True,
              annotations={"inputType": "multiselect-checkboxes", "inputOptionLabels": {"si": "Quiero recibir la newsletter de IAMagnet y acceder a su formación básica de eIDAS. Puedo darme de baja en cualquier momento."}})]),
 )
 
