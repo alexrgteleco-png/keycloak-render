@@ -1,7 +1,7 @@
 # Keycloak para Render.com — ajustado para el plan Free (512 MB RAM, 0.1 CPU)
 
 # Fase 1: build optimizado
-FROM quay.io/keycloak/keycloak:26.7.2 AS builder
+FROM quay.io/keycloak/keycloak:26.8.3 AS builder
 
 ENV KC_DB=postgres
 ENV KC_HEALTH_ENABLED=true
@@ -19,7 +19,7 @@ COPY guard/ ./
 RUN CGO_ENABLED=0 go test ./... && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /vpn-guard .
 
 # Fase 2: imagen final
-FROM quay.io/keycloak/keycloak:26.7.2
+FROM quay.io/keycloak/keycloak:26.8.3
 COPY --from=builder /opt/keycloak/ /opt/keycloak/
 COPY --from=guard /vpn-guard /opt/keycloak/bin/vpn-guard
 
