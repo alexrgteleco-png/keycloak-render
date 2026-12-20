@@ -757,6 +757,15 @@
    "directAccessGrantsEnabled": false,
    "serviceAccountsEnabled": true,
    "protocol": "openid-connect",
+   "defaultClientScopes": [
+    "basic",
+    "web-origins",
+    "acr",
+    "profile",
+    "roles",
+    "email",
+    "kc-admin-api"
+   ],
    "attributes": {
     "use.jwks.url": "true",
     "jwks.url": "https://iamagnet-demo.onrender.com/api/backend/jwks",

@@ -84,6 +84,8 @@ def web_client(perm_roles=None, desc=""):
 BACKEND = {"clientId": "iamagnet-backend", "name": "Backend de la web de IAMagnet (gestión de altas)", "enabled": True, "publicClient": False,
            "clientAuthenticatorType": "client-jwt", "standardFlowEnabled": False, "implicitFlowEnabled": False, "directAccessGrantsEnabled": False,
            "serviceAccountsEnabled": True, "protocol": "openid-connect",
+           # Keycloak 26.8.2+: la API de administración exige el ámbito kc-admin-api en el token (si falta, 401)
+           "defaultClientScopes": ["basic", "web-origins", "acr", "profile", "roles", "email", "kc-admin-api"],
            "attributes": {"use.jwks.url": "true", "jwks.url": WEB + "/api/backend/jwks", "token.endpoint.auth.signing.alg": "RS256"}}
 BACKEND_SA = {"username": "service-account-iamagnet-backend", "enabled": True, "serviceAccountClientId": "iamagnet-backend",
               "clientRoles": {"realm-management": ["view-users", "manage-users", "query-users", "view-realm"]}}
