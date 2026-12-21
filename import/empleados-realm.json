@@ -800,7 +800,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
+    "iamagnet.catalogo": "c7198240d58347f6e815b1f00b0cd77e280bbc5d98eb3779703d9103d1396c26"
    },
    "protocolMappers": [
     {
@@ -1041,7 +1041,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
+    "iamagnet.catalogo": "c7198240d58347f6e815b1f00b0cd77e280bbc5d98eb3779703d9103d1396c26"
    },
    "protocolMappers": [
     {
@@ -1114,7 +1114,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
+    "iamagnet.catalogo": "c7198240d58347f6e815b1f00b0cd77e280bbc5d98eb3779703d9103d1396c26"
    },
    "protocolMappers": [
     {
@@ -1187,7 +1187,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
+    "iamagnet.catalogo": "c7198240d58347f6e815b1f00b0cd77e280bbc5d98eb3779703d9103d1396c26"
    },
    "protocolMappers": [
     {
@@ -1260,7 +1260,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
+    "iamagnet.catalogo": "c7198240d58347f6e815b1f00b0cd77e280bbc5d98eb3779703d9103d1396c26"
    },
    "protocolMappers": [
     {
@@ -1333,7 +1333,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
+    "iamagnet.catalogo": "c7198240d58347f6e815b1f00b0cd77e280bbc5d98eb3779703d9103d1396c26"
    },
    "protocolMappers": [
     {
@@ -1406,7 +1406,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
+    "iamagnet.catalogo": "c7198240d58347f6e815b1f00b0cd77e280bbc5d98eb3779703d9103d1396c26"
    },
    "protocolMappers": [
     {
@@ -1479,7 +1479,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
+    "iamagnet.catalogo": "c7198240d58347f6e815b1f00b0cd77e280bbc5d98eb3779703d9103d1396c26"
    },
    "protocolMappers": [
     {
@@ -1552,7 +1552,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
+    "iamagnet.catalogo": "c7198240d58347f6e815b1f00b0cd77e280bbc5d98eb3779703d9103d1396c26"
    },
    "protocolMappers": [
     {
@@ -1625,7 +1625,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
+    "iamagnet.catalogo": "c7198240d58347f6e815b1f00b0cd77e280bbc5d98eb3779703d9103d1396c26"
    },
    "protocolMappers": [
     {
@@ -1673,7 +1673,7 @@
   {
    "clientId": "app-direccion",
    "name": "Marketing y dirección",
-   "description": "Campañas y newsletter, contenidos web, leads y cuadro de mando de dirección.",
+   "description": "Campañas, contenidos web, leads y cuadro de mando de dirección.",
    "enabled": true,
    "publicClient": true,
    "protocol": "openid-connect",
@@ -1698,7 +1698,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
+    "iamagnet.catalogo": "c7198240d58347f6e815b1f00b0cd77e280bbc5d98eb3779703d9103d1396c26"
    },
    "protocolMappers": [
     {
@@ -1771,7 +1771,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
+    "iamagnet.catalogo": "c7198240d58347f6e815b1f00b0cd77e280bbc5d98eb3779703d9103d1396c26"
    },
    "protocolMappers": [
     {
@@ -1844,7 +1844,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
+    "iamagnet.catalogo": "c7198240d58347f6e815b1f00b0cd77e280bbc5d98eb3779703d9103d1396c26"
    },
    "protocolMappers": [
     {
@@ -1917,7 +1917,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
+    "iamagnet.catalogo": "c7198240d58347f6e815b1f00b0cd77e280bbc5d98eb3779703d9103d1396c26"
    },
    "protocolMappers": [
     {
