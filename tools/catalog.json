@@ -59,7 +59,7 @@
    "roles": {"desarrollador":"Desarrollador","aprobador-release":"Aprobador de versiones","operador-laboratorio":"Operador del laboratorio","consulta":"Consulta"},
    "roleMeta": {"desarrollador":["operativo","N1"],"aprobador-release":["aprobacion","N1"],"operador-laboratorio":["operativo","N1"],"consulta":["consulta","N1"]},
    "sod": [["desarrollador","aprobador-release"]]},
-  {"id": "direccion", "client": "app-direccion", "realm": "empleados", "dept": "DIR", "name": "Marketing y dirección", "desc": "Campañas y newsletter, contenidos web, leads y cuadro de mando de dirección.",
+  {"id": "direccion", "client": "app-direccion", "realm": "empleados", "dept": "DIR", "name": "Marketing y dirección", "desc": "Campañas, contenidos web, leads y cuadro de mando de dirección.",
    "roles": {"marketing":"Marketing","aprobador-contenidos":"Aprobador de contenidos","direccion":"Dirección","consulta":"Consulta"},
    "roleMeta": {"marketing":["operativo","N2"],"aprobador-contenidos":["aprobacion","N2"],"direccion":["operativo","N3"],"consulta":["consulta","N2"]},
    "sod": [["marketing","aprobador-contenidos"]]},
@@ -90,10 +90,10 @@
    "roleMeta": {"partnership:ver":["autoservicio","N2"],"partnership:gestionar":["autoservicio","N2"],"oportunidades:ver":["autoservicio","N2"],"oportunidades:registrar":["autoservicio","N2"],"certificaciones:ver":["autoservicio","N2"],"benchmark:revisar":["autoservicio","N2"],"materiales:ver":["autoservicio","N2"],"laboratorio:ver":["autoservicio","N2"],"escalados:abrir":["autoservicio","N2"]},
    "groups": {"Proveedor":["partnership:ver","oportunidades:ver","certificaciones:ver","benchmark:revisar","materiales:ver","laboratorio:ver","escalados:abrir"],"Responsable":["partnership:ver","oportunidades:ver","certificaciones:ver","benchmark:revisar","materiales:ver","laboratorio:ver","escalados:abrir","partnership:gestionar","oportunidades:registrar"]},
    "sod": []},
-  {"id": "formacion-eidas", "client": "formacion-eidas", "realm": "marketing", "dept": "COM", "name": "Formación eIDAS", "desc": "Formación básica sobre eIDAS 2 y la Cartera Europea de Identidad Digital, y tu suscripción a la newsletter.",
-   "roles": {"formacion-basica:ver":"Formación básica","newsletter:recibir":"Newsletter"},
-   "roleMeta": {"formacion-basica:ver":["autoservicio","N2"],"newsletter:recibir":["autoservicio","N2"]},
-   "groups": {"Suscriptor":["formacion-basica:ver","newsletter:recibir"]},
+  {"id": "formacion-eidas", "client": "formacion-eidas", "realm": "marketing", "dept": "COM", "name": "Formación eIDAS", "desc": "Formación básica sobre eIDAS 2 y la Cartera Europea de Identidad Digital.",
+   "roles": {"formacion-basica:ver":"Formación básica"},
+   "roleMeta": {"formacion-basica:ver":["autoservicio","N2"]},
+   "groups": {"Suscriptor":["formacion-basica:ver"]},
    "sod": []}
  ]
 }
