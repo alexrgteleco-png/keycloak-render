@@ -66,6 +66,22 @@
    {
     "name": "user",
     "description": "Usuario del realm"
+   },
+   {
+    "name": "formacion-iam-ciam",
+    "description": "Academia eIDAS · Formación IAM/CIAM (se concede solo con pago validado)"
+   },
+   {
+    "name": "formacion-eidas-basica",
+    "description": "Academia eIDAS · Formación eIDAS Básica (se concede solo con pago validado)"
+   },
+   {
+    "name": "formacion-eidas-extendida",
+    "description": "Academia eIDAS · Formación eIDAS Extendida (se concede solo con pago validado)"
+   },
+   {
+    "name": "formacion-integracion-ciam",
+    "description": "Academia eIDAS · Integración eIDAS con los canales digitales y el CIAM (se concede solo con pago validado)"
    }
   ],
   "client": {

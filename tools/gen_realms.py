@@ -337,11 +337,16 @@ proveedores = realm("proveedores", "Proveedores de software",
 # 4. MARKETING · subscriptores (área de subscriptores y formación eIDAS). La newsletter se retiró el 21-12-2026.
 # =====================================================================================
 MKT_PERMS = [("formacion-basica:ver", "Formación básica de conceptos eIDAS 2 y EUDI Wallet (no incluye la formación interna)")]
+# Roles de los bloques de pago de la Academia eIDAS: la web los concede al validar el pago. Tienen que existir en el realm,
+# porque la cuenta de servicio iamagnet-backend no tiene manage-realm y no puede crearlos.
+FORMACION_ROLES = [rrole(n, "Academia eIDAS · " + t + " (se concede solo con pago validado)") for n, t in [
+    ("formacion-iam-ciam", "Formación IAM/CIAM"), ("formacion-eidas-basica", "Formación eIDAS Básica"),
+    ("formacion-eidas-extendida", "Formación eIDAS Extendida"), ("formacion-integracion-ciam", "Integración eIDAS con los canales digitales y el CIAM")]]
 marketing = realm("marketing", "Subscriptores y formación eIDAS",
     registrationAllowed=True, rememberMe=True, ssoSessionIdleTimeout=86400, ssoSessionMaxLifespan=2592000,
     ssoSessionIdleTimeoutRememberMe=2592000, ssoSessionMaxLifespanRememberMe=2592000,
     roles={"realm": [rrole("suscriptor", "Subscriptor con acceso a la formación básica de eIDAS", client=["formacion-basica:ver"]),
-                     rrole("user", "Usuario del realm")],
+                     rrole("user", "Usuario del realm")] + FORMACION_ROLES,
            "client": {"iamagnet-web": croles(MKT_PERMS)}},
     defaultRole=default_role("marketing", extra_realm=["suscriptor"]),
     clients=[web_client(perm_roles=True, desc="Área de subscriptores y formación básica de eIDAS"), BACKEND],
