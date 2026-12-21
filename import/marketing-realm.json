@@ -1,8 +1,8 @@
 {
  "realm": "marketing",
  "enabled": true,
- "displayName": "IAMagnet · Newsletter y formación eIDAS",
- "displayNameHtml": "<span style=\"font-weight:800;letter-spacing:-.02em\"><span style=\"color:#d7262e\">IAM</span>agnet</span><br><span style=\"font-size:.55em;font-weight:600\">Ideas for <span style=\"color:#d7262e\">eIDAS</span></span><br><span style=\"font-size:.45em;font-weight:600;color:#5b646e\">Newsletter y formación eIDAS</span>",
+ "displayName": "IAMagnet · Subscriptores y formación eIDAS",
+ "displayNameHtml": "<span style=\"font-weight:800;letter-spacing:-.02em\"><span style=\"color:#d7262e\">IAM</span>agnet</span><br><span style=\"font-size:.55em;font-weight:600\">Ideas for <span style=\"color:#d7262e\">eIDAS</span></span><br><span style=\"font-size:.45em;font-weight:600;color:#5b646e\">Subscriptores y formación eIDAS</span>",
  "registrationAllowed": true,
  "registrationEmailAsUsername": true,
  "loginWithEmailAllowed": true,
@@ -53,12 +53,11 @@
   "realm": [
    {
     "name": "suscriptor",
-    "description": "Suscriptor de la newsletter con acceso a la formación básica de eIDAS",
+    "description": "Subscriptor con acceso a la formación básica de eIDAS",
     "composite": true,
     "composites": {
      "client": {
       "formacion-eidas": [
-       "newsletter:recibir",
        "formacion-basica:ver"
       ]
      }
@@ -71,11 +70,6 @@
   ],
   "client": {
    "formacion-eidas": [
-    {
-     "name": "newsletter:recibir",
-     "description": "Recibir la newsletter de IAMagnet",
-     "clientRole": true
-    },
     {
      "name": "formacion-basica:ver",
      "description": "Formación básica de conceptos eIDAS 2 y EUDI Wallet (no incluye la formación interna)",
@@ -99,7 +93,7 @@
   {
    "clientId": "iamagnet-web",
    "name": "Web de IAMagnet",
-   "description": "Newsletter y formación básica de eIDAS",
+   "description": "Área de subscriptores y formación básica de eIDAS",
    "enabled": true,
    "publicClient": true,
    "protocol": "openid-connect",
@@ -194,7 +188,7 @@
   {
    "clientId": "formacion-eidas",
    "name": "Formación eIDAS",
-   "description": "Formación básica sobre eIDAS 2 y la Cartera Europea de Identidad Digital, y tu suscripción a la newsletter.",
+   "description": "Formación básica sobre eIDAS 2 y la Cartera Europea de Identidad Digital.",
    "enabled": true,
    "publicClient": true,
    "protocol": "openid-connect",
@@ -219,7 +213,7 @@
    "attributes": {
     "pkce.code.challenge.method": "S256",
     "post.logout.redirect.uris": "https://iamagnet-demo.onrender.com/*##http://localhost:8080/*",
-    "iamagnet.catalogo": "da1a36928489d9fe84f46f01cf8a1a14a56a8f41aabf14982d82d60b105e81be"
+    "iamagnet.catalogo": "c7198240d58347f6e815b1f00b0cd77e280bbc5d98eb3779703d9103d1396c26"
    },
    "protocolMappers": [
     {
@@ -317,7 +311,7 @@
     "subComponents": {},
     "config": {
      "kc.user.profile.config": [
-      "{\"unmanagedAttributePolicy\": \"ADMIN_EDIT\", \"attributes\": [{\"name\": \"username\", \"displayName\": \"Usuario\", \"validations\": {\"length\": {\"min\": 3, \"max\": 255}, \"username-prohibited-characters\": {}, \"up-username-not-idn-homograph\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false}, {\"name\": \"email\", \"displayName\": \"Correo de empresa\", \"validations\": {\"email\": {}, \"length\": {\"max\": 254}, \"pattern\": {\"pattern\": \"^(?i)(alexrgteleco@gmail\\\\.com|[a-z0-9._%+-]+@(?!(?:gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|rocketmail|icloud|me|mac|aol|gmx|proton|protonmail|pm|tutanota|tuta|zoho|zohomail|yandex|mail|email|yopmail|mailinator|guerrillamail|terra|movistar|telefonica|orange|wanadoo|jazztel|vodafone|ono|ya|euskaltel|telecable)\\\\.)(?:[a-z0-9-]+\\\\.)+(?:es|cat|eus|gal)|[a-z0-9._%+-]+@(?:[a-z0-9-]+\\\\.)*(?:santander|gruposantander|bbva|caixabank|bancsabadell|bankinter|abanca|ibercaja|cajamar|kutxabank|telefonica|iberdrola|repsol|inditex|mapfre|naturgy|endesa|ferrovial|acciona|amadeus|indracompany|minsait|renfe|iberia|redeia|cellnextelecom|grifols|cepsa|moeveglobal|aena|mercadona|elcorteingles|melia|sacyr|prosegur|securitasdirect|masorange|lineadirecta|mutua|sanitas|santalucia|grupocatalanaoccidente)\\\\.com)$\", \"error-message\": \"Usa un correo válido para este acceso.\"}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}, \"annotations\": {\"inputType\": \"html5-email\", \"inputHelperTextBefore\": \"Correo de tu empresa. No se admiten correos gratuitos o personales.\"}}, {\"name\": \"firstName\", \"displayName\": \"Nombre\", \"validations\": {\"length\": {\"min\": 2, \"max\": 80}, \"person-name-prohibited-characters\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}}, {\"name\": \"lastName\", \"displayName\": \"Apellidos\", \"validations\": {\"length\": {\"max\": 80}, \"person-name-prohibited-characters\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}}, {\"name\": \"jobTitle\", \"displayName\": \"Cargo\", \"validations\": {\"length\": {\"max\": 80}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false}, {\"name\": \"company\", \"displayName\": \"Empresa\", \"validations\": {\"length\": {\"min\": 2, \"max\": 120}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}}, {\"name\": \"interests\", \"displayName\": \"Sector\", \"validations\": {\"options\": {\"options\": [\"banca\", \"seguros\", \"telecomunicaciones\", \"energia\", \"salud\", \"comercio\", \"transporte\", \"otro\"]}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": true, \"annotations\": {\"inputType\": \"multiselect\", \"inputOptionLabels\": {\"banca\": \"Banca\", \"seguros\": \"Seguros\", \"telecomunicaciones\": \"Telecomunicaciones\", \"energia\": \"Energía\", \"salud\": \"Salud\", \"comercio\": \"Comercio\", \"transporte\": \"Transporte\", \"otro\": \"Otro\"}}}, {\"name\": \"newsletterConsent\", \"displayName\": \"Newsletter\", \"validations\": {\"options\": {\"options\": [\"si\"]}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": true, \"required\": {\"roles\": [\"user\"]}, \"annotations\": {\"inputType\": \"multiselect-checkboxes\", \"inputOptionLabels\": {\"si\": \"Quiero recibir la newsletter de IAMagnet y acceder a su formación básica de eIDAS. Puedo darme de baja en cualquier momento.\"}}}], \"groups\": []}"
+      "{\"unmanagedAttributePolicy\": \"ADMIN_EDIT\", \"attributes\": [{\"name\": \"username\", \"displayName\": \"Usuario\", \"validations\": {\"length\": {\"min\": 3, \"max\": 255}, \"username-prohibited-characters\": {}, \"up-username-not-idn-homograph\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false}, {\"name\": \"email\", \"displayName\": \"Correo de empresa\", \"validations\": {\"email\": {}, \"length\": {\"max\": 254}, \"pattern\": {\"pattern\": \"^(?i)(alexrgteleco@gmail\\\\.com|[a-z0-9._%+-]+@(?!(?:gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|rocketmail|icloud|me|mac|aol|gmx|proton|protonmail|pm|tutanota|tuta|zoho|zohomail|yandex|mail|email|yopmail|mailinator|guerrillamail|terra|movistar|telefonica|orange|wanadoo|jazztel|vodafone|ono|ya|euskaltel|telecable)\\\\.)(?:[a-z0-9-]+\\\\.)+(?:es|cat|eus|gal)|[a-z0-9._%+-]+@(?:[a-z0-9-]+\\\\.)*(?:santander|gruposantander|bbva|caixabank|bancsabadell|bankinter|abanca|ibercaja|cajamar|kutxabank|telefonica|iberdrola|repsol|inditex|mapfre|naturgy|endesa|ferrovial|acciona|amadeus|indracompany|minsait|renfe|iberia|redeia|cellnextelecom|grifols|cepsa|moeveglobal|aena|mercadona|elcorteingles|melia|sacyr|prosegur|securitasdirect|masorange|lineadirecta|mutua|sanitas|santalucia|grupocatalanaoccidente)\\\\.com)$\", \"error-message\": \"Usa un correo válido para este acceso.\"}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}, \"annotations\": {\"inputType\": \"html5-email\", \"inputHelperTextBefore\": \"Correo de tu empresa. No se admiten correos gratuitos o personales.\"}}, {\"name\": \"firstName\", \"displayName\": \"Nombre\", \"validations\": {\"length\": {\"min\": 2, \"max\": 80}, \"person-name-prohibited-characters\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}}, {\"name\": \"lastName\", \"displayName\": \"Apellidos\", \"validations\": {\"length\": {\"max\": 80}, \"person-name-prohibited-characters\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}}, {\"name\": \"jobTitle\", \"displayName\": \"Cargo\", \"validations\": {\"length\": {\"max\": 80}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false}, {\"name\": \"company\", \"displayName\": \"Empresa\", \"validations\": {\"length\": {\"min\": 2, \"max\": 120}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}}, {\"name\": \"interests\", \"displayName\": \"Sector\", \"validations\": {\"options\": {\"options\": [\"banca\", \"seguros\", \"telecomunicaciones\", \"energia\", \"salud\", \"comercio\", \"transporte\", \"otro\"]}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": true, \"annotations\": {\"inputType\": \"multiselect\", \"inputOptionLabels\": {\"banca\": \"Banca\", \"seguros\": \"Seguros\", \"telecomunicaciones\": \"Telecomunicaciones\", \"energia\": \"Energía\", \"salud\": \"Salud\", \"comercio\": \"Comercio\", \"transporte\": \"Transporte\", \"otro\": \"Otro\"}}}], \"groups\": []}"
      ]
     }
    }
@@ -342,8 +336,7 @@
        "name": "Suscriptor",
        "clientRoles": {
         "formacion-eidas": [
-         "formacion-basica:ver",
-         "newsletter:recibir"
+         "formacion-basica:ver"
         ]
        },
        "subGroups": [],
@@ -355,8 +348,7 @@
        "name": "Acceso total",
        "clientRoles": {
         "formacion-eidas": [
-         "formacion-basica:ver",
-         "newsletter:recibir"
+         "formacion-basica:ver"
         ]
        },
        "subGroups": [],

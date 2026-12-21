@@ -53,7 +53,7 @@ Las contraseñas de los usuarios iniciales salen de `IAMAGNET_ADMIN_PASSWORD` y 
 | `empleados` | Equipo de IAMagnet (`@iamagnet.es`) | Cerrado: los da de alta el administrador | Solo passkeys |
 | `clientes` | Usuarios de empresas cliente, agrupados en organizaciones | Cerrado: los da de alta IAMagnet | Contraseña o passkey |
 | `proveedores` | Fabricantes de software, agrupados en organizaciones | Abierto, pendiente hasta que IAMagnet asigna un rol | Contraseña o passkey |
-| `marketing` | Suscriptores de la newsletter | Abierto, con alta inmediata | Contraseña o passkey |
+| `marketing` | Subscriptores (área de subscriptores y formación eIDAS) | Abierto, con alta inmediata | Contraseña o passkey |
 
 ### `empleados`: acceso sin contraseña
 
@@ -85,8 +85,8 @@ Las contraseñas de los usuarios iniciales salen de `IAMAGNET_ADMIN_PASSWORD` y 
 
 ### `marketing`
 
-- Registro abierto con correo de empresa, sector y consentimiento expreso para la newsletter.
-- Todo usuario nuevo recibe `suscriptor` (`newsletter:recibir` y `formacion-basica:ver`): formación básica de conceptos eIDAS, no la formación interna. Sesión recordada 30 días.
+- Registro abierto con correo de empresa y sector. La newsletter (y su consentimiento `newsletterConsent`) se retiró el 21-12-2026: en un realm ya creado hay que quitar a mano el atributo del perfil y el rol `newsletter:recibir` (ver más abajo).
+- Todo usuario nuevo recibe `suscriptor` (`formacion-basica:ver`): formación básica de conceptos eIDAS, no la formación interna. Sesión recordada 30 días.
 
 ## Realm `clinica` (prototipo eIDAS 2 para pymes: clínica de fisioterapia)
 
@@ -123,3 +123,11 @@ Las contraseñas de los usuarios iniciales salen de `IAMAGNET_ADMIN_PASSWORD` y 
 - Clientes, proveedores, marketing, la clínica y la API REST siguen igual.
 - Emergencia: la variable `VPN_GUARD=off` en Render desactiva la exigencia.
 - Realm `empleados`: grupo `VPNUsers` (solo sus miembros pueden conectarse a la VPN; el administrador está dentro) y cliente público `iamagnet-vpn` (PKCE, redirección a `http://127.0.0.1:8891/callback`, grupos en el token). En los realms ya creados los prepara la web al arrancar.
+
+### Retirada de la newsletter en el realm `marketing` ya creado (21-12-2026)
+
+El import solo se aplica a realms nuevos. En el Keycloak en marcha, en la consola de administración del realm `marketing`:
+
+1. Realm settings → User profile: borrar el atributo `newsletterConsent`.
+2. Clients → `iamagnet-web` → Roles y Clients → `formacion-eidas` → Roles: borrar `newsletter:recibir` (deja de figurar en el
+   rol `suscriptor` y en el grupo «Suscriptor»). Sin esto, la detección de deriva de la web avisa de un rol fuera del catálogo.
