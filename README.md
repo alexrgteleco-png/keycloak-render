@@ -119,9 +119,9 @@ Las contraseñas de los usuarios iniciales salen de `IAMAGNET_ADMIN_PASSWORD` y 
 - `guard/` es una guardia (Go, biblioteca estándar) que escucha en el puerto público 8080 y reenvía a Keycloak, que ahora escucha solo en `127.0.0.1:8081`.
 - Solo responden con la cabecera `X-IAMagnet-VPN` firmada por la pasarela VPN de IAMagnet (`iamagnet-vpn`):
   - la consola de administración (`/admin`, salvo la API REST `/admin/realms/...`) y el realm `master`;
-  - el realm `empleados` en todo lo que abre el navegador: inicio de sesión de la web y de las apps, cuenta, passkeys… Sin VPN no se puede empezar el login de empleados.
-- Excepciones en `empleados`, sin VPN: lo que usan los servicios de servidor a servidor (descubrimiento, claves, token, userinfo, introspección, revocación y cierre de sesión) y el inicio de sesión del propio cliente de la VPN (`client_id=iamagnet-vpn`, un único `client_id` en la URL), que tiene que poder entrar antes de que la VPN esté conectada. Esa sesión solo sirve para la VPN.
-- Clientes, proveedores, marketing, la clínica y la API REST siguen igual.
+  - desde el 22-12-2026, todos los realms menos `clinica` (empleados, `marketing` de los subscriptores, clientes…) en todo lo que abre el navegador, también el registro: inicio de sesión de la web y de las apps, cuenta, passkeys… Sin VPN no se puede empezar el login de empleados.
+- Excepciones, sin VPN: lo que usan los servicios de servidor a servidor (descubrimiento, claves, token, userinfo, introspección, revocación y cierre de sesión) y el inicio de sesión del propio cliente de la VPN (`client_id=iamagnet-vpn`, un único `client_id` en la URL), que tiene que poder entrar antes de que la VPN esté conectada. Esa sesión solo sirve para la VPN.
+- La clínica (realm `clinica`) y la API REST siguen igual.
 - Emergencia: la variable `VPN_GUARD=off` en Render desactiva la exigencia.
 - Realm `empleados`: grupo `VPNUsers` (solo sus miembros pueden conectarse a la VPN; el administrador está dentro) y cliente público `iamagnet-vpn` (PKCE, redirección a `http://127.0.0.1:8891/callback`, grupos en el token). En los realms ya creados los prepara la web al arrancar.
 
