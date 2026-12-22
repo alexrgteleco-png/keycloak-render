@@ -518,7 +518,8 @@ marketing["defaultGroups"] = [gp("formacion-eidas", "Suscriptor")]
 # y deja completar cargo y sector. Si ya hay una cuenta con ese correo, Keycloak pide confirmar la vinculación y la
 # contraseña de esa cuenta (no hay SMTP para verificar por correo): nadie se apropia de una cuenta solo con Google.
 marketing["identityProviders"] = [{
-    "alias": "google", "displayName": "Google", "providerId": "google", "enabled": True, "trustEmail": True,
+    # Aplazado hasta el 7-1-2027 (sin cliente OAuth todavía): desactivado, para que una reimportación no muestre un botón roto.
+    "alias": "google", "displayName": "Google", "providerId": "google", "enabled": False, "trustEmail": True,
     "storeToken": False, "addReadTokenRoleOnCreate": False, "authenticateByDefault": False, "linkOnly": False, "hideOnLogin": False,
     "firstBrokerLoginFlowAlias": "first broker login",
     "config": {"clientId": "${GOOGLE_CLIENT_ID}", "clientSecret": "${GOOGLE_CLIENT_SECRET}", "defaultScope": "openid profile email",
