@@ -327,7 +327,7 @@
     "subComponents": {},
     "config": {
      "kc.user.profile.config": [
-      "{\"unmanagedAttributePolicy\": \"ADMIN_EDIT\", \"attributes\": [{\"name\": \"username\", \"displayName\": \"Usuario\", \"validations\": {\"length\": {\"min\": 3, \"max\": 255}, \"username-prohibited-characters\": {}, \"up-username-not-idn-homograph\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false}, {\"name\": \"email\", \"displayName\": \"Correo de empresa\", \"validations\": {\"email\": {}, \"length\": {\"max\": 254}, \"pattern\": {\"pattern\": \"^(?i)(alexrgteleco@gmail\\\\.com|[a-z0-9._%+-]+@(?!(?:gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|rocketmail|icloud|me|mac|aol|gmx|proton|protonmail|pm|tutanota|tuta|zoho|zohomail|yandex|mail|email|yopmail|mailinator|guerrillamail|terra|movistar|telefonica|orange|wanadoo|jazztel|vodafone|ono|ya|euskaltel|telecable)\\\\.)(?:[a-z0-9-]+\\\\.)+(?:es|cat|eus|gal)|[a-z0-9._%+-]+@(?:[a-z0-9-]+\\\\.)*(?:santander|gruposantander|bbva|caixabank|bancsabadell|bankinter|abanca|ibercaja|cajamar|kutxabank|telefonica|iberdrola|repsol|inditex|mapfre|naturgy|endesa|ferrovial|acciona|amadeus|indracompany|minsait|renfe|iberia|redeia|cellnextelecom|grifols|cepsa|moeveglobal|aena|mercadona|elcorteingles|melia|sacyr|prosegur|securitasdirect|masorange|lineadirecta|mutua|sanitas|santalucia|grupocatalanaoccidente)\\\\.com)$\", \"error-message\": \"Usa un correo válido para este acceso.\"}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}, \"annotations\": {\"inputType\": \"html5-email\", \"inputHelperTextBefore\": \"Correo de tu empresa. No se admiten correos gratuitos o personales.\"}}, {\"name\": \"firstName\", \"displayName\": \"Nombre\", \"validations\": {\"length\": {\"min\": 2, \"max\": 80}, \"person-name-prohibited-characters\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}}, {\"name\": \"lastName\", \"displayName\": \"Apellidos\", \"validations\": {\"length\": {\"max\": 80}, \"person-name-prohibited-characters\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}}, {\"name\": \"jobTitle\", \"displayName\": \"Cargo\", \"validations\": {\"length\": {\"max\": 80}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false}, {\"name\": \"company\", \"displayName\": \"Empresa\", \"validations\": {\"length\": {\"min\": 2, \"max\": 120}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}}, {\"name\": \"interests\", \"displayName\": \"Sector\", \"validations\": {\"options\": {\"options\": [\"banca\", \"seguros\", \"telecomunicaciones\", \"energia\", \"salud\", \"comercio\", \"transporte\", \"otro\"]}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": true, \"annotations\": {\"inputType\": \"multiselect\", \"inputOptionLabels\": {\"banca\": \"Banca\", \"seguros\": \"Seguros\", \"telecomunicaciones\": \"Telecomunicaciones\", \"energia\": \"Energía\", \"salud\": \"Salud\", \"comercio\": \"Comercio\", \"transporte\": \"Transporte\", \"otro\": \"Otro\"}}}], \"groups\": []}"
+      "{\"unmanagedAttributePolicy\": \"ADMIN_EDIT\", \"attributes\": [{\"name\": \"username\", \"displayName\": \"Usuario\", \"validations\": {\"length\": {\"min\": 3, \"max\": 255}, \"username-prohibited-characters\": {}, \"up-username-not-idn-homograph\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false}, {\"name\": \"email\", \"displayName\": \"Correo electrónico\", \"validations\": {\"email\": {}, \"length\": {\"max\": 254}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}, \"annotations\": {\"inputType\": \"html5-email\", \"inputHelperTextBefore\": \"Cualquier correo electrónico. También puedes entrar con tu cuenta de Google.\"}}, {\"name\": \"firstName\", \"displayName\": \"Nombre\", \"validations\": {\"length\": {\"min\": 2, \"max\": 80}, \"person-name-prohibited-characters\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}}, {\"name\": \"lastName\", \"displayName\": \"Apellidos\", \"validations\": {\"length\": {\"max\": 80}, \"person-name-prohibited-characters\": {}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}}, {\"name\": \"jobTitle\", \"displayName\": \"Cargo\", \"validations\": {\"length\": {\"max\": 80}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false}, {\"name\": \"company\", \"displayName\": \"Empresa\", \"validations\": {\"length\": {\"min\": 2, \"max\": 120}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": false, \"required\": {\"roles\": [\"user\"]}}, {\"name\": \"interests\", \"displayName\": \"Sector\", \"validations\": {\"options\": {\"options\": [\"banca\", \"seguros\", \"telecomunicaciones\", \"energia\", \"salud\", \"comercio\", \"transporte\", \"otro\"]}}, \"permissions\": {\"view\": [\"admin\", \"user\"], \"edit\": [\"admin\", \"user\"]}, \"multivalued\": true, \"annotations\": {\"inputType\": \"multiselect\", \"inputOptionLabels\": {\"banca\": \"Banca\", \"seguros\": \"Seguros\", \"telecomunicaciones\": \"Telecomunicaciones\", \"energia\": \"Energía\", \"salud\": \"Salud\", \"comercio\": \"Comercio\", \"transporte\": \"Transporte\", \"otro\": \"Otro\"}}}], \"groups\": []}"
      ]
     }
    }
@@ -381,5 +381,28 @@
  ],
  "defaultGroups": [
   "/Aplicaciones/Formación eIDAS/Suscriptor"
+ ],
+ "identityProviders": [
+  {
+   "alias": "google",
+   "displayName": "Google",
+   "providerId": "google",
+   "enabled": true,
+   "trustEmail": true,
+   "storeToken": false,
+   "addReadTokenRoleOnCreate": false,
+   "authenticateByDefault": false,
+   "linkOnly": false,
+   "hideOnLogin": false,
+   "firstBrokerLoginFlowAlias": "first broker login",
+   "config": {
+    "clientId": "${GOOGLE_CLIENT_ID}",
+    "clientSecret": "${GOOGLE_CLIENT_SECRET}",
+    "defaultScope": "openid profile email",
+    "syncMode": "IMPORT",
+    "guiOrder": "1",
+    "hideOnLoginPage": "false"
+   }
+  }
  ]
 }

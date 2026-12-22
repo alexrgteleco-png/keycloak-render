@@ -53,7 +53,7 @@ Las contraseñas de los usuarios iniciales salen de `IAMAGNET_ADMIN_PASSWORD` y 
 | `empleados` | Equipo de IAMagnet (`@iamagnet.es`) | Cerrado: los da de alta el administrador | Solo passkeys |
 | `clientes` | Usuarios de empresas cliente, agrupados en organizaciones | Cerrado: los da de alta IAMagnet | Contraseña o passkey |
 | `proveedores` | Fabricantes de software, agrupados en organizaciones | Abierto, pendiente hasta que IAMagnet asigna un rol | Contraseña o passkey |
-| `marketing` | Subscriptores (área de subscriptores y formación eIDAS) | Abierto, con alta inmediata | Contraseña o passkey |
+| `marketing` | Subscriptores (área de subscriptores y formación eIDAS) | Abierto, con alta inmediata | Contraseña, passkey o Google |
 
 ### `empleados`: acceso sin contraseña
 
@@ -85,7 +85,8 @@ Las contraseñas de los usuarios iniciales salen de `IAMAGNET_ADMIN_PASSWORD` y 
 
 ### `marketing`
 
-- Registro abierto con correo de empresa y sector. La newsletter (y su consentimiento `newsletterConsent`) se retiró el 21-12-2026: en un realm ya creado hay que quitar a mano el atributo del perfil y el rol `newsletter:recibir` (ver más abajo).
+- Registro abierto con cualquier correo (desde el 22-12-2026 se admiten correos gratuitos y personales) y sector. La newsletter (y su consentimiento `newsletterConsent`) se retiró el 21-12-2026: en un realm ya creado hay que quitar a mano el atributo del perfil y el rol `newsletter:recibir` (ver más abajo).
+- Login social con Google: cualquier cuenta de Google se registra y entra. Credenciales del cliente OAuth de Google en las variables `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET` del servicio; URI de redirección autorizada en Google: `https://keycloak-8s55.onrender.com/realms/marketing/broker/google/endpoint`. En el primer acceso, «Review Profile» pide la empresa (obligatoria) y deja completar cargo y sector. Si ya existe una cuenta con el mismo correo, Keycloak pide confirmar la vinculación y la contraseña de esa cuenta. En un realm ya creado se configura a mano en la consola (Identity providers → Google).
 - Todo usuario nuevo recibe `suscriptor` (`formacion-basica:ver`): formación básica de conceptos eIDAS, no la formación interna. Sesión recordada 30 días.
 
 ## Realm `clinica` (prototipo eIDAS 2 para pymes: clínica de fisioterapia)
