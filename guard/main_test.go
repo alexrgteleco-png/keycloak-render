@@ -54,8 +54,12 @@ func TestGuard(t *testing.T) {
 			t.Errorf("%s sin VPN: %d, se esperaba 403", p, c)
 		}
 	}
-	for _, p := range []string{"/admin/realms/empleados/users", "/resources/x.css", "/", "/realms/clientes/account", "/realms/clientes/protocol/openid-connect/auth?client_id=iamagnet-web",
-		"/realms/proveedores/protocol/openid-connect/registrations", "/realms/clinica/protocol/openid-connect/auth",
+	for _, p := range []string{"/admin/realms/empleados/users", "/resources/x.css", "/",
+		// la clínica es otro servicio: abierta
+		"/realms/clinica/protocol/openid-connect/auth", "/realms/clinica/login-actions/authenticate", "/realms/clinica/broker/eudi-wallet/endpoint",
+		// servidor a servidor en el resto de realms
+		"/realms/marketing", "/realms/marketing/.well-known/openid-configuration", "/realms/marketing/protocol/openid-connect/certs", "/realms/marketing/protocol/openid-connect/token",
+		"/realms/marketing/protocol/openid-connect/logout", "/realms/iamagnet/.well-known/openid-configuration", "/realms/clientes/protocol/openid-connect/userinfo",
 		// servidor a servidor en el realm de empleados
 		"/realms/empleados/.well-known/openid-configuration", "/realms/empleados/protocol/openid-connect/certs", "/realms/empleados/protocol/openid-connect/token",
 		"/realms/empleados/protocol/openid-connect/userinfo", "/realms/empleados/protocol/openid-connect/token/introspect", "/realms/empleados/protocol/openid-connect/logout",
@@ -75,6 +79,19 @@ func TestGuard(t *testing.T) {
 		if c := do(p, ""); c != 403 {
 			t.Errorf("%s sin VPN: %d, se esperaba 403", p, c)
 		}
+	}
+	// Subscriptores y el resto de webs (22-12-2026): inicio de sesión, registro y cuenta también exigen VPN
+	for _, p := range []string{"/realms/marketing/protocol/openid-connect/auth?client_id=iamagnet-web", "/realms/marketing/protocol/openid-connect/registrations?client_id=iamagnet-web",
+		"/realms/marketing/account/", "/realms/MARKETING/account", "/realms/marketing/login-actions/registration?client_id=iamagnet-web", "/realms/marketing/broker/google/endpoint",
+		"/realms/clientes/account", "/realms/proveedores/protocol/openid-connect/registrations", "/realms/iamagnet/account", "/realms/clinica/../marketing/account",
+		// el permiso del cliente de la VPN solo vale en empleados
+		"/realms/marketing/protocol/openid-connect/auth?client_id=iamagnet-vpn"} {
+		if c := do(p, ""); c != 403 {
+			t.Errorf("%s sin VPN: %d, se esperaba 403", p, c)
+		}
+	}
+	if c := do("/realms/marketing/protocol/openid-connect/auth?client_id=iamagnet-web", tok(k, "/realms/marketing/protocol/openid-connect/auth", nil)); c != 200 {
+		t.Errorf("login de subscriptores con VPN: %d", c)
 	}
 	if c := do("/realms/empleados/protocol/openid-connect/auth?client_id=iamagnet-web", tok(k, "/realms/empleados/protocol/openid-connect/auth", nil)); c != 200 {
 		t.Errorf("login de empleados con VPN: %d", c)
@@ -105,7 +122,7 @@ func TestGuard(t *testing.T) {
 	if c := do("/realms/empleados/protocol/openid-connect/auth", ""); c != 200 {
 		t.Errorf("empleados con la excepción temporal: %d", c)
 	}
-	for _, p := range []string{"/admin/master/console/", "/realms/master/protocol/openid-connect/auth"} {
+	for _, p := range []string{"/admin/master/console/", "/realms/master/protocol/openid-connect/auth", "/realms/marketing/account"} {
 		if c := do(p, ""); c != 403 {
 			t.Errorf("%s con la excepción: %d, se esperaba 403", p, c)
 		}

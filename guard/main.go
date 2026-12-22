@@ -1,18 +1,19 @@
-// IAMagnet · guardia delante de Keycloak: la consola de administración, el realm master y el inicio de sesión de los
-// empleados solo a través de la VPN.
+// IAMagnet · guardia delante de Keycloak: la consola de administración, el realm master y el inicio de sesión y el
+// registro de todas las webs de IAMagnet solo a través de la VPN.
 //
 // Escucha en :8080 (el puerto público de siempre) y reenvía a Keycloak en 127.0.0.1:8081. Exige la cabecera
 // X-IAMagnet-VPN (JWT ES256 de 60 s firmado por la pasarela VPN, aud = este host) en:
 //   - /admin y /admin/... (la consola), salvo /admin/realms/... (API REST, protegida por los tokens de Keycloak:
 //     la usan los servicios de IAMagnet de servidor a servidor),
 //   - /realms/master/... (inicio de sesión de los administradores de Keycloak),
-//   - /realms/empleados/... (inicio de sesión, cuenta y todo lo que abre el navegador de un empleado), salvo:
+//   - /realms/<realm>/... de cualquier realm menos el de la clínica (empleados, subscriptores «marketing», clientes…):
+//     inicio de sesión, registro, cuenta y todo lo que abre un navegador (22-12-2026: todas las webs exigen VPN), salvo:
 //     · lo que usan los servicios de servidor a servidor: descubrimiento, claves, token, userinfo, introspección,
 //     revocación y cierre de sesión;
-//     · el inicio de sesión del propio cliente de la VPN (client_id=iamagnet-vpn), que tiene que poder entrar antes
+//     · en empleados, el inicio de sesión del propio cliente de la VPN (client_id=iamagnet-vpn), que tiene que poder entrar antes
 //     de que la VPN esté conectada. Esa sesión solo sirve para la VPN: el resto de clientes sigue exigiendo la VPN.
 //
-// Clientes, proveedores, marketing y la clínica (otros realms) pasan sin cambios.
+// La clínica (realm clinica) es otro servicio, con usuarios de fuera, y pasa sin cambios.
 // Variables: VPN_GUARD=off desactiva la exigencia (emergencia), VPN_GATEWAY_JWK cambia la clave pública,
 // KC_PUBLIC_HOST (por defecto RENDER_EXTERNAL_HOSTNAME) fija el host esperado en aud.
 package main
@@ -82,18 +83,34 @@ func norm(p string) string {
 // Cliente de la VPN: su inicio de sesión se hace antes de tener la VPN
 const vpnClient = "iamagnet-vpn"
 
-// Rutas del realm de empleados que usan los servicios (no el navegador) y no necesitan VPN
-var empleadosOpen = map[string]bool{
-	"/realms/empleados": true,
-	"/realms/empleados/.well-known/openid-configuration":                  true,
-	"/realms/empleados/.well-known/uma2-configuration":                    true,
-	"/realms/empleados/protocol/openid-connect/certs":                     true,
-	"/realms/empleados/protocol/openid-connect/token":                     true,
-	"/realms/empleados/protocol/openid-connect/token/introspect":          true,
-	"/realms/empleados/protocol/openid-connect/userinfo":                  true,
-	"/realms/empleados/protocol/openid-connect/revoke":                    true,
-	"/realms/empleados/protocol/openid-connect/logout":                    true,
-	"/realms/empleados/protocol/openid-connect/logout/backchannel-logout": true,
+// Realms de webs que no son de IAMagnet: se sirven sin VPN
+var realmsOpen = map[string]bool{"clinica": true}
+
+// Rutas de un realm que usan los servicios (no el navegador) y no necesitan VPN
+var serviceOpen = map[string]bool{
+	"":                                                   true,
+	"/.well-known/openid-configuration":                  true,
+	"/.well-known/uma2-configuration":                    true,
+	"/protocol/openid-connect/certs":                     true,
+	"/protocol/openid-connect/token":                     true,
+	"/protocol/openid-connect/token/introspect":          true,
+	"/protocol/openid-connect/userinfo":                  true,
+	"/protocol/openid-connect/revoke":                    true,
+	"/protocol/openid-connect/logout":                    true,
+	"/protocol/openid-connect/logout/backchannel-logout": true,
+}
+
+// realmOf: realm y resto de la ruta («marketing», «/account»); realm vacío si no es una ruta de realm
+func realmOf(p string) (string, string) {
+	rest, ok := strings.CutPrefix(p, "/realms/")
+	if !ok {
+		return "", ""
+	}
+	realm, sub, more := strings.Cut(rest, "/")
+	if more {
+		sub = "/" + sub
+	}
+	return realm, sub
 }
 
 // protectedReq: ¿esta petición exige VPN? (ruta y, en el realm de empleados, el cliente que inicia sesión)
@@ -101,15 +118,12 @@ func protectedReq(r *http.Request) bool {
 	if protected(r.URL.Path) || protected(r.URL.EscapedPath()) {
 		return true
 	}
-	p := norm(r.URL.Path)
-	if p != "/realms/empleados" && !strings.HasPrefix(p, "/realms/empleados/") {
-		return false
-	}
-	if empleadosOpen[p] {
+	realm, sub := realmOf(norm(r.URL.Path))
+	if realm == "" || realmsOpen[realm] || serviceOpen[sub] {
 		return false
 	}
 	// Inicio de sesión del cliente de la VPN: autorización y pantallas de login (login-actions llevan client_id en la URL)
-	if ids := r.URL.Query()["client_id"]; len(ids) == 1 && ids[0] == vpnClient && (p == "/realms/empleados/protocol/openid-connect/auth" || strings.HasPrefix(p, "/realms/empleados/login-actions/")) {
+	if ids := r.URL.Query()["client_id"]; realm == "empleados" && len(ids) == 1 && ids[0] == vpnClient && (sub == "/protocol/openid-connect/auth" || strings.HasPrefix(sub, "/login-actions/")) {
 		return false
 	}
 	return true
@@ -161,7 +175,7 @@ func (g *guard) valid(tok, method, path string) bool {
 
 const page = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Conéctate a la VPN · IAMagnet</title>
 <style>body{font-family:system-ui,"Segoe UI",sans-serif;max-width:560px;margin:64px auto;padding:0 20px;color:#14213d;line-height:1.5}</style></head>
-<body><h1>Conéctate a la VPN de IAMagnet</h1><p>El inicio de sesión de los empleados y la consola de administración de Keycloak solo están disponibles desde un equipo conectado a la VPN corporativa, con un usuario del grupo <b>VPNUsers</b>.</p><p>Abre <b>IAMagnet VPN</b> en tu equipo, inicia sesión y vuelve a intentarlo.</p></body></html>`
+<body><h1>Conéctate a la VPN de IAMagnet</h1><p>El inicio de sesión y el registro de las webs de IAMagnet y la consola de administración de Keycloak solo están disponibles desde un equipo conectado a la VPN corporativa, con un usuario del grupo <b>VPNUsers</b>.</p><p>Abre <b>IAMagnet VPN</b> en tu equipo, inicia sesión y vuelve a intentarlo.</p></body></html>`
 
 func (g *guard) wrap(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -169,7 +183,8 @@ func (g *guard) wrap(next http.Handler) http.Handler {
 		r.Header.Del("X-IAMagnet-VPN")
 		// Excepción temporal (VPN_EMPLEADOS_SIN_VPN_HASTA): el realm de empleados se abre sin VPN hasta esa hora; la consola y master, nunca.
 		// Quién entra lo decide después la web, que solo deja pasar sin VPN a los usuarios exentos (VPN_EXEMPT_USERS).
-		temporal := g.now().Before(g.empleadosHasta) && !protected(r.URL.Path) && !protected(r.URL.EscapedPath())
+		realm, _ := realmOf(norm(r.URL.Path))
+		temporal := realm == "empleados" && g.now().Before(g.empleadosHasta) && !protected(r.URL.Path) && !protected(r.URL.EscapedPath())
 		if g.on && !temporal && protectedReq(r) && !g.valid(tok, r.Method, r.URL.Path) {
 			log.Printf("denegado sin VPN: %s %s desde %s", r.Method, r.URL.Path, strings.Split(r.Header.Get("X-Forwarded-For"), ",")[0])
 			w.Header().Set("content-type", "text/html; charset=utf-8")
