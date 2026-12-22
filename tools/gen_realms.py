@@ -353,7 +353,8 @@ marketing = realm("marketing", "Subscriptores y formación eIDAS",
     users=[user("suscriptor.prueba@iamagnet.es", "Prueba", "Suscriptor", ["default-roles-marketing"], "IAMAGNET_TEST_PASSWORD", "Empresa de prueba", "Responsable de transformación digital",
                 extra={"interests": ["banca"]}),
            BACKEND_SA],
-    components=profile(COMPANY_EMAIL_PATTERN, "Correo de tu empresa. No se admiten correos gratuitos o personales.", [
+    # 22-12-2026 (decisión suya): cualquier correo, también gratuito o personal; el alta la sigue revisando IAMagnet.
+    components=profile(None, "Cualquier correo electrónico. También puedes entrar con tu cuenta de Google.", email_label="Correo electrónico", extra=[
         JOB, COMPANY,
         attr("interests", "Sector", required=False, multivalued=True,
              validations={"options": {"options": ["banca", "seguros", "telecomunicaciones", "energia", "salud", "comercio", "transporte", "otro"]}},
@@ -511,6 +512,18 @@ for u in proveedores["users"]:
 m = admin_in(marketing, ["formacion-eidas"]); m["suscriptor.prueba@iamagnet.es"] = [gp("formacion-eidas", "Suscriptor")]
 add_apps(marketing, m)
 marketing["defaultGroups"] = [gp("formacion-eidas", "Suscriptor")]
+# Login social con Google (22-12-2026, petición suya): cualquier cuenta de Google se registra y entra como subscriptor.
+# Credenciales del cliente OAuth de Google en las variables GOOGLE_CLIENT_ID y GOOGLE_CLIENT_SECRET del servicio (nunca aquí).
+# Primer acceso con el flujo «first broker login»: «Review Profile» (solo si falta algo) pide la empresa, que es obligatoria,
+# y deja completar cargo y sector. Si ya hay una cuenta con ese correo, Keycloak pide confirmar la vinculación y la
+# contraseña de esa cuenta (no hay SMTP para verificar por correo): nadie se apropia de una cuenta solo con Google.
+marketing["identityProviders"] = [{
+    # Aplazado hasta el 7-1-2027 (sin cliente OAuth todavía): desactivado, para que una reimportación no muestre un botón roto.
+    "alias": "google", "displayName": "Google", "providerId": "google", "enabled": False, "trustEmail": True,
+    "storeToken": False, "addReadTokenRoleOnCreate": False, "authenticateByDefault": False, "linkOnly": False, "hideOnLogin": False,
+    "firstBrokerLoginFlowAlias": "first broker login",
+    "config": {"clientId": "${GOOGLE_CLIENT_ID}", "clientSecret": "${GOOGLE_CLIENT_SECRET}", "defaultScope": "openid profile email",
+               "syncMode": "IMPORT", "guiOrder": "1", "hideOnLoginPage": "false"}}]
 marketing["defaultRole"]["composites"]["realm"] = [x for x in marketing["defaultRole"]["composites"]["realm"] if x != "suscriptor"]
 marketing["defaultRole"]["composites"].pop("client", None)
 
