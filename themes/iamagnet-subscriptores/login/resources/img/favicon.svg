@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -3 210 80" role="img" aria-label="IAMagnet, Ideas for eIDAS">
+  <defs>
+    <linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef3b42"/><stop offset="1" stop-color="#b3141b"/></linearGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6eaee"/><stop offset=".5" stop-color="#b9c1ca"/><stop offset="1" stop-color="#8b95a1"/></linearGradient>
+  </defs>
+  <text x="4" y="46" font-family="Manrope, Arial, sans-serif" font-size="40" font-weight="800" fill="#d7262e" textLength="40" lengthAdjust="spacingAndGlyphs">IA</text>
+  <g transform="translate(48 17)">
+    <path d="M0 29V0h10l10 14L30 0h10v29h-9V13l-8 12h-6L9 13v16Z" fill="url(#r)"/>
+    <path d="M0 21h9v8H0zM31 21h9v8h-9z" fill="url(#s)"/>
+    <path d="M2 2v18M38 2v18" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/>
+  </g>
+  <text x="92" y="46" font-family="Manrope, Arial, sans-serif" font-size="40" font-weight="800" fill="#15181c" textLength="112" lengthAdjust="spacingAndGlyphs">agnet</text>
+  <text x="5" y="62" font-family="Manrope, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#5b6470" letter-spacing="1.4">Ideas for <tspan fill="#d7262e">eIDAS</tspan></text><path d="M5 69H140" stroke="#d7262e" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M136 65l6 4-6 4" fill="none" stroke="#d7262e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

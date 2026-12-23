@@ -343,6 +343,7 @@ FORMACION_ROLES = [rrole(n, "Academia eIDAS · " + t + " (se concede solo con pa
     ("formacion-iam-ciam", "Formación IAM/CIAM"), ("formacion-eidas-basica", "Formación eIDAS Básica"),
     ("formacion-eidas-extendida", "Formación eIDAS Extendida"), ("formacion-integracion-ciam", "Integración eIDAS con los canales digitales y el CIAM")]]
 marketing = realm("marketing", "Subscriptores y formación eIDAS",
+    loginTheme="iamagnet-subscriptores",   # pantallas propias (themes/); en un realm ya creado se elige en Realm settings → Themes
     registrationAllowed=True, rememberMe=True, ssoSessionIdleTimeout=86400, ssoSessionMaxLifespan=2592000,
     ssoSessionIdleTimeoutRememberMe=2592000, ssoSessionMaxLifespanRememberMe=2592000,
     roles={"realm": [rrole("suscriptor", "Subscriptor con acceso a la formación básica de eIDAS", client=["formacion-basica:ver"]),

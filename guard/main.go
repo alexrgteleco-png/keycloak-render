@@ -177,6 +177,11 @@ const page = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>
 <style>body{font-family:system-ui,"Segoe UI",sans-serif;max-width:560px;margin:64px auto;padding:0 20px;color:#14213d;line-height:1.5}</style></head>
 <body><h1>Conéctate a la VPN de IAMagnet</h1><p>El inicio de sesión y el registro de las webs de IAMagnet y la consola de administración de Keycloak solo están disponibles desde un equipo conectado a la VPN corporativa, con un usuario del grupo <b>VPNUsers</b>.</p><p>Abre <b>IAMagnet VPN</b> en tu equipo, inicia sesión y vuelve a intentarlo.</p></body></html>`
 
+// starting: página de espera mientras arranca el servicio de acceso; se recarga sola
+const starting = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="8"><title>Un momento · IAMagnet</title>
+<style>:root{color-scheme:light dark}body{font-family:Manrope,system-ui,"Segoe UI",sans-serif;margin:0;min-height:100vh;display:grid;place-content:center;padding:24px;line-height:1.55;color:light-dark(#15181c,#eef0f2);background:light-dark(#fff,#121518)}h1{font-size:34px;line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}p{margin:0;max-width:44ch}i{display:block;width:34px;height:34px;margin-bottom:22px;border-radius:50%;border:4px solid #d7262e;border-right-color:transparent;animation:g 1s linear infinite}@keyframes g{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}</style></head>
+<body><main><i></i><h1>Un momento</h1><p>El acceso a IAMagnet se está poniendo en marcha. Esta página se vuelve a cargar sola en unos segundos.</p></main></body></html>`
+
 func (g *guard) wrap(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		tok := r.Header.Get("X-IAMagnet-VPN")
@@ -233,7 +238,15 @@ func main() {
 		}
 	}, ErrorHandler: func(w http.ResponseWriter, r *http.Request, err error) {
 		w.Header().Set("retry-after", "10")
-		http.Error(w, "Keycloak está arrancando. Vuelve a intentarlo en unos segundos.", http.StatusServiceUnavailable)
+		w.Header().Set("cache-control", "no-store")
+		if r.Method != http.MethodGet || !strings.Contains(r.Header.Get("Accept"), "text/html") {
+			http.Error(w, "Keycloak está arrancando. Vuelve a intentarlo en unos segundos.", http.StatusServiceUnavailable)
+			return
+		}
+		w.Header().Set("content-type", "text/html; charset=utf-8")
+		w.Header().Set("content-security-policy", "default-src 'none'; style-src 'unsafe-inline'")
+		w.WriteHeader(http.StatusServiceUnavailable)
+		w.Write([]byte(starting))
 	}}
 	log.Printf("guardia VPN de Keycloak en :8080 → %s (host %s, exigencia %v)", up, host, g.on)
 	srv := &http.Server{Addr: env("GUARD_ADDR", ":8080"), Handler: g.wrap(rp), ReadHeaderTimeout: 30 * time.Second}

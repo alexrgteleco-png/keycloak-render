@@ -49,6 +49,9 @@ ENV KC_CACHE_EMBEDDED_USERS_MAX_COUNT=1000
 ENV KC_CACHE_EMBEDDED_AUTHORIZATION_MAX_COUNT=500
 ENV KC_CACHE_EMBEDDED_KEYS_MAX_COUNT=200
 
+# Pantallas propias de acceso y registro de los subscriptores (tema de login del realm «marketing»)
+COPY themes/ /opt/keycloak/themes/
+
 # Realm «iamagnet» (web de IAMagnet): se importa al arrancar solo si aún no existe.
 # La contraseña inicial del administrador llega por la variable IAMAGNET_ADMIN_PASSWORD (no se guarda en el repositorio).
 COPY import/ /opt/keycloak/data/import/

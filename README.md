@@ -132,3 +132,15 @@ El import solo se aplica a realms nuevos. En el Keycloak en marcha, en la consol
 1. Realm settings → User profile: borrar el atributo `newsletterConsent`.
 2. Clients → `iamagnet-web` → Roles y Clients → `formacion-eidas` → Roles: borrar `newsletter:recibir` (deja de figurar en el
    rol `suscriptor` y en el grupo «Suscriptor»). Sin esto, la detección de deriva de la web avisa de un rol fuera del catálogo.
+
+## Pantallas propias de los subscriptores (tema `iamagnet-subscriptores`, 23-12-2026)
+
+`themes/iamagnet-subscriptores/login` tiene las pantallas de acceso y registro del realm `marketing`, con plantillas, estilos y textos de IAMagnet. Parte del tema `base` (sin estilos), así que no se carga nada del aspecto de Keycloak, y las pantallas sin plantilla propia (verificación, códigos, passkeys…) salen con el mismo diseño.
+
+- La contraseña va del navegador a Keycloak, sin pasar por la web: se conservan las passkeys, Google, el bloqueo por intentos y la sesión única con la formación.
+- Activar en el realm ya creado: consola → realm `marketing` → Realm settings → Themes → Login theme → `iamagnet-subscriptores`. En un realm nuevo ya viene en el import.
+- **Volver atrás:** el mismo desplegable en «Choose an option» (vacío). Es inmediato, sin desplegar y sin tocar cuentas.
+- Al cambiar CSS o JS, subir `assets` en `theme.properties` (el navegador guarda los estáticos 30 días).
+- Al subir de versión de Keycloak, comparar `template.ftl`, `login.ftl`, `register.ftl` y `user-profile-commons.ftl` con los del tema `base` nuevo.
+- `IAMAGNET_WEB_URL` cambia la web de los enlaces (por defecto https://iamagnet-demo.onrender.com).
+- «¿Has olvidado tu contraseña?» aparece solo al activar Forgot password en el realm (hace falta servidor de correo); mientras, se ofrece escribir a hola@iamagnet.es.
